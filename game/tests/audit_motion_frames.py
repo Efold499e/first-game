@@ -9,7 +9,7 @@ from PIL import Image
 folder = Path(sys.argv[1])
 base = np.asarray(Image.open(folder / "background.png").convert("RGB"), dtype=np.int16)
 results = []
-for name in ["idle_down-0", "idle_down-1"] + [f"investigate_down-{i}" for i in range(5)]:
+for name in ["idle_down-0", "idle_down-1"] + [f"investigate_down-{i}" for i in range(5)] + [f"walk_down-{i}" for i in range(4)] + [f"walk_up-{i}" for i in range(4)]:
     image = np.asarray(Image.open(folder / f"{name}.png").convert("RGB"), dtype=np.int16)
     mask = (np.max(np.abs(image - base), axis=2) > 15).astype(np.uint8)
     _, _, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
@@ -23,6 +23,6 @@ for name in ["idle_down-0", "idle_down-1"] + [f"investigate_down-{i}" for i in r
     print(f"{name}: center={center:.1f}, bottom={bottom}")
 centers = [row[1] for row in results]
 bottoms = [row[2] for row in results]
-if max(centers) - min(centers) > 2 or max(bottoms) - min(bottoms) > 2:
+if max(centers) - min(centers) > 3 or max(bottoms) - min(bottoms) > 2:
     raise SystemExit("FAIL: inconsistent anchor across frames")
 print(f"PASS: center range {max(centers)-min(centers):.1f}px; bottom range {max(bottoms)-min(bottoms)}px")

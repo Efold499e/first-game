@@ -6,6 +6,12 @@ const HEIGHT := 30
 const STEP_TIME := 0.16
 const ART := "res://assets/lab_candidates/"
 const FACE := {"down": Vector2i.DOWN, "up": Vector2i.UP, "left": Vector2i.LEFT, "right": Vector2i.RIGHT}
+# x, width, head-center x, foot-bottom y in the source sheet. Each frame is
+# cropped independently because the generated figures are not on a uniform grid.
+const WALK_V4 := {
+    "down": [[157, 186, 249.5, 351], [396, 181, 486.0, 349], [621, 180, 710.5, 351], [832, 180, 921.5, 349]],
+    "up": [[158, 182, 248.5, 340], [388, 180, 477.5, 339], [610, 182, 700.5, 340], [829, 181, 918.5, 339]]
+}
 
 var blocked := {}
 var interactions := {}
@@ -84,10 +90,10 @@ func _audit_motion_frames() -> void:
     await RenderingServer.frame_post_draw
     get_viewport().get_texture().get_image().save_png(directory + "background.png")
     player.visible = true
-    for spec in [["idle_down", 0], ["idle_down", 1], ["investigate_down", 0], ["investigate_down", 1], ["investigate_down", 2], ["investigate_down", 3], ["investigate_down", 4]]:
+    for spec in [["idle_down", 0], ["idle_down", 1], ["investigate_down", 0], ["investigate_down", 1], ["investigate_down", 2], ["investigate_down", 3], ["investigate_down", 4], ["walk_down", 0], ["walk_down", 1], ["walk_down", 2], ["walk_down", 3], ["walk_up", 0], ["walk_up", 1], ["walk_up", 2], ["walk_up", 3]]:
         player.play(spec[0])
         player.pause()
-        player.scale = Vector2(0.33, 0.33)
+        player.scale = Vector2(0.48, 0.48) if String(spec[0]).begins_with("walk_") else Vector2(0.33, 0.33)
         player.frame = spec[1]
         _align_player_frame()
         await RenderingServer.frame_post_draw
@@ -339,6 +345,19 @@ func _spawn_player() -> void:
                 atlas.atlas = sheet
                 atlas.region = Rect2(col * 362, rows[direction] * 362, 362, 362)
                 frames.add_frame(anim, atlas)
+    # Use the new sheet only where opposite-foot poses are visibly distinct.
+    var walk_sheet: Texture2D = load(ART + "protagonist-walk-sheet-v4.png")
+    for dir in ["down", "up"]:
+        var name: String = "walk_" + str(dir)
+        frames.remove_animation(name)
+        frames.add_animation(name)
+        frames.set_animation_speed(name, 9.0)
+        var row := 0 if dir == "down" else 3
+        for item in WALK_V4[dir]:
+            var walk_frame := AtlasTexture.new()
+            walk_frame.atlas = walk_sheet
+            walk_frame.region = Rect2(item[0], row * 362, item[1], 362)
+            frames.add_frame(name, walk_frame)
     # Candidate front-facing inspection/hand gesture, keyed from its green background.
     var action_sheet: Texture2D = load(ART + "protagonist-actions-front-v1.png")
     frames.remove_animation("idle_down")
@@ -388,6 +407,11 @@ func _align_player_frame() -> void:
     var centres := {"down": [250.0, 184.5, 125.0], "left": [246.5, 183.0, 124.0], "right": [244.0, 173.0, 122.0], "up": [249.5, 184.0, 120.0]}
     var bottoms := {"down": [353.0, 352.0, 353.0], "left": [346.0, 346.0, 346.0], "right": [339.0, 339.0, 339.0], "up": [342.0, 342.0, 341.0]}
     var parts := String(player.animation).split("_")
+    if String(player.animation) in ["walk_down", "walk_up"]:
+        var dir := String(player.animation).trim_prefix("walk_")
+        var data: Array = WALK_V4[dir][player.frame % 4]
+        player.offset = Vector2(data[1] / 2.0 - (data[2] - data[0]), 52.0 - (data[3] - 181.0))
+        return
     if String(player.animation) in ["investigate_down", "idle_down"]:
         player.offset = Vector2(0, -172)
         return
@@ -586,4 +610,5 @@ func _recording_tick(delta: float) -> void:
         recording_direction = desired
         if not recording_direction.is_empty():
             Input.action_press(recording_direction)
+
 
