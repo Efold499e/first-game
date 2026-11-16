@@ -57,7 +57,7 @@ with (root / "measurements.csv").open("w", encoding="utf-8-sig", newline="") as 
     writer = csv.DictWriter(f, fieldnames=results[0].keys()); writer.writeheader(); writer.writerows(results)
 for direction in ("down", "left", "right", "up"):
     rows = [r for r in results if r["animation"].endswith("_" + direction)]
-    canvas = Image.new("RGB", (5 * 192, 4 * 205), "white")
+    canvas = Image.new("RGB", (8 * 192, 4 * 205), "white")
     draw = ImageDraw.Draw(canvas)
     for row, action in enumerate(("idle", "walk", "run", "investigate")):
         group = [r for r in rows if r["animation"] == action + "_" + direction]

@@ -27,7 +27,7 @@ func _run() -> void:
             else:
                 stage.character_motion.run(dir)
             stage.player.pause()
-            for i in range(4):
+            for i in range(stage.player.sprite_frames.get_frame_count(action + "_" + dir)):
                 stage.player.frame = i
                 stage._align_player_frame()
                 await RenderingServer.frame_post_draw
@@ -36,5 +36,5 @@ func _run() -> void:
                 if root.get_texture().get_image().save_png(file) != OK:
                     quit(3)
                     return
-    print("LOCOMOTION_CAPTURE_OK frames=32")
+    print("LOCOMOTION_CAPTURE_OK all current walk/run frames")
     quit()

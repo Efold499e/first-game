@@ -3,8 +3,10 @@ extends Node2D
 const CELL := 80
 const WIDTH := 40
 const HEIGHT := 30
-const STEP_TIME := 0.32
-const RUN_STEP_TIME := 0.21
+# Calibrated from the same shoe contact moving from front to rear during a
+# two-frame support interval; see tools/audit_support_feet.py.
+const STEP_TIME := 0.52
+const RUN_STEP_TIME := 80.0 / 350.0
 const ART := "res://assets/lab_candidates/"
 const FACE := {"down": Vector2i.DOWN, "up": Vector2i.UP, "left": Vector2i.LEFT, "right": Vector2i.RIGHT}
 # x, width, head-center x, foot-bottom y in the source sheet. Each frame is
@@ -35,6 +37,7 @@ var current_step_time := STEP_TIME
 var release_slowed := false
 var animation_previous_position := Vector2.ZERO
 var animation_reference_speed := 0.0
+var movement_running := false
 var dialogue_open := false
 var player: AnimatedSprite2D
 var character_motion: Node
@@ -416,19 +419,20 @@ func _spawn_player() -> void:
         locomotion_data = parsed
         for action in ["walk", "run"]:
             var action_data: Dictionary = locomotion_data[action]
-            var motion_sheet: Texture2D = load(ART + action_data["filename"])
             for dir in ["down", "left", "right", "up"]:
+                var filenames: Dictionary = action_data.get("filenames", {})
+                var motion_sheet: Texture2D = load(ART + str(filenames.get(dir, action_data["filename"])))
                 var motion_name: String = str(action) + "_" + str(dir)
                 if frames.has_animation(motion_name):
                     frames.remove_animation(motion_name)
                 frames.add_animation(motion_name)
-                frames.set_animation_speed(motion_name, 8.0 if action == "walk" else 10.0)
+                frames.set_animation_speed(motion_name, 8.0 if action == "walk" else 20.0)
                 for spec in action_data["directions"][dir]:
                     var region: Array = spec["region"]
                     var atlas := AtlasTexture.new()
                     atlas.atlas = motion_sheet
                     atlas.region = Rect2(region[0], region[1], region[2], region[3])
-                    frames.add_frame(motion_name, atlas)
+                    frames.add_frame(motion_name, atlas, float(spec.get("duration", 1.0)))
     var gestures: Texture2D = load(ART + "protagonist-interaction-four-directions-v1.png")
     for dir in ["left", "right"]:
         var gesture_name: String = "investigate_" + str(dir)
@@ -484,6 +488,8 @@ func _spawn_player() -> void:
     character_motion = preload("res://scripts/explore/character_motion.gd").new()
     add_child(character_motion)
     character_motion.setup(player)
+    if locomotion_data.has("run"):
+        character_motion.run_scales = locomotion_data["run"].get("scales", {})
     character_motion.idle("left")
     _align_player_frame()
     camera = Camera2D.new()
@@ -505,7 +511,9 @@ func _align_player_frame() -> void:
     if parts.size() == 2 and parts[0] in ["walk", "run"] and locomotion_data.has(parts[0]):
         var data: Dictionary = locomotion_data[parts[0]]["directions"][parts[1]][player.frame]
         var region: Array = data["region"]
-        var sprite_scale: float = locomotion_data[parts[0]]["scale"]
+        var action_data: Dictionary = locomotion_data[parts[0]]
+        var scales: Dictionary = action_data.get("scales", {})
+        var sprite_scale: float = float(scales.get(parts[1], action_data["scale"]))
         # Target the head top at -133 world units. Do not align every lowest
         # foot pixel: running poses may legitimately leave the ground.
         player.offset = Vector2(region[2] / 2.0 - float(data["head_x"]), region[3] / 2.0 - float(data["top"]) - 133.0 / sprite_scale)
@@ -648,6 +656,8 @@ func _process(_delta: float) -> void:
             var actual_speed := player.position.distance_to(animation_previous_position) / _delta
             player.speed_scale = clampf(actual_speed / animation_reference_speed, 0.0, 1.5)
             animation_previous_position = player.position
+        if not release_slowed and Input.is_action_pressed("ui_" + movement_direction) and Input.is_action_pressed("run") != movement_running:
+            _retime_current_step(Input.is_action_pressed("run"))
         if not release_slowed and movement_direction in ["left", "right"] and not Input.is_action_pressed("ui_" + movement_direction):
             _decelerate_to_grid()
         return
@@ -738,6 +748,7 @@ func _move_to(target: Vector2i) -> void:
     movement_direction = facing
     var horizontal := facing in ["left", "right"]
     var running := Input.is_action_pressed("run")
+    movement_running = running
     var steady_time := RUN_STEP_TIME if running else STEP_TIME
     animation_reference_speed = CELL / steady_time
     animation_previous_position = player.position
@@ -752,6 +763,25 @@ func _move_to(target: Vector2i) -> void:
     var property := movement_tween.tween_property(player, "position", _cell_pos(target), current_step_time)
     if horizontal and step_run == 1:
         property.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+    movement_tween.tween_callback(_finish_step)
+
+func _retime_current_step(running: bool) -> void:
+    # Keep the same collision destination; only the remaining part of the
+    # current tile is retimed, so Shift reacts without waiting for the next tile.
+    var remaining := player.position.distance_to(_cell_pos(movement_target))
+    if movement_tween and movement_tween.is_valid():
+        movement_tween.kill()
+    movement_running = running
+    var steady_time := RUN_STEP_TIME if running else STEP_TIME
+    current_step_time = steady_time
+    animation_reference_speed = CELL / steady_time
+    animation_previous_position = player.position
+    if running:
+        character_motion.run(facing)
+    else:
+        character_motion.walk(facing)
+    movement_tween = create_tween()
+    movement_tween.tween_property(player, "position", _cell_pos(movement_target), maxf(remaining / animation_reference_speed, 0.001))
     movement_tween.tween_callback(_finish_step)
 
 func _decelerate_to_grid() -> void:

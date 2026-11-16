@@ -7,6 +7,7 @@ var state := ""
 var direction := "down"
 var walk_scale := 0.48
 var run_scale := 0.48
+var run_scales := {}
 
 func setup(target: AnimatedSprite2D) -> void:
     sprite = target
@@ -17,6 +18,34 @@ func _clear_motion() -> void:
         motion.kill()
     sprite.scale = base_scale
     sprite.rotation = 0.0
+
+func _cycle_phase() -> float:
+    var name := String(sprite.animation)
+    var count := sprite.sprite_frames.get_frame_count(name)
+    var total := 0.0
+    var elapsed := 0.0
+    for i in range(count):
+        var duration := sprite.sprite_frames.get_frame_duration(name, i)
+        total += duration
+        if i < sprite.frame:
+            elapsed += duration
+        elif i == sprite.frame:
+            elapsed += duration * sprite.frame_progress
+    return elapsed / total if total > 0.0 else 0.0
+
+func _restore_cycle(phase: float) -> void:
+    var name := String(sprite.animation)
+    var count := sprite.sprite_frames.get_frame_count(name)
+    var total := 0.0
+    for i in range(count):
+        total += sprite.sprite_frames.get_frame_duration(name, i)
+    var remaining := clampf(phase, 0.0, 0.999999) * total
+    for i in range(count):
+        var duration := sprite.sprite_frames.get_frame_duration(name, i)
+        if remaining < duration:
+            sprite.set_frame_and_progress(i, remaining / duration)
+            return
+        remaining -= duration
 
 func idle(facing: String) -> void:
     if state == "idle" and direction == facing and motion and motion.is_valid():
@@ -35,20 +64,28 @@ func idle(facing: String) -> void:
 func walk(facing: String) -> void:
     if state == "walk" and direction == facing and sprite.is_playing():
         return
+    var keep_phase := state == "run" and direction == facing
+    var phase := _cycle_phase() if keep_phase else 0.0
     _clear_motion()
     direction = facing
     state = "walk"
     sprite.scale = Vector2.ONE * walk_scale
     sprite.play("walk_" + facing)
+    if keep_phase:
+        _restore_cycle(phase)
 
 func run(facing: String) -> void:
     if state == "run" and direction == facing and sprite.is_playing():
         return
+    var keep_phase := state == "walk" and direction == facing
+    var phase := _cycle_phase() if keep_phase else 0.0
     _clear_motion()
     direction = facing
     state = "run"
-    sprite.scale = Vector2.ONE * run_scale
+    sprite.scale = Vector2.ONE * float(run_scales.get(facing, run_scale))
     sprite.play("run_" + facing)
+    if keep_phase:
+        _restore_cycle(phase)
 
 func investigate(facing: String) -> void:
     _clear_motion()

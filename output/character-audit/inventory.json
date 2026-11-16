@@ -45,25 +45,49 @@
     "animation": "run_down",
     "frame": 0,
     "image": "run_down-0.png",
-    "scale": 0.479999989271164
+    "scale": 0.386310011148453
   },
   {
     "animation": "run_down",
     "frame": 1,
     "image": "run_down-1.png",
-    "scale": 0.479999989271164
+    "scale": 0.386310011148453
   },
   {
     "animation": "run_down",
     "frame": 2,
     "image": "run_down-2.png",
-    "scale": 0.479999989271164
+    "scale": 0.386310011148453
   },
   {
     "animation": "run_down",
     "frame": 3,
     "image": "run_down-3.png",
-    "scale": 0.479999989271164
+    "scale": 0.386310011148453
+  },
+  {
+    "animation": "run_down",
+    "frame": 4,
+    "image": "run_down-4.png",
+    "scale": 0.386310011148453
+  },
+  {
+    "animation": "run_down",
+    "frame": 5,
+    "image": "run_down-5.png",
+    "scale": 0.386310011148453
+  },
+  {
+    "animation": "run_down",
+    "frame": 6,
+    "image": "run_down-6.png",
+    "scale": 0.386310011148453
+  },
+  {
+    "animation": "run_down",
+    "frame": 7,
+    "image": "run_down-7.png",
+    "scale": 0.386310011148453
   },
   {
     "animation": "investigate_down",
@@ -129,25 +153,49 @@
     "animation": "run_left",
     "frame": 0,
     "image": "run_left-0.png",
-    "scale": 0.479999989271164
+    "scale": 0.396979987621307
   },
   {
     "animation": "run_left",
     "frame": 1,
     "image": "run_left-1.png",
-    "scale": 0.479999989271164
+    "scale": 0.396979987621307
   },
   {
     "animation": "run_left",
     "frame": 2,
     "image": "run_left-2.png",
-    "scale": 0.479999989271164
+    "scale": 0.396979987621307
   },
   {
     "animation": "run_left",
     "frame": 3,
     "image": "run_left-3.png",
-    "scale": 0.479999989271164
+    "scale": 0.396979987621307
+  },
+  {
+    "animation": "run_left",
+    "frame": 4,
+    "image": "run_left-4.png",
+    "scale": 0.396979987621307
+  },
+  {
+    "animation": "run_left",
+    "frame": 5,
+    "image": "run_left-5.png",
+    "scale": 0.396979987621307
+  },
+  {
+    "animation": "run_left",
+    "frame": 6,
+    "image": "run_left-6.png",
+    "scale": 0.396979987621307
+  },
+  {
+    "animation": "run_left",
+    "frame": 7,
+    "image": "run_left-7.png",
+    "scale": 0.396979987621307
   },
   {
     "animation": "investigate_left",
@@ -213,25 +261,49 @@
     "animation": "run_right",
     "frame": 0,
     "image": "run_right-0.png",
-    "scale": 0.479999989271164
+    "scale": 0.395990014076233
   },
   {
     "animation": "run_right",
     "frame": 1,
     "image": "run_right-1.png",
-    "scale": 0.479999989271164
+    "scale": 0.395990014076233
   },
   {
     "animation": "run_right",
     "frame": 2,
     "image": "run_right-2.png",
-    "scale": 0.479999989271164
+    "scale": 0.395990014076233
   },
   {
     "animation": "run_right",
     "frame": 3,
     "image": "run_right-3.png",
-    "scale": 0.479999989271164
+    "scale": 0.395990014076233
+  },
+  {
+    "animation": "run_right",
+    "frame": 4,
+    "image": "run_right-4.png",
+    "scale": 0.395990014076233
+  },
+  {
+    "animation": "run_right",
+    "frame": 5,
+    "image": "run_right-5.png",
+    "scale": 0.395990014076233
+  },
+  {
+    "animation": "run_right",
+    "frame": 6,
+    "image": "run_right-6.png",
+    "scale": 0.395990014076233
+  },
+  {
+    "animation": "run_right",
+    "frame": 7,
+    "image": "run_right-7.png",
+    "scale": 0.395990014076233
   },
   {
     "animation": "investigate_right",
@@ -297,25 +369,49 @@
     "animation": "run_up",
     "frame": 0,
     "image": "run_up-0.png",
-    "scale": 0.479999989271164
+    "scale": 0.388209998607636
   },
   {
     "animation": "run_up",
     "frame": 1,
     "image": "run_up-1.png",
-    "scale": 0.479999989271164
+    "scale": 0.388209998607636
   },
   {
     "animation": "run_up",
     "frame": 2,
     "image": "run_up-2.png",
-    "scale": 0.479999989271164
+    "scale": 0.388209998607636
   },
   {
     "animation": "run_up",
     "frame": 3,
     "image": "run_up-3.png",
-    "scale": 0.479999989271164
+    "scale": 0.388209998607636
+  },
+  {
+    "animation": "run_up",
+    "frame": 4,
+    "image": "run_up-4.png",
+    "scale": 0.388209998607636
+  },
+  {
+    "animation": "run_up",
+    "frame": 5,
+    "image": "run_up-5.png",
+    "scale": 0.388209998607636
+  },
+  {
+    "animation": "run_up",
+    "frame": 6,
+    "image": "run_up-6.png",
+    "scale": 0.388209998607636
+  },
+  {
+    "animation": "run_up",
+    "frame": 7,
+    "image": "run_up-7.png",
+    "scale": 0.388209998607636
   },
   {
     "animation": "investigate_up",
