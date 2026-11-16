@@ -114,8 +114,15 @@ func run_checks() -> void:
     check(lab.player.animation == "investigate_down", "面向下调查使用逐帧动作")
     await create_timer(0.8).timeout
     check(lab.character_motion.state == "idle" and lab.player.animation == "idle_down", "逐帧调查结束后恢复待机")
+    lab.character_motion.investigate("left")
+    check(lab.player.animation == "investigate_left", "左向调查使用逐帧动作")
+    await create_timer(0.8).timeout
+    check(lab.character_motion.state == "idle" and lab.player.animation == "idle_left", "左向逐帧调查结束恢复待机")
     lab.character_motion.investigate("right")
     check(lab.player.animation == "investigate_right", "右向调查使用逐帧动作")
+    await create_timer(0.8).timeout
+    check(lab.character_motion.state == "idle" and lab.player.animation == "idle_right", "右向逐帧调查结束恢复待机")
+    lab.character_motion.investigate("right")
     lab.character_motion.walk("up")
     check(lab.character_motion.state == "walk" and lab.player.animation == "walk_up", "行走可中断调查动作")
     await create_timer(0.8).timeout
