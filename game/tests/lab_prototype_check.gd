@@ -151,11 +151,13 @@ func run_checks() -> void:
     await create_timer(0.04).timeout
     check(lab.moving and is_equal_approx(lab.current_step_time, 0.32), "水平起步使用较慢速度")
     var start_x: float = lab.player.position.x
+    var start_animation_speed: float = lab.player.speed_scale
     await create_timer(0.07).timeout
     var mid_x: float = lab.player.position.x
     await create_timer(0.07).timeout
     var later_x: float = lab.player.position.x
     check(later_x - mid_x > mid_x - start_x, "起步阶段实际位移逐渐增加")
+    check(lab.player.speed_scale > start_animation_speed, "起步时动画速度跟随移动加快")
     await create_timer(0.20).timeout
     check(lab.step_run >= 2 and lab.current_step_time <= 0.16, "连续行走逐步加速")
     await create_timer(0.12).timeout
@@ -164,11 +166,13 @@ func run_checks() -> void:
     await create_timer(0.04).timeout
     check(lab.moving and lab.release_slowed, "松键时当前格内减速")
     var release_x: float = lab.player.position.x
+    var release_animation_speed: float = lab.player.speed_scale
     await create_timer(0.05).timeout
     var coast_x: float = lab.player.position.x
     await create_timer(0.05).timeout
     var settle_x: float = lab.player.position.x
     check(settle_x - coast_x < coast_x - release_x, "松键后实际位移逐渐减小")
+    check(lab.player.speed_scale < release_animation_speed, "松键时动画速度跟随移动减慢")
     await create_timer(0.5).timeout
     var stopped_position: Vector2 = lab.player.position
     check(not lab.moving and stopped_position.distance_to(lab._cell_pos(lab.player_grid)) < 0.01, "减速后停在当前网格")

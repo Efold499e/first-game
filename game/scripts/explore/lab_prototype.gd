@@ -33,6 +33,8 @@ var movement_target := Vector2i.ZERO
 var step_run := 0
 var current_step_time := STEP_TIME
 var release_slowed := false
+var animation_previous_position := Vector2.ZERO
+var animation_reference_speed := 0.0
 var dialogue_open := false
 var player: AnimatedSprite2D
 var character_motion: Node
@@ -623,6 +625,12 @@ func _process(_delta: float) -> void:
     if dialogue_open or overview:
         return
     if moving:
+        # Match animation cadence to the actual tween velocity, including the
+        # curved start and the separate deceleration tween after key release.
+        if _delta > 0.0 and animation_reference_speed > 0.0:
+            var actual_speed := player.position.distance_to(animation_previous_position) / _delta
+            player.speed_scale = clampf(actual_speed / animation_reference_speed, 0.0, 1.5)
+            animation_previous_position = player.position
         if not release_slowed and movement_direction in ["left", "right"] and not Input.is_action_pressed("ui_" + movement_direction):
             _decelerate_to_grid()
         return
@@ -714,6 +722,8 @@ func _move_to(target: Vector2i) -> void:
     var horizontal := facing in ["left", "right"]
     var running := Input.is_action_pressed("run")
     var steady_time := RUN_STEP_TIME if running else STEP_TIME
+    animation_reference_speed = CELL / steady_time
+    animation_previous_position = player.position
     current_step_time = steady_time * 2.0 if horizontal and step_run == 0 else steady_time
     step_run += 1
     if running:
