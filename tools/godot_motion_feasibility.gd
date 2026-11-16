@@ -16,12 +16,10 @@ func _run() -> void:
         quit(2)
         return
     var sheet := Image.new()
-    if sheet.load(args[0]) != OK or sheet.get_width() % 4 != 0 or sheet.get_height() % 2 != 0:
-        push_error("Missing sheet or invalid 4x2 dimensions")
+    if sheet.load(args[0]) != OK or sheet.get_width() < 4 or sheet.get_height() < 2:
+        push_error("Missing sheet or image too small for 4x2")
         quit(2)
         return
-    var cell_w := sheet.get_width() / 4
-    var cell_h := sheet.get_height() / 2
     var texture := ImageTexture.create_from_image(sheet)
     var frames := SpriteFrames.new()
     frames.add_animation("experiment")
@@ -29,7 +27,13 @@ func _run() -> void:
     frames.set_animation_loop("experiment", true)
     var bounds: Array[Rect2i] = []
     for i in range(8):
-        var origin := Vector2i((i % 4) * cell_w, (i / 4) * cell_h)
+        # Divide on integer boundaries even if the generated sheet is not
+        # exactly divisible by 4x2. Individual cells may differ by one pixel.
+        var col := i % 4
+        var row := i / 4
+        var origin := Vector2i(int(floor(col * sheet.get_width() / 4.0)), int(floor(row * sheet.get_height() / 2.0)))
+        var cell_w := int(floor((col + 1) * sheet.get_width() / 4.0)) - origin.x
+        var cell_h := int(floor((row + 1) * sheet.get_height() / 2.0)) - origin.y
         var atlas := AtlasTexture.new()
         atlas.atlas = texture
         atlas.region = Rect2(origin.x, origin.y, cell_w, cell_h)
@@ -94,5 +98,5 @@ func _run() -> void:
             push_error("Frame capture failed: %s" % error)
             quit(4)
             return
-    print("GODOT_MOTION_TEST_OK frames=8 advanced=", advanced, " atlas=", cell_w, "x", cell_h, " bounds=", bounds)
+    print("GODOT_MOTION_TEST_OK frames=8 advanced=", advanced, " sheet=", sheet.get_size(), " bounds=", bounds)
     quit()
