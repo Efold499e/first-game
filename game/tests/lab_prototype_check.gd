@@ -136,11 +136,11 @@ func run_checks() -> void:
     lab.character_motion.idle("up")
     check(is_zero_approx(lab.player.rotation), "切回待机时复位倾斜")
     lab.character_motion.walk("left")
-    check(lab.player.sprite_frames.get_frame_count("walk_left") == 4 and is_equal_approx(lab.player.scale.x, 0.245), "左向行走使用新动作及正确缩放")
+    check(lab.player.sprite_frames.get_frame_count("walk_left") == 4 and is_equal_approx(lab.player.scale.x, 0.56), "左向行走使用新动作及正确缩放")
     lab.character_motion.idle("left")
     check(is_equal_approx(lab.player.scale.x, 0.48), "左向行走结束恢复待机比例")
     lab.character_motion.walk("right")
-    check(lab.player.sprite_frames.get_frame_count("walk_right") == 4 and is_equal_approx(lab.player.scale.x, 0.25), "右向行走使用独立动作及正确缩放")
+    check(lab.player.sprite_frames.get_frame_count("walk_right") == 4 and is_equal_approx(lab.player.scale.x, 0.56), "右向行走使用独立动作及正确缩放")
     lab.character_motion.idle("right")
     check(is_equal_approx(lab.player.scale.x, 0.48), "右向行走结束恢复待机比例")
     lab.player_grid = Vector2i(20, 14)
@@ -184,5 +184,33 @@ func run_checks() -> void:
     await create_timer(0.5).timeout
     check(not lab.moving and lab.player_grid == Vector2i(19, 14), "水平短按只前进一步并停稳")
     check(lab.player.position.distance_to(lab._cell_pos(lab.player_grid)) < 0.01, "短按减速后准确落格")
+    for direction in ["down", "left", "right", "up"]:
+        check(lab.player.sprite_frames.get_frame_count("run_" + direction) == 4, "跑步有独立四向素材：" + direction)
+    var shift := InputEventKey.new()
+    shift.physical_keycode = KEY_SHIFT
+    check(InputMap.event_is_action(shift, "run"), "Shift 映射到跑步")
+    lab.player_grid = Vector2i(20, 14)
+    lab.player.position = lab._cell_pos(lab.player_grid)
+    lab.step_run = 0
+    lab.movement_direction = ""
+    Input.action_press("run")
+    Input.action_press("ui_right")
+    await create_timer(0.27).timeout
+    check(lab.character_motion.state == "run" and lab.player.animation == "run_right", "按住 Shift 和方向键播放跑姿")
+    check(is_equal_approx(lab.current_step_time, lab.RUN_STEP_TIME), "持续跑步比行走更快")
+    Input.action_release("run")
+    await create_timer(0.22).timeout
+    check(lab.character_motion.state == "walk" and lab.player.animation == "walk_right", "松开 Shift 后回到行走")
+    Input.action_release("ui_right")
+    await create_timer(0.5).timeout
+    check(not lab.moving and lab.character_motion.state == "idle", "跑步停止后回到待机并落格")
+    lab.player_grid = Vector2i(38, 4)
+    lab.player.position = lab._cell_pos(lab.player_grid)
+    Input.action_press("run")
+    Input.action_press("ui_right")
+    await create_timer(0.18).timeout
+    Input.action_release("run")
+    Input.action_release("ui_right")
+    check(lab.player_grid == Vector2i(38, 4) and not lab.moving, "跑步撞墙不穿越障碍")
     print("LAB_TEST_RESULT failures=", failures.size())
     quit(0 if failures.is_empty() else 1)

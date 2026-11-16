@@ -4,6 +4,7 @@ const CELL := 80
 const WIDTH := 40
 const HEIGHT := 30
 const STEP_TIME := 0.16
+const RUN_STEP_TIME := 0.10
 const ART := "res://assets/lab_candidates/"
 const FACE := {"down": Vector2i.DOWN, "up": Vector2i.UP, "left": Vector2i.LEFT, "right": Vector2i.RIGHT}
 # x, width, head-center x, foot-bottom y in the source sheet. Each frame is
@@ -54,8 +55,14 @@ var recording_direction := ""
 var recording_opened := false
 var recording_closed := false
 var recording_overview := false
+var locomotion_data: Dictionary = {}
 
 func _ready() -> void:
+    if not InputMap.has_action("run"):
+        InputMap.add_action("run")
+        var shift := InputEventKey.new()
+        shift.physical_keycode = KEY_SHIFT
+        InputMap.action_add_event("run", shift)
     floor_texture = load(ART + "floor-study-v1.png")
     var shader := Shader.new()
     shader.code = "shader_type canvas_item; void fragment(){ vec4 c = texture(TEXTURE, UV); c.a = smoothstep(0.12, 0.38, c.a); COLOR = c; }"
@@ -390,6 +397,26 @@ func _spawn_player() -> void:
         walk_frame.atlas = right_walk
         walk_frame.region = Rect2(item[0], 0, item[1], 724)
         frames.add_frame("walk_right", walk_frame)
+    # Locomotion candidates share an explicit per-frame head anchor, so the
+    # sprite stays stable while the legs retain their drawn movement.
+    var parsed = JSON.parse_string(FileAccess.get_file_as_string(ART + "protagonist_locomotion_metadata.json"))
+    if parsed is Dictionary:
+        locomotion_data = parsed
+        for action in ["walk", "run"]:
+            var action_data: Dictionary = locomotion_data[action]
+            var motion_sheet: Texture2D = load(ART + action_data["filename"])
+            for dir in ["down", "left", "right", "up"]:
+                var motion_name: String = str(action) + "_" + str(dir)
+                if frames.has_animation(motion_name):
+                    frames.remove_animation(motion_name)
+                frames.add_animation(motion_name)
+                frames.set_animation_speed(motion_name, 8.0 if action == "walk" else 10.0)
+                for spec in action_data["directions"][dir]:
+                    var region: Array = spec["region"]
+                    var atlas := AtlasTexture.new()
+                    atlas.atlas = motion_sheet
+                    atlas.region = Rect2(region[0], region[1], region[2], region[3])
+                    frames.add_frame(motion_name, atlas)
     var gestures: Texture2D = load(ART + "protagonist-interaction-four-directions-v1.png")
     for dir in ["left", "right"]:
         var gesture_name: String = "investigate_" + str(dir)
@@ -463,6 +490,14 @@ func _align_player_frame() -> void:
     var centres := {"down": [250.0, 184.5, 125.0], "left": [246.5, 183.0, 124.0], "right": [244.0, 173.0, 122.0], "up": [249.5, 184.0, 120.0]}
     var bottoms := {"down": [353.0, 352.0, 353.0], "left": [346.0, 346.0, 346.0], "right": [339.0, 339.0, 339.0], "up": [342.0, 342.0, 341.0]}
     var parts := String(player.animation).split("_")
+    if parts.size() == 2 and parts[0] in ["walk", "run"] and locomotion_data.has(parts[0]):
+        var data: Dictionary = locomotion_data[parts[0]]["directions"][parts[1]][player.frame]
+        var region: Array = data["region"]
+        var sprite_scale: float = locomotion_data[parts[0]]["scale"]
+        # Target the head top at -133 world units. Do not align every lowest
+        # foot pixel: running poses may legitimately leave the ground.
+        player.offset = Vector2(region[2] / 2.0 - float(data["head_x"]), region[3] / 2.0 - float(data["top"]) - 133.0 / sprite_scale)
+        return
     if String(player.animation) == "investigate_up":
         var index: int = [0, 1, 2, 1, 0][player.frame % 5]
         var data: Array = BACK_GESTURE[index]
@@ -677,10 +712,15 @@ func _move_to(target: Vector2i) -> void:
         step_run = 0
     movement_direction = facing
     var horizontal := facing in ["left", "right"]
-    current_step_time = 0.32 if horizontal and step_run == 0 else STEP_TIME
+    var running := Input.is_action_pressed("run")
+    var steady_time := RUN_STEP_TIME if running else STEP_TIME
+    current_step_time = steady_time * 2.0 if horizontal and step_run == 0 else steady_time
     step_run += 1
-    character_motion.walk(facing)
-    player.speed_scale = STEP_TIME / current_step_time if horizontal else 1.0
+    if running:
+        character_motion.run(facing)
+    else:
+        character_motion.walk(facing)
+    player.speed_scale = steady_time / current_step_time if horizontal else 1.0
     movement_tween = create_tween()
     var property := movement_tween.tween_property(player, "position", _cell_pos(target), current_step_time)
     if horizontal and step_run == 1:

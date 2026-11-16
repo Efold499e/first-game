@@ -5,6 +5,8 @@ var base_scale := Vector2(0.48, 0.48)
 var motion: Tween
 var state := ""
 var direction := "down"
+var walk_scale := 0.56
+var run_scale := 0.61
 
 func setup(target: AnimatedSprite2D) -> void:
     sprite = target
@@ -36,8 +38,17 @@ func walk(facing: String) -> void:
     _clear_motion()
     direction = facing
     state = "walk"
-    sprite.scale = Vector2(0.245, 0.245) if facing == "left" else (Vector2(0.25, 0.25) if facing == "right" else base_scale)
+    sprite.scale = Vector2.ONE * walk_scale
     sprite.play("walk_" + facing)
+
+func run(facing: String) -> void:
+    if state == "run" and direction == facing and sprite.is_playing():
+        return
+    _clear_motion()
+    direction = facing
+    state = "run"
+    sprite.scale = Vector2.ONE * run_scale
+    sprite.play("run_" + facing)
 
 func investigate(facing: String) -> void:
     _clear_motion()
