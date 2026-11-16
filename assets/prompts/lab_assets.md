@@ -37,3 +37,5 @@
 `protagonist-walk-sheet-v4.png`：以既有 Q 版行走图为参考，四方向各四姿、绿底；要求正背反向脚交替。仅正背候选接入，左右侧步态仍重复。原图每个人物实际并非等宽间隔，游戏采用单帧坐标与锚点校正。
 
 `protagonist-interaction-four-directions-v1.png`：参照 v4 行走图，要求四方向站立、俯身、伸手三姿，绿底；左右三姿接入，按脚底与既有站姿做逐帧偏移。背向伸手朝侧方，尚不合适；正面已有动作。`protagonist-walk-sheet-v4-side-edit.png` 是尝试修正 v4 侧向的生成式微调，脚步仍近似，未使用。
+
+左向行走 `protagonist-side-walk-v4-highstep.png` 原稿抬膝过高；`protagonist-side-walk-v4-edited.png` 为对原图用 imagegen 直接调整抬腿得到的候选，已单独切帧、校准锚点并接入。背向互动 `protagonist-interaction-back-attempt-v2.png` 仍是侧伸手，未使用。
