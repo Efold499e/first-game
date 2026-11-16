@@ -1,0 +1,63 @@
+extends Node
+## Short procedural motions for the prototype. The underlying walk drawings remain placeholders.
+var sprite: AnimatedSprite2D
+var base_scale := Vector2(0.48, 0.48)
+var motion: Tween
+var state := ""
+var direction := "down"
+
+func setup(target: AnimatedSprite2D) -> void:
+    sprite = target
+    sprite.animation_finished.connect(_on_animation_finished)
+
+func _clear_motion() -> void:
+    if motion and motion.is_valid():
+        motion.kill()
+    sprite.scale = base_scale
+    sprite.rotation = 0.0
+
+func idle(facing: String) -> void:
+    if state == "idle" and direction == facing and motion and motion.is_valid():
+        return
+    _clear_motion()
+    direction = facing
+    state = "idle"
+    sprite.play("idle_" + facing)
+    # Quiet breathing, anchored at the sprite's foot position.
+    motion = create_tween().set_loops()
+    motion.tween_property(sprite, "scale", base_scale * Vector2(1.0, 1.018), 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    motion.tween_property(sprite, "scale", base_scale, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func walk(facing: String) -> void:
+    if state == "walk" and direction == facing and sprite.is_playing():
+        return
+    _clear_motion()
+    direction = facing
+    state = "walk"
+    sprite.play("walk_" + facing)
+
+func investigate(facing: String) -> void:
+    _clear_motion()
+    direction = facing
+    state = "investigate"
+    if facing == "down" and sprite.sprite_frames.has_animation("investigate_down"):
+        sprite.scale = Vector2(0.33, 0.33)
+        sprite.play("investigate_down")
+        return
+    sprite.play("idle_" + facing)
+    # A small lean is only an interim gesture, not a replacement for drawn reach frames.
+    var lean := -0.07 if facing == "left" else 0.07
+    if facing == "up" or facing == "down":
+        lean = 0.0
+    motion = create_tween()
+    motion.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    motion.tween_property(sprite, "rotation", lean, 0.18)
+    motion.tween_property(sprite, "scale", base_scale * Vector2(1.0, 0.97), 0.12)
+    motion.tween_interval(0.12)
+    motion.tween_property(sprite, "scale", base_scale, 0.16)
+    motion.parallel().tween_property(sprite, "rotation", 0.0, 0.16)
+    motion.tween_callback(func(): idle(direction))
+
+func _on_animation_finished() -> void:
+    if state == "investigate" and sprite.animation == "investigate_down":
+        idle(direction)

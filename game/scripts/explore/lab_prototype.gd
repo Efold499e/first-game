@@ -14,6 +14,7 @@ var facing := "left"
 var moving := false
 var dialogue_open := false
 var player: AnimatedSprite2D
+var character_motion: Node
 var world: Node2D
 var dialogue_panel: PanelContainer
 var dialogue_label: Label
@@ -49,15 +50,55 @@ func _ready() -> void:
     _setup_overview()
     _setup_ui()
     queue_redraw()
+    if OS.get_cmdline_user_args().has("lab-action-record"):
+        _record_action.call_deferred()
+    if OS.get_cmdline_user_args().has("lab-action-capture"):
+        _capture_action.call_deferred()
     if OS.get_cmdline_user_args().has("lab-record"):
         recording_enabled = true
         player_grid = Vector2i(32, 3)
         facing = "right"
-        player.play("idle_right")
+        character_motion.idle("right")
         player.position = _cell_pos(player_grid)
         camera.reset_smoothing()
+        _set_closeup(true)
     if OS.get_cmdline_user_args().has("lab-capture") or OS.get_cmdline_user_args().has("lab-capture-workstations") or OS.get_cmdline_user_args().has("lab-capture-dialogue") or OS.get_cmdline_user_args().has("lab-capture-overview") or OS.get_cmdline_user_args().has("lab-capture-left") or OS.get_cmdline_user_args().has("lab-capture-door"):
         _capture_preview.call_deferred()
+
+func _record_action() -> void:
+    player_grid = Vector2i(20, 14)
+    interactions[Vector2i(20, 15)] = "动作样板：检查物件。"
+    player.position = _cell_pos(player_grid)
+    facing = "down"
+    character_motion.idle(facing)
+    camera.reset_smoothing()
+    _set_closeup(true)
+    await get_tree().create_timer(0.7).timeout
+    var input := InputEventKey.new()
+    input.physical_keycode = KEY_Z
+    input.pressed = true
+    _unhandled_input(input)
+    await get_tree().create_timer(2.0).timeout
+    if dialogue_open:
+        _close_dialogue()
+
+func _capture_action() -> void:
+    player_grid = Vector2i(20, 14)
+    interactions[Vector2i(20, 15)] = "动作样板：检查物件。"
+    player.position = _cell_pos(player_grid)
+    facing = "down"
+    character_motion.idle(facing)
+    camera.reset_smoothing()
+    _set_closeup(true)
+    var input := InputEventKey.new()
+    input.physical_keycode = KEY_Z
+    input.pressed = true
+    _unhandled_input(input)
+    await get_tree().create_timer(0.30).timeout
+    await RenderingServer.frame_post_draw
+    var path := ProjectSettings.globalize_path("res://") + "../tmp/lab-action-capture.png"
+    print("LAB_ACTION_CAPTURE=", get_viewport().get_texture().get_image().save_png(path))
+    get_tree().quit()
 
 func _capture_preview() -> void:
     var args := OS.get_cmdline_user_args()
@@ -267,13 +308,31 @@ func _spawn_player() -> void:
                 atlas.atlas = sheet
                 atlas.region = Rect2(col * 362, rows[direction] * 362, 362, 362)
                 frames.add_frame(anim, atlas)
+    # Candidate front-facing inspection/hand gesture, keyed from its green background.
+    var action_sheet: Texture2D = load(ART + "protagonist-actions-front-v1.png")
+    frames.add_animation("investigate_down")
+    frames.set_animation_speed("investigate_down", 8.0)
+    frames.set_animation_loop("investigate_down", false)
+    for col in [0, 2, 3, 4, 5]:
+        var action_frame := AtlasTexture.new()
+        action_frame.atlas = action_sheet
+        action_frame.region = Rect2(col * 362, 0, 362, 724)
+        frames.add_frame("investigate_down", action_frame)
     player.sprite_frames = frames
-    player.material = alpha_material
+    var character_shader := Shader.new()
+    character_shader.code = "shader_type canvas_item; void fragment(){ vec4 c = texture(TEXTURE, UV); float green = c.g - max(c.r,c.b); c.a *= 1.0 - smoothstep(0.10,0.32,green); c.g = min(c.g, max(c.r,c.b) * 1.04); c.a = smoothstep(0.12,0.38,c.a); COLOR = c; }"
+    var character_material := ShaderMaterial.new()
+    character_material.shader = character_shader
+    player.material = character_material
     player.scale = Vector2(0.48, 0.48)
     player.frame_changed.connect(_align_player_frame)
+    player.animation_changed.connect(_align_player_frame)
     player.position = _cell_pos(player_grid)
     world.add_child(player)
-    player.play("idle_left")
+    character_motion = preload("res://scripts/explore/character_motion.gd").new()
+    add_child(character_motion)
+    character_motion.setup(player)
+    character_motion.idle("left")
     _align_player_frame()
     camera = Camera2D.new()
     camera.position_smoothing_enabled = true
@@ -290,6 +349,9 @@ func _align_player_frame() -> void:
     var centres := {"down": [250.0, 184.5, 125.0], "left": [246.5, 183.0, 124.0], "right": [244.0, 173.0, 122.0], "up": [249.5, 184.0, 120.0]}
     var bottoms := {"down": [353.0, 352.0, 353.0], "left": [346.0, 346.0, 346.0], "right": [339.0, 339.0, 339.0], "up": [342.0, 342.0, 341.0]}
     var parts := String(player.animation).split("_")
+    if String(player.animation) == "investigate_down":
+        player.offset = Vector2(0, -172)
+        return
     if parts.size() != 2 or not centres.has(parts[1]):
         return
     var col: int = 1 if parts[0] == "idle" else [0, 1, 2, 1][player.frame % 4]
@@ -378,7 +440,7 @@ func _process(_delta: float) -> void:
         if not blocked.has(target):
             _move_to(target)
         else:
-            player.play("idle_" + facing)
+            character_motion.idle(facing)
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F1:
@@ -416,6 +478,7 @@ func _unhandled_input(event: InputEvent) -> void:
                 elif target.x == WIDTH - 1 and target.y in [25, 26]:
                     rear_door_open = true
                     queue_redraw()
+                character_motion.investigate(facing)
                 dialogue_label.text = "主角  ·  " + str(interactions[target]) + "\n\n                  Z / Enter 继续"
                 dialogue_panel.show()
                 dialogue_open = true
@@ -437,9 +500,7 @@ func _teleport_from_overview(mouse: Vector2) -> void:
 
 func _move_to(target: Vector2i) -> void:
     moving = true
-    var animation := "walk_" + facing
-    if player.animation != animation or not player.is_playing():
-        player.play(animation)
+    character_motion.walk(facing)
     var tween := create_tween()
     tween.tween_property(player, "position", _cell_pos(target), STEP_TIME)
     tween.tween_callback(func():
@@ -448,10 +509,10 @@ func _move_to(target: Vector2i) -> void:
         if overview_pending:
             overview_pending = false
             _toggle_overview()
-            player.play("idle_" + facing)
+            character_motion.idle(facing)
             return
         if not Input.is_action_pressed("ui_" + facing):
-            player.play("idle_" + facing))
+            character_motion.idle(facing))
 
 func _recording_tick(delta: float) -> void:
     recording_time += delta
@@ -486,3 +547,4 @@ func _recording_tick(delta: float) -> void:
         recording_direction = desired
         if not recording_direction.is_empty():
             Input.action_press(recording_direction)
+

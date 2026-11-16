@@ -29,3 +29,7 @@
 参考开源项目 sprite-sheet-creator 的分帧提示思路：每个方向明确区分左脚前、并脚、右脚前、并脚；固定位置、比例、脚底和角色设计。以 `protagonist-walk-sheet-v2.png` 为参考生成 `protagonist-walk-attempt-v3.png`（四行四列；正、左、右、背），但生成图的左右跨步依旧近似且透明背景杂色严重，不用于游戏。参考：https://github.com/blendi-remade/sprite-sheet-creator/blob/master/app/api/generate-sprite-sheet/route.ts 。后续需继续针对相反迈步姿势与透明边缘制作和逐帧验收。
 
 再次尝试将侧面单独拆出、三帧、纯绿背景，结果 `assets/drafts/lab/protagonist-side-attempt-v2.png` 的前后脚造型依然近乎相同；尽管手臂有变化，不能当作已解决的交替迈步素材，未接入。
+
+## 动作样板试作（2026-11-16）
+
+`protagonist-actions-front-v1.png`：以 v2 Q 版行走图为参考，提示词要求同一人物正面六姿：站立、闭眼、低头、伸手、收手、站立，纯绿底。样板取其中五姿做朝下调查，Godot shader 去除绿色并消除绿边；不同方向暂不复用这张正面图。角色、过渡和抠边仍待验收。`protagonist-side-attempt-v3.png`：基于设定图尝试六格侧面行走，比例偏长且腿部交替不清，未使用。

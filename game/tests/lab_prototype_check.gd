@@ -105,5 +105,20 @@ func run_checks() -> void:
     await create_timer(0.3).timeout
     check(lab.overview and not lab.overview_pending, "移动中请求全图会在步伐结束后打开")
     lab._toggle_overview()
+    lab.character_motion.investigate("left")
+    check(lab.character_motion.state == "investigate", "调查时进入动作状态")
+    await create_timer(0.8).timeout
+    check(lab.character_motion.state == "idle" and lab.player.animation == "idle_left", "调查动作结束后恢复面向和待机")
+    lab.character_motion.investigate("down")
+    check(lab.player.animation == "investigate_down", "面向下调查使用逐帧动作")
+    await create_timer(0.8).timeout
+    check(lab.character_motion.state == "idle" and lab.player.animation == "idle_down", "逐帧调查结束后恢复待机")
+    lab.character_motion.investigate("right")
+    lab.character_motion.walk("up")
+    check(lab.character_motion.state == "walk" and lab.player.animation == "walk_up", "行走可中断调查动作")
+    await create_timer(0.8).timeout
+    check(lab.character_motion.state == "walk" and lab.player.animation == "walk_up", "已取消的调查不会覆盖后续动作")
+    lab.character_motion.idle("up")
+    check(is_zero_approx(lab.player.rotation), "切回待机时复位倾斜")
     print("LAB_TEST_RESULT failures=", failures.size())
     quit(0 if failures.is_empty() else 1)
