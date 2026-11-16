@@ -13,6 +13,11 @@ const WALK_V4 := {
     "up": [[158, 182, 248.5, 340], [388, 180, 477.5, 339], [610, 182, 700.5, 340], [829, 181, 918.5, 339]]
 }
 
+const SIDE_GESTURE := {
+    "left": [[159, 180, 237.5, 343], [410, 184, 529.0, 343], [722, 204, 829.5, 343]],
+    "right": [[149, 182, 256.5, 337], [446, 182, 519.0, 337], [742, 203, 849.5, 337]]
+}
+
 var blocked := {}
 var interactions := {}
 var player_grid := Vector2i(30, 5)
@@ -90,10 +95,10 @@ func _audit_motion_frames() -> void:
     await RenderingServer.frame_post_draw
     get_viewport().get_texture().get_image().save_png(directory + "background.png")
     player.visible = true
-    for spec in [["idle_down", 0], ["idle_down", 1], ["investigate_down", 0], ["investigate_down", 1], ["investigate_down", 2], ["investigate_down", 3], ["investigate_down", 4], ["walk_down", 0], ["walk_down", 1], ["walk_down", 2], ["walk_down", 3], ["walk_up", 0], ["walk_up", 1], ["walk_up", 2], ["walk_up", 3]]:
+    for spec in [["idle_down", 0], ["idle_down", 1], ["investigate_down", 0], ["investigate_down", 1], ["investigate_down", 2], ["investigate_down", 3], ["investigate_down", 4], ["walk_down", 0], ["walk_down", 1], ["walk_down", 2], ["walk_down", 3], ["walk_up", 0], ["walk_up", 1], ["walk_up", 2], ["walk_up", 3], ["idle_left", 0], ["investigate_left", 0], ["investigate_left", 1], ["investigate_left", 2], ["investigate_left", 3], ["investigate_left", 4], ["idle_right", 0], ["investigate_right", 0], ["investigate_right", 1], ["investigate_right", 2], ["investigate_right", 3], ["investigate_right", 4]]:
         player.play(spec[0])
         player.pause()
-        player.scale = Vector2(0.48, 0.48) if String(spec[0]).begins_with("walk_") else Vector2(0.33, 0.33)
+        player.scale = Vector2(0.33, 0.33) if String(spec[0]) in ["idle_down", "investigate_down"] else Vector2(0.48, 0.48)
         player.frame = spec[1]
         _align_player_frame()
         await RenderingServer.frame_post_draw
@@ -358,6 +363,19 @@ func _spawn_player() -> void:
             walk_frame.atlas = walk_sheet
             walk_frame.region = Rect2(item[0], row * 362, item[1], 362)
             frames.add_frame(name, walk_frame)
+    var gestures: Texture2D = load(ART + "protagonist-interaction-four-directions-v1.png")
+    for dir in ["left", "right"]:
+        var gesture_name: String = "investigate_" + str(dir)
+        frames.add_animation(gesture_name)
+        frames.set_animation_speed(gesture_name, 8.0)
+        frames.set_animation_loop(gesture_name, false)
+        var row := 1 if dir == "left" else 2
+        for index in [0, 1, 2, 1, 0]:
+            var item: Array = SIDE_GESTURE[dir][index]
+            var gesture_frame := AtlasTexture.new()
+            gesture_frame.atlas = gestures
+            gesture_frame.region = Rect2(item[0], row * 362, item[1], 362)
+            frames.add_frame(gesture_name, gesture_frame)
     # Candidate front-facing inspection/hand gesture, keyed from its green background.
     var action_sheet: Texture2D = load(ART + "protagonist-actions-front-v1.png")
     frames.remove_animation("idle_down")
@@ -407,6 +425,15 @@ func _align_player_frame() -> void:
     var centres := {"down": [250.0, 184.5, 125.0], "left": [246.5, 183.0, 124.0], "right": [244.0, 173.0, 122.0], "up": [249.5, 184.0, 120.0]}
     var bottoms := {"down": [353.0, 352.0, 353.0], "left": [346.0, 346.0, 346.0], "right": [339.0, 339.0, 339.0], "up": [342.0, 342.0, 341.0]}
     var parts := String(player.animation).split("_")
+    if String(player.animation) in ["investigate_left", "investigate_right"]:
+        var dir := String(player.animation).trim_prefix("investigate_")
+        var index: int = [0, 1, 2, 1, 0][player.frame % 5]
+        var data: Array = SIDE_GESTURE[dir][index]
+        # Match the existing side idle's foot anchor; the two idle views are asymmetric.
+        var foot_x_adjust := -15.5 if dir == "left" else 15.0
+        var foot_y_adjust := 0.0 if dir == "left" else 1.5
+        player.offset = Vector2(data[1] / 2.0 - (data[2] - data[0]) + foot_x_adjust, 52.0 - (data[3] - 181.0) + foot_y_adjust)
+        return
     if String(player.animation) in ["walk_down", "walk_up"]:
         var dir := String(player.animation).trim_prefix("walk_")
         var data: Array = WALK_V4[dir][player.frame % 4]

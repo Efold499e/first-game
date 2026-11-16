@@ -35,3 +35,5 @@
 `protagonist-actions-front-v1.png`：以 v2 Q 版行走图为参考，提示词要求同一人物正面六姿：站立、闭眼、低头、伸手、收手、站立，纯绿底。样板取其中五姿做朝下调查，Godot shader 去除绿色并消除绿边；不同方向暂不复用这张正面图。角色、过渡和抠边仍待验收。`protagonist-side-attempt-v3.png`：基于设定图尝试六格侧面行走，比例偏长且腿部交替不清，未使用。
 
 `protagonist-walk-sheet-v4.png`：以既有 Q 版行走图为参考，四方向各四姿、绿底；要求正背反向脚交替。仅正背候选接入，左右侧步态仍重复。原图每个人物实际并非等宽间隔，游戏采用单帧坐标与锚点校正。
+
+`protagonist-interaction-four-directions-v1.png`：参照 v4 行走图，要求四方向站立、俯身、伸手三姿，绿底；左右三姿接入，按脚底与既有站姿做逐帧偏移。背向伸手朝侧方，尚不合适；正面已有动作。`protagonist-walk-sheet-v4-side-edit.png` 是尝试修正 v4 侧向的生成式微调，脚步仍近似，未使用。

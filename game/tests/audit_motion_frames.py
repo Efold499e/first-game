@@ -26,3 +26,23 @@ bottoms = [row[2] for row in results]
 if max(centers) - min(centers) > 3 or max(bottoms) - min(bottoms) > 2:
     raise SystemExit("FAIL: inconsistent anchor across frames")
 print(f"PASS: center range {max(centers)-min(centers):.1f}px; bottom range {max(bottoms)-min(bottoms)}px")
+
+for direction in ("left", "right"):
+    feet = []
+    for name in [f"idle_{direction}-0"] + [f"investigate_{direction}-{i}" for i in range(5)]:
+        image = np.asarray(Image.open(folder / f"{name}.png").convert("RGB"), dtype=np.int16)
+        mask = (np.max(np.abs(image - base), axis=2) > 15).astype(np.uint8)
+        _, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+        component = 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
+        x, y, width, height, area = stats[component]
+        window = max(6, round(height * 0.08))
+        _, foot_x = np.where(labels[y + height - window:y + height] == component)
+        center = (foot_x.min() + foot_x.max()) / 2
+        bottom = y + height
+        feet.append((center, bottom))
+        print(f"{name}: foot center={center:.1f}, bottom={bottom}")
+    dx = max(row[0] for row in feet) - min(row[0] for row in feet)
+    dy = max(row[1] for row in feet) - min(row[1] for row in feet)
+    if dx > 2 or dy > 2:
+        raise SystemExit(f"FAIL {direction}: foot anchor varies {dx:.1f}px horizontally, {dy}px vertically")
+    print(f"PASS {direction}: foot center range {dx:.1f}px; bottom range {dy}px")

@@ -42,9 +42,9 @@ func investigate(facing: String) -> void:
     _clear_motion()
     direction = facing
     state = "investigate"
-    if facing == "down" and sprite.sprite_frames.has_animation("investigate_down"):
-        sprite.scale = Vector2(0.33, 0.33)
-        sprite.play("investigate_down")
+    if sprite.sprite_frames.has_animation("investigate_" + facing):
+        sprite.scale = Vector2(0.33, 0.33) if facing == "down" else base_scale
+        sprite.play("investigate_" + facing)
         return
     sprite.play("idle_" + facing)
     # A small lean is only an interim gesture, not a replacement for drawn reach frames.
@@ -61,5 +61,5 @@ func investigate(facing: String) -> void:
     motion.tween_callback(func(): idle(direction))
 
 func _on_animation_finished() -> void:
-    if state == "investigate" and sprite.animation == "investigate_down":
+    if state == "investigate" and String(sprite.animation).begins_with("investigate_"):
         idle(direction)
