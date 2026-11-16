@@ -1,0 +1,348 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0dlg00002"]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_scene.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/qte/qte_overlay.gd" id="2"]
+
+[node name="DialogueScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="BGLayer" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PortraitLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Left" type="TextureRect" parent="PortraitLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 100
+offset_top = -900
+offset_right = 500
+offset_bottom = 0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Center" type="TextureRect" parent="PortraitLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200
+offset_top = -900
+offset_right = 200
+offset_bottom = 0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Right" type="TextureRect" parent="PortraitLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -500
+offset_top = -900
+offset_right = -100
+offset_bottom = 0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextBox" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100
+offset_top = -280
+offset_right = -100
+offset_bottom = -30
+
+[node name="VBox" type="VBoxContainer" parent="TextBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20
+offset_top = 15
+offset_right = -20
+offset_bottom = -15
+theme_override_constants/separation = 10
+
+[node name="NameLabel" type="Label" parent="TextBox/VBox"]
+layout_mode = 2
+text = ""
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.9, 0.85, 0.7, 1)
+
+[node name="TextLabel" type="RichTextLabel" parent="TextBox/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+theme_override_font_sizes/normal_font_size = 26
+
+[node name="ChoicePanel" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250
+offset_top = -150
+offset_right = 250
+offset_bottom = 150
+theme_override_constants/separation = 15
+
+[node name="QTEOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("2")
+
+[node name="VBox" type="VBoxContainer" parent="QTEOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250
+offset_top = -100
+offset_right = 250
+offset_bottom = 100
+theme_override_constants/separation = 20
+
+[node name="Prompt" type="Label" parent="QTEOverlay/VBox"]
+layout_mode = 2
+text = "按 SPACE！"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 40
+
+[node name="Progress" type="ProgressBar" parent="QTEOverlay/VBox"]
+layout_mode = 2
+max_value = 2.0
+value = 2.0
+show_percentage = false
+
+[node name="MashLabel" type="Label" parent="QTEOverlay/VBox"]
+visible = false
+layout_mode = 2
+text = "0 / 8"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="TimingBar" type="Control" parent="QTEOverlay/VBox"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(500, 30)
+
+[node name="Track" type="ColorRect" parent="QTEOverlay/VBox/TimingBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="Target" type="ColorRect" parent="QTEOverlay/VBox/TimingBar"]
+layout_mode = 0
+offset_left = 210
+offset_right = 290
+color = Color(0.3, 0.5, 0.9, 1)
+
+[node name="Cursor" type="ColorRect" parent="QTEOverlay/VBox/TimingBar"]
+layout_mode = 0
+offset_right = 8
+offset_bottom = 30
+color = Color(1, 0.9, 0.3, 1)
+
+[node name="ResultLabel" type="Label" parent="QTEOverlay"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200
+offset_top = -40
+offset_right = 200
+offset_bottom = 40
+text = "SUCCESS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 56
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -700
+offset_top = 10
+offset_right = -10
+offset_bottom = 60
+
+[node name="HBox" type="HBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="AutoBtn" type="Button" parent="HUD/HBox"]
+layout_mode = 2
+text = "AUTO"
+theme_override_font_sizes/font_size = 20
+
+[node name="SkipBtn" type="Button" parent="HUD/HBox"]
+layout_mode = 2
+text = "SKIP"
+theme_override_font_sizes/font_size = 20
+
+[node name="LogBtn" type="Button" parent="HUD/HBox"]
+layout_mode = 2
+text = "LOG"
+theme_override_font_sizes/font_size = 20
+
+[node name="SaveBtn" type="Button" parent="HUD/HBox"]
+layout_mode = 2
+text = "SAVE"
+theme_override_font_sizes/font_size = 20
+
+[node name="LoadBtn" type="Button" parent="HUD/HBox"]
+layout_mode = 2
+text = "LOAD"
+theme_override_font_sizes/font_size = 20
+
+[node name="SettingsBtn" type="Button" parent="HUD/HBox"]
+layout_mode = 2
+text = "⚙"
+theme_override_font_sizes/font_size = 20
+
+[node name="MenuBtn" type="Button" parent="HUD/HBox"]
+layout_mode = 2
+text = "MENU"
+theme_override_font_sizes/font_size = 20
+
+[node name="HistoryPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Scroll" type="ScrollContainer" parent="HistoryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200
+offset_top = 60
+offset_right = -200
+offset_bottom = -60
+
+[node name="VBox" type="VBoxContainer" parent="HistoryPanel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="SettingsPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300
+offset_top = -200
+offset_right = 300
+offset_bottom = 200
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30
+offset_top = 30
+offset_right = -30
+offset_bottom = -30
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="SettingsPanel/VBox"]
+layout_mode = 2
+text = "设置"
+theme_override_font_sizes/font_size = 32
+
+[node name="SpeedLabel" type="Label" parent="SettingsPanel/VBox"]
+layout_mode = 2
+text = "文本速度"
+theme_override_font_sizes/font_size = 22
+
+[node name="SpeedSlider" type="HSlider" parent="SettingsPanel/VBox"]
+layout_mode = 2
+min_value = 10.0
+max_value = 60.0
+step = 1.0
+value = 30.0
+
+[node name="BGMLabel" type="Label" parent="SettingsPanel/VBox"]
+layout_mode = 2
+text = "BGM 音量"
+theme_override_font_sizes/font_size = 22
+
+[node name="BGMSlider" type="HSlider" parent="SettingsPanel/VBox"]
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SFXLabel" type="Label" parent="SettingsPanel/VBox"]
+layout_mode = 2
+text = "SFX 音量"
+theme_override_font_sizes/font_size = 22
+
+[node name="SFXSlider" type="HSlider" parent="SettingsPanel/VBox"]
+layout_mode = 2
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="CloseBtn" type="Button" parent="SettingsPanel/VBox"]
+layout_mode = 2
+text = "关闭"
+theme_override_font_sizes/font_size = 22
+
+
+

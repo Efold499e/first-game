@@ -1,0 +1,6 @@
+# cast.txt — 角色注册表
+# 格式: id:显示名:颜色:立绘映射
+
+protagonist:主角:#f5f5f5:protagonist
+senpai:机娘前辈:#c8d8e8:senpai
+narrator:旁白:#999999:

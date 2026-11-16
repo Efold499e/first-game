@@ -1,0 +1,50 @@
+# explore_triggers.txt — 探索模式交互点剧本
+
+@label trigger_lab_desc
+
+@bg lab_day
+
+旁白: 这是机器人战队的实验室。左侧的工作桌上散落着机械零件和打开的笔记本电脑，靠墙的架子上放着几台机器人底盘。
+
+旁白: 右边的服务器机柜嗡嗡作响，绿色指示灯一闪一闪——那是"她们"待的地方。
+
+主角: （这就是我以后要待的地方……大概吧。）
+
+@jump return_to_explore
+
+@label trigger_parts_bench
+
+@bg lab_day
+
+旁白: 工作台上堆满了机械零件——齿轮、舵机、传感器板、还有几根不知道从哪台机器上拆下来的线缆。
+
+主角: 这些零件都是用来做什么的？
+
+旁白: 你试着辨认了几种，但大部分都认不出来。
+
+@jump return_to_explore
+
+@label trigger_server_rack
+
+@bg lab_day
+@sfx door_open
+
+旁白: 服务器机柜。风扇的嗡鸣声从缝隙里传来，指示灯规律地闪烁着。
+
+旁白: 队里的机娘前辈——她的"本体"就在这里面。虽然是投影形态出现在人前，但她真正的意识，运行在这些服务器上。
+
+主角: （原来如此……她平时说的"回去"，是回到这里。）
+
+@jump return_to_explore
+
+@label trigger_door
+
+@bg corridor_day
+
+旁白: 通向走廊的门。外面是理工楼的长廊，放学后能看到其他社团来来往往。
+
+@bg lab_day
+
+@jump return_to_explore
+
+@label return_to_explore

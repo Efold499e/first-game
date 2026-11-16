@@ -1,0 +1,109 @@
+extends SceneTree
+
+var failures: Array[String] = []
+var observed_frames: Array[int] = []
+
+func capture_frame(sprite: AnimatedSprite2D) -> void:
+    if String(sprite.animation).begins_with("walk_") and not observed_frames.has(sprite.frame):
+        observed_frames.append(sprite.frame)
+
+func check(condition: bool, message: String) -> void:
+    if not condition:
+        failures.append(message)
+        printerr("FAIL: ", message)
+    else:
+        print("PASS: ", message)
+
+func reachable(lab, start: Vector2i) -> Dictionary:
+    var visited := {start: true}
+    var pending: Array[Vector2i] = [start]
+    var index := 0
+    while index < pending.size():
+        var current := pending[index]
+        index += 1
+        for direction in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+            var next: Vector2i = current + direction
+            if next.x < 0 or next.y < 0 or next.x >= lab.WIDTH or next.y >= lab.HEIGHT:
+                continue
+            if not visited.has(next) and not lab.blocked.has(next):
+                visited[next] = true
+                pending.append(next)
+    return visited
+
+func _initialize() -> void:
+    call_deferred("run_checks")
+
+func run_checks() -> void:
+    var scene: PackedScene = load("res://scenes/explore/lab_prototype.tscn")
+    var lab = scene.instantiate()
+    root.add_child(lab)
+    await process_frame
+    check(lab.blocked.has(Vector2i(0, 5)), "边界阻止穿墙")
+    check(lab.blocked.has(Vector2i(33, 2)), "服务器占据碰撞格")
+    check(not lab.blocked.has(Vector2i(20, 14)), "两区中央通道畅通")
+    check(lab.interactions.has(Vector2i(39, 4)), "正门可以从左侧调查")
+    check(lab.interactions.has(Vector2i(39, 25)), "后门可以从左侧调查")
+    check(lab.interactions.has(Vector2i(39, 5)) and lab.interactions.has(Vector2i(39, 26)), "两处门洞的两格都可调查")
+    check(lab.blocked.has(Vector2i(39, 5)) and lab.blocked.has(Vector2i(39, 26)), "门洞在连接其他地图前仍是边界")
+    check(lab.interactions.has(Vector2i(33, 2)), "服务器存在互动")
+    check(lab.interactions.has(Vector2i(3, 11)), "焊台存在互动")
+    check(lab.interactions.has(Vector2i(8, 4)), "普通零件盒存在互动")
+    check(lab.blocked.has(Vector2i(17, 19)), "椅子具有碰撞")
+    lab._toggle_overview()
+    check(lab.overview and lab.overview_camera.is_current(), "F1 全图相机可用")
+    lab._teleport_from_overview(Vector2(20.5 * lab.CELL, 20.5 * lab.CELL))
+    check(lab.player_grid == Vector2i(20, 20), "全图可前往空地")
+    lab._teleport_from_overview(Vector2(33.5 * lab.CELL, 2.5 * lab.CELL))
+    check(lab.player_grid == Vector2i(20, 20), "全图不能传送进障碍")
+    lab._toggle_overview()
+    check(not lab.overview and lab.camera.is_current(), "退出全图后恢复行走相机")
+    var accessible := reachable(lab, lab.player_grid)
+    check(accessible.has(Vector2i(20, 22)), "从入口可走到工位区")
+    check(accessible.has(Vector2i(32, 2)), "从入口可走到服务器旁")
+    check(accessible.has(Vector2i(38, 4)) and accessible.has(Vector2i(38, 25)), "正门和后门旁都可以到达")
+    check(lab.FACE["right"] == Vector2i.RIGHT and lab.FACE["up"] == Vector2i.UP, "面向方向映射")
+    lab.player_grid = Vector2i(32, 2)
+    lab.facing = "right"
+    var interact := InputEventKey.new()
+    interact.physical_keycode = KEY_Z
+    interact.pressed = true
+    lab._unhandled_input(interact)
+    check(lab.dialogue_open, "面向服务器按 Z 打开对话")
+    check("服务器" in lab.dialogue_label.text, "服务器对话内容正确")
+    lab._unhandled_input(interact)
+    check(not lab.dialogue_open, "再次按 Z 关闭对话")
+    lab.player_grid = Vector2i(38, 4)
+    lab.facing = "right"
+    lab._unhandled_input(interact)
+    check(lab.main_door_open and lab.dialogue_open, "正门调查后显示半开状态")
+    lab._unhandled_input(interact)
+    lab.player_grid = Vector2i(20, 14)
+    lab.player.position = lab._cell_pos(lab.player_grid)
+    lab._move_to(Vector2i(20, 15))
+    await create_timer(0.3).timeout
+    check(lab.player_grid == Vector2i(20, 15) and not lab.moving, "角色移动并完成位置更新")
+    check(lab.camera.limit_right == lab.WIDTH * lab.CELL and lab.camera.limit_bottom == lab.HEIGHT * lab.CELL, "相机限制在地图范围")
+    lab.player_grid = Vector2i(20, 14)
+    lab.player.position = lab._cell_pos(lab.player_grid)
+    lab.player.frame_changed.connect(capture_frame.bind(lab.player))
+    Input.action_press("ui_right")
+    await create_timer(0.7).timeout
+    Input.action_release("ui_right")
+    await create_timer(0.2).timeout
+    check(lab.player_grid.x > 20 and lab.facing == "right", "方向键驱动连续移动并更新朝向")
+    check(observed_frames.size() >= 3, "连续行走时动画帧不会每格重置")
+    lab.player_grid = Vector2i(38, 4)
+    lab.player.position = lab._cell_pos(lab.player_grid)
+    Input.action_press("ui_right")
+    await create_timer(0.2).timeout
+    Input.action_release("ui_right")
+    check(lab.player_grid == Vector2i(38, 4), "面向墙持续移动不会穿过边界")
+    lab.player_grid = Vector2i(20, 14)
+    lab.player.position = lab._cell_pos(lab.player_grid)
+    lab._move_to(Vector2i(20, 15))
+    lab._toggle_overview()
+    await create_timer(0.3).timeout
+    check(lab.overview and not lab.overview_pending, "移动中请求全图会在步伐结束后打开")
+    lab._toggle_overview()
+    print("LAB_TEST_RESULT failures=", failures.size())
+    quit(0 if failures.is_empty() else 1)

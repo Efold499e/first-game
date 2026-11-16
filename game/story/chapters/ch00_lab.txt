@@ -1,0 +1,130 @@
+# ch00_lab.txt — 主角实验室日常（M0 样例剧本）
+# 时间：入学后第三周，某天傍晚
+# 地点：南屿科大 机器人战队 实验室
+
+@bg lab_day
+@bgm campus
+
+旁白: 九月的鹏州，傍晚的阳光从实验室的百叶窗缝隙里挤进来，在地面上拉出一道道金色的条纹。
+
+旁白: 这是她入学后第三周。她其实已经忘了自己当初为什么要来这间实验室——大概是脑子一热，大概是被老队长忽悠了，大概两者都有。
+
+@enter protagonist normal center
+
+主角: （……又是这种时候。）
+
+主角: 每次走到实验室门口，都会有一种"我真的属于这里吗"的感觉。
+
+旁白: 她低头看了看自己——白衬衫、白裙子、白贝雷帽。打扮得像是要去参加什么正式活动，但实际上只是来帮忙修一台机械臂。
+
+@sfx door_open
+
+旁白: 推开门的瞬间，机娘前辈的声音从工作台后面传了过来。
+
+@enter senpai normal left
+
+机娘前辈: 哦——来了啊。
+
+机娘前辈: 那台机械臂的关节电机卡了。我拆了一半，你来的正好，帮我按住它。
+
+主角: 好、好的。
+
+旁白: 她走过去，按住机械臂。金属外壳冰凉，但里面有什么东西在发出细微的嗡鸣声——像是还在运转。
+
+@expr senpai happy
+
+机娘前辈: 别紧张。它不会咬人。
+
+机娘前辈: 不会……故意咬人。
+
+主角: "故意"是什么意思？
+
+@expr senpai normal
+
+机娘前辈: 字面意思。来，往左转一下那个旋钮。
+
+旁白: 她伸手去够旋钮，手指碰到金属面板的瞬间，嗡鸣声停了一拍，然后又恢复了。像是确认了她的存在。
+
+@qte type=tap time=2.0
+
+旁白: （机械臂突然动了一下——）
+
+@if qte_result == true -> label_qte_success
+
+@label label_qte_fail
+
+主角: 哇——！
+
+机娘前辈: 啊，抱歉，我忘了告诉你它会检测到新的操作手。
+
+机娘前辈: 下一秒稳住了。不用怕。
+
+@jump label_after_qte
+
+@label label_qte_success
+
+旁白: 她稳稳地按住了机械臂。金属外壳传来的震动通过掌心传上来，像是某种粗糙的"握手"。
+
+机娘前辈: 哦？第一次接触就能稳住。不错。
+
+主角: 是……是吗。
+
+@label label_after_qte
+
+# 展示 timing 型 QTE
+@qte type=timing time=3.0 var=qte_result2
+
+旁白: （调整旋钮的时机——）
+
+@if qte_result2 == true -> label_timing_ok
+
+@label timing_miss
+旁白: 旋钮转过头了。学姐轻轻把它拨回来。
+@jump label_after_timing
+
+@label label_timing_ok
+旁白: 刚刚好。机械臂的嗡鸣声平稳下来。
+
+@label label_after_timing
+@flag trust_senpai += 1
+
+
+@flag trust_senpai += 1
+
+@choice
+* 问机娘前辈「你为什么在这里」 -> label_ask_senpai
+* 安静地继续帮忙 -> label_silent
+
+@label label_ask_senpai
+
+主角: 学姐，你……为什么选择待在这间实验室？
+
+@expr senpai normal
+
+机娘前辈: 为什么？
+
+机娘前辈: ……这个问题，很多人问过。
+
+机娘前辈: 但每个人的表情都不一样。
+
+@exit senpai
+
+@jump label_end
+
+@label label_silent
+
+旁白: 她什么也没问。有些问题的答案，也许不需要在第一天就得到。
+
+@exit senpai
+
+@label label_end
+
+@bg lab_day
+
+旁白: 阳光慢慢移过地面，百叶窗的影子变成了另一个角度。机械臂的嗡鸣声平稳下来，像是终于安静了。
+
+旁白: 这是她在机器人战队的第一个傍晚。
+
+旁白: （第一章 · 未完待续）
+
+

@@ -1,0 +1,8 @@
+# defaults.txt — 初始变量
+# 格式: key=value
+
+trust_senpai=0
+qte_result=false
+chapter_progress=0
+qte_result2=false
+

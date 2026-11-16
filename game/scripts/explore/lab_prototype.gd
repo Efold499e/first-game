@@ -1,0 +1,488 @@
+extends Node2D
+
+const CELL := 80
+const WIDTH := 40
+const HEIGHT := 30
+const STEP_TIME := 0.16
+const ART := "res://assets/lab_candidates/"
+const FACE := {"down": Vector2i.DOWN, "up": Vector2i.UP, "left": Vector2i.LEFT, "right": Vector2i.RIGHT}
+
+var blocked := {}
+var interactions := {}
+var player_grid := Vector2i(30, 5)
+var facing := "left"
+var moving := false
+var dialogue_open := false
+var player: AnimatedSprite2D
+var world: Node2D
+var dialogue_panel: PanelContainer
+var dialogue_label: Label
+var camera: Camera2D
+var overview_camera: Camera2D
+var overview := false
+var overview_pending := false
+var closeup := false
+var top_label: Label
+var floor_texture: Texture2D
+var alpha_material: ShaderMaterial
+var main_door_open := false
+var rear_door_open := false
+var recording_time := 0.0
+var recording_enabled := false
+var recording_direction := ""
+var recording_opened := false
+var recording_closed := false
+var recording_overview := false
+
+func _ready() -> void:
+    floor_texture = load(ART + "floor-study-v1.png")
+    var shader := Shader.new()
+    shader.code = "shader_type canvas_item; void fragment(){ vec4 c = texture(TEXTURE, UV); c.a = smoothstep(0.12, 0.38, c.a); COLOR = c; }"
+    alpha_material = ShaderMaterial.new()
+    alpha_material.shader = shader
+    world = Node2D.new()
+    world.y_sort_enabled = true
+    add_child(world)
+    _setup_boundaries()
+    _setup_furniture()
+    _spawn_player()
+    _setup_overview()
+    _setup_ui()
+    queue_redraw()
+    if OS.get_cmdline_user_args().has("lab-record"):
+        recording_enabled = true
+        player_grid = Vector2i(32, 3)
+        facing = "right"
+        player.play("idle_right")
+        player.position = _cell_pos(player_grid)
+        camera.reset_smoothing()
+    if OS.get_cmdline_user_args().has("lab-capture") or OS.get_cmdline_user_args().has("lab-capture-workstations") or OS.get_cmdline_user_args().has("lab-capture-dialogue") or OS.get_cmdline_user_args().has("lab-capture-overview") or OS.get_cmdline_user_args().has("lab-capture-left") or OS.get_cmdline_user_args().has("lab-capture-door"):
+        _capture_preview.call_deferred()
+
+func _capture_preview() -> void:
+    var args := OS.get_cmdline_user_args()
+    var suffix := "assembly"
+    if args.has("lab-capture-overview"):
+        suffix = "overview"
+        _toggle_overview()
+    elif args.has("lab-capture-left"):
+        suffix = "left"
+        player_grid = Vector2i(8, 21)
+        player.position = _cell_pos(player_grid)
+        camera.reset_smoothing()
+    elif args.has("lab-capture-door"):
+        suffix = "door"
+        player_grid = Vector2i(38, 4)
+        player.position = _cell_pos(player_grid)
+        camera.reset_smoothing()
+    elif args.has("lab-capture-workstations"):
+        suffix = "workstations"
+        player_grid = Vector2i(28, 21)
+        player.position = _cell_pos(player_grid)
+        camera.reset_smoothing()
+    elif args.has("lab-capture-dialogue"):
+        suffix = "dialogue"
+        player_grid = Vector2i(32, 2)
+        player.position = _cell_pos(player_grid)
+        camera.reset_smoothing()
+        facing = "right"
+        var input := InputEventKey.new()
+        input.physical_keycode = KEY_Z
+        input.pressed = true
+        _unhandled_input(input)
+    print("LAB_WINDOW_SCREEN=", DisplayServer.window_get_current_screen())
+    print("LAB_WINDOW_POSITION=", DisplayServer.window_get_position())
+    for screen in DisplayServer.get_screen_count():
+        print("LAB_SCREEN ", screen, " POS=", DisplayServer.screen_get_position(screen), " SIZE=", DisplayServer.screen_get_size(screen))
+    await RenderingServer.frame_post_draw
+    await RenderingServer.frame_post_draw
+    var path := ProjectSettings.globalize_path("res://") + "../tmp/lab-prototype-" + suffix + ".png"
+    var result := get_viewport().get_texture().get_image().save_png(path)
+    print("LAB_CAPTURE_RESULT=", result, " PATH=", path)
+    get_tree().quit()
+
+func _draw() -> void:
+    if not floor_texture:
+        return
+    var size := floor_texture.get_size()
+    var half := size.x / 2.0
+    draw_texture_rect_region(floor_texture, Rect2(0, 0, WIDTH * CELL, 14 * CELL), Rect2(half, 0, half, size.y))
+    draw_texture_rect_region(floor_texture, Rect2(0, 14 * CELL, WIDTH * CELL, 16 * CELL), Rect2(0, 0, half, size.y))
+    # 周边围护：右侧玻璃墙按两处门洞分段，门洞仍是样板边界。
+    draw_rect(Rect2(0, 0, WIDTH * CELL, 90), Color("bcb5af"))
+    draw_rect(Rect2(0, 74, WIDTH * CELL, 16), Color("756e70"))
+    for x in range(2, WIDTH - 1, 5):
+        draw_rect(Rect2(x * CELL, 0, 5, 75), Color("aaa39f"))
+    draw_rect(Rect2(0, 90, CELL, 15 * CELL - 90), Color("b8b1ab"))
+    draw_rect(Rect2(CELL - 12, 90, 12, 15 * CELL - 90), Color("756e70"))
+    draw_rect(Rect2(0, 16 * CELL, CELL, 11 * CELL), Color("a4c3c4"))
+    draw_rect(Rect2(CELL - 12, 16 * CELL, 12, 11 * CELL), Color("727d81"))
+    for y in range(16, 28, 3):
+        draw_rect(Rect2(0, y * CELL, CELL, 8), Color("727d81"))
+    draw_rect(Rect2(0, 27 * CELL, CELL, 3 * CELL), Color("b8b1ab"))
+    draw_rect(Rect2(0, (HEIGHT - 1) * CELL, WIDTH * CELL, CELL), Color("aaa4a1"))
+    draw_rect(Rect2(0, (HEIGHT - 1) * CELL, WIDTH * CELL, 12), Color("716b6c"))
+    var wall_x := float((WIDTH - 1) * CELL)
+    for segment in [Vector2(90, 4 * CELL), Vector2(6 * CELL, 25 * CELL), Vector2(27 * CELL, (HEIGHT - 1) * CELL)]:
+        draw_rect(Rect2(wall_x, segment.x, CELL, segment.y - segment.x), Color(0.65, 0.79, 0.81, 0.72))
+        draw_rect(Rect2(wall_x + 6, segment.x, 5, segment.y - segment.x), Color("798d91"))
+        var y := int(ceil(segment.x / (3 * CELL))) * 3 * CELL
+        while y < segment.y:
+            draw_rect(Rect2(wall_x, y, CELL, 8), Color("7b858a"))
+            y += 3 * CELL
+    for row in [4, 25]:
+        # 门框和门槛保留空洞；关闭时门扇按视角不可见。
+        draw_rect(Rect2(wall_x, row * CELL, CELL, 9), Color("626e70"))
+        draw_rect(Rect2(wall_x, (row + 2) * CELL - 9, CELL, 9), Color("626e70"))
+        draw_line(Vector2(wall_x, (row + 2) * CELL - 5), Vector2(WIDTH * CELL, (row + 2) * CELL - 5), Color("c1b5a5"), 5)
+    if main_door_open:
+        _draw_door_fragment(4, Color("9d704c"))
+    if rear_door_open:
+        _draw_door_fragment(25, Color(0.60, 0.78, 0.81, 0.72))
+    draw_line(Vector2(0, 14 * CELL), Vector2(WIDTH * CELL, 14 * CELL), Color("b99d75"), 4)
+    if overview:
+        for cell in blocked:
+            draw_rect(Rect2(Vector2(cell * CELL), Vector2(CELL, CELL)), Color(0.85, 0.25, 0.20, 0.22))
+        for x in WIDTH + 1:
+            draw_line(Vector2(x * CELL, 0), Vector2(x * CELL, HEIGHT * CELL), Color(0.1, 0.1, 0.1, 0.18), 1)
+        for y in HEIGHT + 1:
+            draw_line(Vector2(0, y * CELL), Vector2(WIDTH * CELL, y * CELL), Color(0.1, 0.1, 0.1, 0.18), 1)
+
+
+func _draw_door_fragment(row: int, color: Color) -> void:
+    var x := float((WIDTH - 1) * CELL)
+    var y := float(row * CELL)
+    var points := PackedVector2Array([Vector2(x, y), Vector2(x - 34, y + 18), Vector2(x - 34, y + 118), Vector2(x, y + 100)])
+    draw_colored_polygon(points, color)
+    draw_polyline(PackedVector2Array([points[0], points[1], points[2], points[3], points[0]]), Color("526166"), 3.0)
+
+func _setup_boundaries() -> void:
+    for x in WIDTH:
+        blocked[Vector2i(x, 0)] = true
+        blocked[Vector2i(x, HEIGHT - 1)] = true
+    for y in HEIGHT:
+        blocked[Vector2i(0, y)] = true
+        blocked[Vector2i(WIDTH - 1, y)] = true
+
+func _occupy(rect: Rect2i, text := "", important := false) -> void:
+    for y in range(rect.position.y, rect.end.y):
+        for x in range(rect.position.x, rect.end.x):
+            var c := Vector2i(x, y)
+            blocked[c] = true
+            if not text.is_empty():
+                interactions[c] = text
+    if important:
+        var mark := Label.new()
+        mark.text = "✦"
+        mark.add_theme_font_size_override("font_size", 32)
+        mark.add_theme_color_override("font_color", Color("f4d985"))
+        mark.position = Vector2((rect.position.x + rect.size.x * 0.5) * CELL - 12, rect.position.y * CELL - 32)
+        add_child(mark)
+        var t := create_tween().set_loops()
+        t.tween_property(mark, "modulate:a", 0.4, 0.8)
+        t.tween_property(mark, "modulate:a", 1.0, 0.8)
+
+func _object(filename: String, rect: Rect2i, display: Vector2, text := "", important := false, x_shift := 0.0) -> void:
+    _occupy(rect, text, important)
+    var texture: Texture2D = load(ART + filename + ".png")
+    if not texture:
+        push_warning("Missing lab asset: " + filename)
+        return
+    var object := Node2D.new()
+    object.position = Vector2((rect.position.x + rect.size.x / 2.0) * CELL + x_shift, rect.end.y * CELL)
+    world.add_child(object)
+    var sprite := Sprite2D.new()
+    sprite.texture = texture
+    sprite.material = alpha_material
+    sprite.scale = display / texture.get_size()
+    sprite.position = Vector2(0, -display.y / 2.0)
+    object.add_child(sprite)
+
+func _setup_furniture() -> void:
+    _object("shelf-v1", Rect2i(2, 2, 3, 2), Vector2(280, 300), "分类盒上贴满了标签……嗯，这个至少我看得懂。")
+    _object("server-v1", Rect2i(33, 2, 3, 2), Vector2(230, 320), "前辈的服务器在这里。她现在在忙吗？", true)
+    _object("soldering-bench-v1", Rect2i(3, 11, 6, 2), Vector2(470, 170), "焊台收拾得挺整齐。烙铁用完要记得放回架子上。")
+    _object("soldering-bench-v1", Rect2i(27, 11, 6, 2), Vector2(470, 170), "看起来是硬件组的工位……我先不动这些工具。")
+    _object("column-v1", Rect2i(11, 13, 2, 2), Vector2(170, 260), "柱子和工位把两边隔开了，中间还能走。")
+    _object("column-v1", Rect2i(25, 13, 2, 2), Vector2(170, 260))
+    _object("desk-side-v1", Rect2i(3, 17, 3, 9), Vector2(260, 680), "靠窗的工位，坐下来时背后就是窗户。")
+    _object("desk-v1", Rect2i(15, 17, 11, 2), Vector2(920, 190), "显示器和键盘都在，今天好像有人来得比我早。")
+    _object("desk-v1", Rect2i(15, 24, 11, 2), Vector2(920, 190), "这边也是工位。杯子旁边的笔记本……还是不要随便翻了。")
+    _object("desk-v1", Rect2i(5, 25, 3, 2), Vector2(240, 130), "3D 打印机。等它打印完再取件比较好。")
+    _decor("printer-v1", Vector2(6.5 * CELL, 25.8 * CELL), Vector2(125, 130), 27 * CELL + 1)
+    _object("shelf-v1", Rect2i(32, 22, 3, 2), Vector2(260, 310), "一排零件盒。那个形状……是备用装甲板吗？")
+    _object("shelf-v1", Rect2i(7, 2, 3, 2), Vector2(230, 270), "常用零件都放在这里。")
+    _object("shelf-v1", Rect2i(12, 2, 3, 2), Vector2(230, 270), "这些盒子贴了好多标签。")
+    _object("shelf-v1", Rect2i(2, 6, 3, 2), Vector2(230, 270), "工具和备件都在架子上。")
+    _object("shelf-v1", Rect2i(35, 16, 3, 2), Vector2(230, 270), "这里收着工位常用的工具和备件。")
+    _object("parts-box-v1", Rect2i(8, 4, 2, 1), Vector2(180, 130), "这些零件我不太认识，可能是机械组的东西。还是别乱动。")
+    for x in [17, 21, 24]:
+        _decor("monitor-v1", Vector2((x + 0.5) * CELL, 17.3 * CELL), Vector2(135, 100), 19 * CELL + 1)
+        _decor("keyboard-mouse-v1", Vector2((x + 0.5) * CELL, 17.6 * CELL), Vector2(100, 32), 19 * CELL + 1)
+        _decor("chair-back-v1", Vector2((x + 0.5) * CELL, 20.0 * CELL), Vector2(92, 120))
+        blocked[Vector2i(x, 19)] = true
+    for x in [17, 21, 24]:
+        _decor("monitor-v1", Vector2((x + 0.5) * CELL, 24.3 * CELL), Vector2(135, 100), 26 * CELL + 1)
+        _decor("keyboard-mouse-v1", Vector2((x + 0.5) * CELL, 24.6 * CELL), Vector2(100, 32), 26 * CELL + 1)
+        _decor("chair-back-v1", Vector2((x + 0.5) * CELL, 27.0 * CELL), Vector2(92, 120))
+        blocked[Vector2i(x, 26)] = true
+    # 窗边纵向工位的椅子和设备，让工作区形成连续的使用痕迹。
+    for y in [18, 20, 22]:
+        _decor("chair-right-v1", Vector2(2.5 * CELL, (y + 0.8) * CELL), Vector2(95, 110))
+        blocked[Vector2i(2, y)] = true
+        _decor("monitor-side-v1", Vector2(4.4 * CELL, (y + 0.7) * CELL), Vector2(105, 95), 26 * CELL + 1)
+    _decor("plant-v1", Vector2(11 * CELL, 4 * CELL), Vector2(95, 140))
+    _decor("poster-v1", Vector2(22 * CELL, 1.4 * CELL), Vector2(170, 100))
+    # 门的交互位置在右侧玻璃墙；当前没有其他房间，先给出文本反馈。
+    for row in [4, 5]:
+        interactions[Vector2i(WIDTH - 1, row)] = "正门。要出去的话，之后再走吧。"
+    for row in [25, 26]:
+        interactions[Vector2i(WIDTH - 1, row)] = "这边是玻璃小门，平时很少用。"
+
+func _decor(filename: String, pos: Vector2, display: Vector2, sort_y := -1.0) -> void:
+    var tex: Texture2D = load(ART + filename + ".png")
+    var item := Node2D.new()
+    item.position = Vector2(pos.x, sort_y if sort_y >= 0.0 else pos.y)
+    world.add_child(item)
+    var sprite := Sprite2D.new()
+    sprite.texture = tex
+    sprite.material = alpha_material
+    sprite.scale = display / tex.get_size()
+    sprite.position.y = pos.y - item.position.y - display.y / 2
+    item.add_child(sprite)
+
+func _spawn_player() -> void:
+    player = AnimatedSprite2D.new()
+    var sheet: Texture2D = load(ART + "protagonist-walk-sheet-v2.png")
+    var frames := SpriteFrames.new()
+    var rows := {"down": 0, "left": 1, "right": 2, "up": 3}
+    for direction in rows:
+        for action in ["idle", "walk"]:
+            var anim: String = action + "_" + direction
+            frames.add_animation(anim)
+            frames.set_animation_speed(anim, 9.0)
+            var cols := [1] if action == "idle" else [0, 1, 2, 1]
+            for col in cols:
+                var atlas := AtlasTexture.new()
+                atlas.atlas = sheet
+                atlas.region = Rect2(col * 362, rows[direction] * 362, 362, 362)
+                frames.add_frame(anim, atlas)
+    player.sprite_frames = frames
+    player.material = alpha_material
+    player.scale = Vector2(0.48, 0.48)
+    player.frame_changed.connect(_align_player_frame)
+    player.position = _cell_pos(player_grid)
+    world.add_child(player)
+    player.play("idle_left")
+    _align_player_frame()
+    camera = Camera2D.new()
+    camera.position_smoothing_enabled = true
+    camera.position_smoothing_speed = 6.0
+    camera.limit_left = 0
+    camera.limit_top = 0
+    camera.limit_right = WIDTH * CELL
+    camera.limit_bottom = HEIGHT * CELL
+    player.add_child(camera)
+    camera.make_current()
+
+func _align_player_frame() -> void:
+    # 生成图的每格人物并不居中，逐帧补偿重心和脚底，避免走路左右跳动。
+    var centres := {"down": [250.0, 184.5, 125.0], "left": [246.5, 183.0, 124.0], "right": [244.0, 173.0, 122.0], "up": [249.5, 184.0, 120.0]}
+    var bottoms := {"down": [353.0, 352.0, 353.0], "left": [346.0, 346.0, 346.0], "right": [339.0, 339.0, 339.0], "up": [342.0, 342.0, 341.0]}
+    var parts := String(player.animation).split("_")
+    if parts.size() != 2 or not centres.has(parts[1]):
+        return
+    var col: int = 1 if parts[0] == "idle" else [0, 1, 2, 1][player.frame % 4]
+    player.offset = Vector2(181.0 - centres[parts[1]][col], -120.0 + 353.0 - bottoms[parts[1]][col])
+
+func _setup_overview() -> void:
+    overview_camera = Camera2D.new()
+    overview_camera.position = Vector2(WIDTH * CELL / 2.0, HEIGHT * CELL / 2.0)
+    overview_camera.zoom = Vector2(0.42, 0.42)
+    overview_camera.enabled = false
+    add_child(overview_camera)
+
+func _toggle_overview() -> void:
+    if dialogue_open:
+        return
+    if moving:
+        overview_pending = true
+        return
+    overview = not overview
+    if overview:
+        overview_camera.enabled = true
+        overview_camera.make_current()
+        top_label.text = "全图调试 · 点击可达空格前往  /  红色为碰撞  /  F1 返回行走"
+    else:
+        camera.reset_smoothing()
+        camera.make_current()
+        overview_camera.enabled = false
+        top_label.text = "实验室 · 白天    方向键移动  /  Z 或 Enter 调查  /  F1 全图  /  F2 动画放大  /  Esc 返回标题"
+    queue_redraw()
+
+func _setup_ui() -> void:
+    var ui := CanvasLayer.new()
+    add_child(ui)
+    top_label = Label.new()
+    top_label.text = "实验室 · 白天    方向键移动  /  Z 或 Enter 调查  /  F1 全图  /  F2 动画放大  /  Esc 返回标题"
+    top_label.position = Vector2(32, 24)
+    top_label.add_theme_font_size_override("font_size", 23)
+    top_label.add_theme_color_override("font_color", Color.WHITE)
+    top_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+    top_label.add_theme_constant_override("outline_size", 5)
+    ui.add_child(top_label)
+    dialogue_panel = PanelContainer.new()
+    dialogue_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+    dialogue_panel.offset_left = 90
+    dialogue_panel.offset_right = -90
+    dialogue_panel.offset_top = -210
+    dialogue_panel.offset_bottom = -45
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color(0.11, 0.105, 0.14, 0.93)
+    style.set_corner_radius_all(12)
+    style.content_margin_left = 32
+    style.content_margin_right = 32
+    style.content_margin_top = 22
+    style.content_margin_bottom = 22
+    dialogue_panel.add_theme_stylebox_override("panel", style)
+    dialogue_label = Label.new()
+    dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    dialogue_label.add_theme_font_size_override("font_size", 29)
+    dialogue_panel.add_child(dialogue_label)
+    ui.add_child(dialogue_panel)
+    dialogue_panel.hide()
+
+func _cell_pos(cell: Vector2i) -> Vector2:
+    return Vector2((cell.x + 0.5) * CELL, (cell.y + 1.0) * CELL)
+
+func _process(_delta: float) -> void:
+    if recording_enabled:
+        _recording_tick(_delta)
+    if dialogue_open or moving or overview:
+        return
+    var dir := Vector2i.ZERO
+    if Input.is_action_pressed("ui_up"):
+        dir = Vector2i.UP
+        facing = "up"
+    elif Input.is_action_pressed("ui_down"):
+        dir = Vector2i.DOWN
+        facing = "down"
+    elif Input.is_action_pressed("ui_left"):
+        dir = Vector2i.LEFT
+        facing = "left"
+    elif Input.is_action_pressed("ui_right"):
+        dir = Vector2i.RIGHT
+        facing = "right"
+    if dir != Vector2i.ZERO:
+        var target := player_grid + dir
+        if not blocked.has(target):
+            _move_to(target)
+        else:
+            player.play("idle_" + facing)
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F1:
+        _toggle_overview()
+        get_viewport().set_input_as_handled()
+        return
+    if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F2 and not overview:
+        _set_closeup(not closeup)
+        get_viewport().set_input_as_handled()
+        return
+    if overview and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+        _teleport_from_overview(get_global_mouse_position())
+        get_viewport().set_input_as_handled()
+        return
+    if overview:
+        return
+    if event.is_action_pressed("ui_cancel"):
+        if dialogue_open:
+            _close_dialogue()
+        else:
+            get_viewport().set_input_as_handled()
+            get_tree().change_scene_to_file("res://scenes/title/title.tscn")
+            return
+        get_viewport().set_input_as_handled()
+        return
+    if event.is_action_pressed("ui_accept") or (event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_Z):
+        if dialogue_open:
+            _close_dialogue()
+        elif not moving:
+            var target: Vector2i = player_grid + FACE[facing]
+            if interactions.has(target):
+                if target.x == WIDTH - 1 and target.y in [4, 5]:
+                    main_door_open = true
+                    queue_redraw()
+                elif target.x == WIDTH - 1 and target.y in [25, 26]:
+                    rear_door_open = true
+                    queue_redraw()
+                dialogue_label.text = "主角  ·  " + str(interactions[target]) + "\n\n                  Z / Enter 继续"
+                dialogue_panel.show()
+                dialogue_open = true
+        get_viewport().set_input_as_handled()
+
+func _close_dialogue() -> void:
+    dialogue_open = false
+    dialogue_panel.hide()
+
+func _set_closeup(enabled: bool) -> void:
+    closeup = enabled
+    camera.zoom = Vector2(2.0, 2.0) if enabled else Vector2.ONE
+
+func _teleport_from_overview(mouse: Vector2) -> void:
+    var target := Vector2i(floori(mouse.x / CELL), floori(mouse.y / CELL))
+    if target.x > 0 and target.x < WIDTH - 1 and target.y > 0 and target.y < HEIGHT - 1 and not blocked.has(target):
+        player_grid = target
+        player.position = _cell_pos(target)
+
+func _move_to(target: Vector2i) -> void:
+    moving = true
+    var animation := "walk_" + facing
+    if player.animation != animation or not player.is_playing():
+        player.play(animation)
+    var tween := create_tween()
+    tween.tween_property(player, "position", _cell_pos(target), STEP_TIME)
+    tween.tween_callback(func():
+        player_grid = target
+        moving = false
+        if overview_pending:
+            overview_pending = false
+            _toggle_overview()
+            player.play("idle_" + facing)
+            return
+        if not Input.is_action_pressed("ui_" + facing):
+            player.play("idle_" + facing))
+
+func _recording_tick(delta: float) -> void:
+    recording_time += delta
+    var desired := ""
+    if recording_time >= 0.5 and not recording_opened:
+        recording_opened = true
+        var input := InputEventKey.new()
+        input.physical_keycode = KEY_Z
+        input.pressed = true
+        _unhandled_input(input)
+    if recording_time >= 2.0 and not recording_closed:
+        recording_closed = true
+        if dialogue_open:
+            _close_dialogue()
+        _set_closeup(true)
+    if recording_time >= 2.0 and recording_time < 3.5:
+        desired = "ui_left"
+    elif recording_time >= 3.5 and recording_time < 5.0:
+        desired = "ui_down"
+    elif recording_time >= 5.0 and recording_time < 6.5:
+        desired = "ui_right"
+    elif recording_time >= 6.5 and recording_time < 8.0:
+        desired = "ui_up"
+    if recording_time >= 8.0 and closeup:
+        _set_closeup(false)
+    if recording_time >= 9.0 and not recording_overview and not moving:
+        recording_overview = true
+        _toggle_overview()
+    if desired != recording_direction:
+        if not recording_direction.is_empty():
+            Input.action_release(recording_direction)
+        recording_direction = desired
+        if not recording_direction.is_empty():
+            Input.action_press(recording_direction)
