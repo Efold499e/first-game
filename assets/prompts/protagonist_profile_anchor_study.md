@@ -1,0 +1,15 @@
+# 侧向探索角色设定锚点试验
+
+2026-11-16；均用内置 imagegen，候选未过审。身份依据为已确认设定图 `assets/characters/protagonist/sheet/protagonist_sheet_v1.png`，不是此前的 Q 版动作图。
+
+## v1
+
+输入：已确认设定图。输出 `assets/drafts/lab/protagonist-anchor-profile-study-v1.png`。尝试约四头身，但生成结果接近原设定图的写实身形，未遵守试验比例。
+
+> Use case: stylized-concept. Asset: a single neutral left-facing side-view game exploration character sprite, full body, genuine transparent background. Image 1 is the authoritative approved character design and color reference; preserve its identity and understated everyday mood. Reinterpret the same young woman as a modestly stylized RPG character, approximately 4 heads tall measuring crown to chin (do not count beret as head height), not a toddler, no giant head, no exaggerated eyes, no large fists or oversized shoes. This is an experimental proportion, do not alter the character's identity. Her deep brown shoulder-length hair is half tied into a small short slightly upturned half-ponytail, the remainder hanging loose; a simple small hair clip on her left, an understated tilted white beret; gentle dark brown eye, restrained neutral expression. Plain lightweight white short sleeve button-up shirt with collar; simple white skirt ending around the knee; short white socks and plain lightweight white sneakers. No bows, ribbon, dark shoes, puff sleeves, fashion embellishments, oversized hat or ornate accessories. Neutral natural standing pose, arms resting at sides, feet grounded, strict side view facing left, entire body visible with space around it. Muted low-saturation soft Japanese anime illustration, gentle painterly shading consistent with the reference, not pixel art, not 3D or photorealistic. Exactly one full-body figure, no captions, no props, no additional figures.
+
+## v2
+
+输入：v1 和已确认设定图。输出 `assets/drafts/lab/protagonist-anchor-profile-study-v2.png`。约四头身是本次对照试验，并非已经由作者确认的探索角色比例。人物静态设定接近程度、边缘杂色和侧视细节仍需目视；这不是已验收角色图或动画素材。
+
+> Edit image 1 into a standalone side-facing RPG exploration sprite of the SAME character; image 2 is the authoritative identity and clothing reference. Maintain the face, short half-tied dark brown shoulder-length hair, small hair clip on her left, tilted white beret, collar, simple white short-sleeve button shirt, knee-length white skirt, white short socks and plain white sneakers. Only change body proportions and framing for an RPG exploration sprite: the entire character from top of hair to soles is approximately FOUR face-head heights, using the distance from hair crown to chin as one unit. Make the existing head larger relative to the torso and legs and gently shorten the limbs. Avoid toddler-like extreme 2-head chibi, huge eyes, huge hands, enormous feet or an oversized hat. Keep mature gentle facial design, subdued palette, soft painterly anime style and natural standing left profile. Genuine transparent background; clean fully transparent background with no glow, haze, shadows, text, accessories or added objects. Full body with both shoes visible and feet on the same baseline.
