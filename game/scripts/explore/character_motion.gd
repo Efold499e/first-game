@@ -36,7 +36,7 @@ func walk(facing: String) -> void:
     _clear_motion()
     direction = facing
     state = "walk"
-    sprite.scale = Vector2(0.245, 0.245) if facing == "left" else base_scale
+    sprite.scale = Vector2(0.245, 0.245) if facing == "left" else (Vector2(0.25, 0.25) if facing == "right" else base_scale)
     sprite.play("walk_" + facing)
 
 func investigate(facing: String) -> void:

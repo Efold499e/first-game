@@ -47,19 +47,20 @@ for direction in ("left", "right"):
         raise SystemExit(f"FAIL {direction}: foot anchor varies {dx:.1f}px horizontally, {dy}px vertically")
     print(f"PASS {direction}: foot center range {dx:.1f}px; bottom range {dy}px")
 
-head_positions = []
-for name in ["idle_left-0"] + [f"walk_left-{i}" for i in range(4)]:
-    image = np.asarray(Image.open(folder / f"{name}.png").convert("RGB"), dtype=np.int16)
-    mask = (np.max(np.abs(image - base), axis=2) > 15).astype(np.uint8)
-    _, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
-    component = 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
-    x, y, width, height, area = stats[component]
-    _, head_x = np.where(labels[y:y + int(height * 0.35)] == component)
-    center = (head_x.min() + head_x.max()) / 2
-    head_positions.append((center, y, y + height))
-    print(f"{name}: head={center:.1f}, top={y}, bottom={y+height}")
-for axis in range(3):
-    values = [row[axis] for row in head_positions]
-    if max(values) - min(values) > 2:
-        raise SystemExit(f"FAIL left walk: anchor axis {axis} varies by {max(values)-min(values):.1f}px")
-print("PASS left walk: head center, top, and foot baseline stay within 2px")
+for direction in ("left", "right"):
+    head_positions = []
+    for name in [f"idle_{direction}-0"] + [f"walk_{direction}-{i}" for i in range(4)]:
+        image = np.asarray(Image.open(folder / f"{name}.png").convert("RGB"), dtype=np.int16)
+        mask = (np.max(np.abs(image - base), axis=2) > 15).astype(np.uint8)
+        _, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+        component = 1 + np.argmax(stats[1:, cv2.CC_STAT_AREA])
+        x, y, width, height, area = stats[component]
+        _, head_x = np.where(labels[y:y + int(height * 0.35)] == component)
+        center = (head_x.min() + head_x.max()) / 2
+        head_positions.append((center, y, y + height))
+        print(f"{name}: head={center:.1f}, top={y}, bottom={y+height}")
+    for axis in range(3):
+        values = [row[axis] for row in head_positions]
+        if max(values) - min(values) > 2:
+            raise SystemExit(f"FAIL {direction} walk: anchor axis {axis} varies by {max(values)-min(values):.1f}px")
+    print(f"PASS {direction} walk: head center, top, and foot baseline stay within 2px")
