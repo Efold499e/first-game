@@ -1,0 +1,48 @@
+diff --git a/mixamo_tools/export_views.py b/mixamo_tools/export_views.py
+index 3965186..09793e4 100644
+--- a/mixamo_tools/export_views.py
++++ b/mixamo_tools/export_views.py
+@@ -62,7 +62,8 @@ def sample_frame_indices(n_frames: int, positions: int) -> list[int]:
+     n = max(int(positions), 1)
+     if n == 1:
+         return [0]
+-    raw = [int(round(i * (n_frames - 1) / (n - 1))) for i in range(n)]
++    # This walking clip closes at its last frame; do not duplicate the loop seam.
++    raw = [int(round(i * (n_frames - 1) / n)) for i in range(n)]
+     out: list[int] = []
+     for idx in raw:
+         idx = int(np.clip(idx, 0, n_frames - 1))
+diff --git a/mixamo_tools/fbx_skeleton.py b/mixamo_tools/fbx_skeleton.py
+index 5a3679e..139ac18 100644
+--- a/mixamo_tools/fbx_skeleton.py
++++ b/mixamo_tools/fbx_skeleton.py
+@@ -169,7 +169,7 @@ def sample_coco18_joints(
+         head_M = _world_matrix(head_bn, frame, data, name_to_index, parents)
+         head_pos = head_M[:3, 3]
+         # Mixamo scene units ≈ cm; local face offsets stored as meters → ×20 cm
+-        scale_off = 20.0
++        scale_off = 1.0  # KinemIQ file positions are in metres, not centimetres.
+         for joint, off in HEAD_LOCAL_OFFSETS.items():
+             if joint in raw:
+                 continue
+diff --git a/mixamo_tools/mixamo_bones.py b/mixamo_tools/mixamo_bones.py
+index 8ec0004..b10ca23 100644
+--- a/mixamo_tools/mixamo_bones.py
++++ b/mixamo_tools/mixamo_bones.py
+@@ -80,6 +80,16 @@ MIXAMO_ALIASES: dict[str, tuple[str, ...]] = {
+     "r_eye": ("mixamorig:RightEye", "mixamorig_RightEye", "RightEye"),
+ }
+ 
++# KinemIQ/Quaternius CC0 mannequin uses Unreal-style bone names.
++MIXAMO_ALIASES.update({
++    'neck': ('neck_01',), 'l_shoulder': ('upperarm_l',), 'r_shoulder': ('upperarm_r',),
++    'l_elbow': ('lowerarm_l',), 'r_elbow': ('lowerarm_r',),
++    'l_wrist': ('hand_l',), 'r_wrist': ('hand_r',),
++    'l_hip': ('thigh_l',), 'r_hip': ('thigh_r',),
++    'l_knee': ('calf_l',), 'r_knee': ('calf_r',),
++    'l_ankle': ('foot_l',), 'r_ankle': ('foot_r',),
++})
++
+ 
+ def normalize_bone_name(name: str) -> str:
+     """Strip namespace prefixes for fuzzy matching."""
