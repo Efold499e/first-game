@@ -109,6 +109,7 @@ func run_checks() -> void:
     check(lab.character_motion.state == "investigate", "调查时进入动作状态")
     await create_timer(0.8).timeout
     check(lab.character_motion.state == "idle" and lab.player.animation == "idle_left", "调查动作结束后恢复面向和待机")
+    check(lab.player.sprite_frames.get_frame_count("idle_down") == 3, "正面待机包含眨眼序列")
     lab.character_motion.investigate("down")
     check(lab.player.animation == "investigate_down", "面向下调查使用逐帧动作")
     await create_timer(0.8).timeout

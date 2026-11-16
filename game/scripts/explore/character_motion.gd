@@ -23,10 +23,12 @@ func idle(facing: String) -> void:
     direction = facing
     state = "idle"
     sprite.play("idle_" + facing)
+    var idle_scale := Vector2(0.33, 0.33) if facing == "down" else base_scale
+    sprite.scale = idle_scale
     # Quiet breathing, anchored at the sprite's foot position.
     motion = create_tween().set_loops()
-    motion.tween_property(sprite, "scale", base_scale * Vector2(1.0, 1.018), 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-    motion.tween_property(sprite, "scale", base_scale, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    motion.tween_property(sprite, "scale", idle_scale * Vector2(1.0, 1.018), 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+    motion.tween_property(sprite, "scale", idle_scale, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func walk(facing: String) -> void:
     if state == "walk" and direction == facing and sprite.is_playing():

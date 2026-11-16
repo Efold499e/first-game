@@ -310,6 +310,14 @@ func _spawn_player() -> void:
                 frames.add_frame(anim, atlas)
     # Candidate front-facing inspection/hand gesture, keyed from its green background.
     var action_sheet: Texture2D = load(ART + "protagonist-actions-front-v1.png")
+    frames.remove_animation("idle_down")
+    frames.add_animation("idle_down")
+    frames.set_animation_speed("idle_down", 1.0)
+    for item in [[0, 3.2], [1, 0.12], [0, 0.12]]:
+        var idle_frame := AtlasTexture.new()
+        idle_frame.atlas = action_sheet
+        idle_frame.region = Rect2(int(item[0]) * 362, 0, 362, 724)
+        frames.add_frame("idle_down", idle_frame, float(item[1]))
     frames.add_animation("investigate_down")
     frames.set_animation_speed("investigate_down", 8.0)
     frames.set_animation_loop("investigate_down", false)
@@ -349,7 +357,7 @@ func _align_player_frame() -> void:
     var centres := {"down": [250.0, 184.5, 125.0], "left": [246.5, 183.0, 124.0], "right": [244.0, 173.0, 122.0], "up": [249.5, 184.0, 120.0]}
     var bottoms := {"down": [353.0, 352.0, 353.0], "left": [346.0, 346.0, 346.0], "right": [339.0, 339.0, 339.0], "up": [342.0, 342.0, 341.0]}
     var parts := String(player.animation).split("_")
-    if String(player.animation) == "investigate_down":
+    if String(player.animation) in ["investigate_down", "idle_down"]:
         player.offset = Vector2(0, -172)
         return
     if parts.size() != 2 or not centres.has(parts[1]):
