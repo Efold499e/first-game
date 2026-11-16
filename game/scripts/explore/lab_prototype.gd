@@ -26,6 +26,12 @@ var interactions := {}
 var player_grid := Vector2i(30, 5)
 var facing := "left"
 var moving := false
+var movement_tween: Tween
+var movement_direction := ""
+var movement_target := Vector2i.ZERO
+var step_run := 0
+var current_step_time := STEP_TIME
+var release_slowed := false
 var dialogue_open := false
 var player: AnimatedSprite2D
 var character_motion: Node
@@ -427,7 +433,7 @@ func _spawn_player() -> void:
         frames.add_frame("investigate_down", action_frame)
     player.sprite_frames = frames
     var character_shader := Shader.new()
-    character_shader.code = "shader_type canvas_item; void fragment(){ vec4 c = texture(TEXTURE, UV); float green = c.g - max(c.r,c.b); c.a *= 1.0 - smoothstep(0.10,0.32,green); c.g = min(c.g, max(c.r,c.b) * 1.04); c.a = smoothstep(0.12,0.38,c.a); COLOR = c; }"
+    character_shader.code = "shader_type canvas_item; uniform vec3 color_gain = vec3(1.0); uniform vec3 color_bias = vec3(0.0); uniform vec3 shadow_bias = vec3(0.0); void fragment(){ vec4 c = texture(TEXTURE, UV); float green = c.g - max(c.r,c.b); c.a *= 1.0 - smoothstep(0.10,0.32,green); c.g = min(c.g, max(c.r,c.b) * 1.04); c.rgb = clamp(c.rgb * color_gain + color_bias, 0.0, 1.0); float hair_mask = (1.0 - smoothstep(0.43, 0.62, c.r)) * smoothstep(0.01, 0.08, c.r - c.g); c.rgb = clamp(c.rgb + shadow_bias * hair_mask, 0.0, 1.0); c.a = smoothstep(0.12,0.38,c.a); COLOR = c; }"
     var character_material := ShaderMaterial.new()
     character_material.shader = character_shader
     player.material = character_material
@@ -452,6 +458,7 @@ func _spawn_player() -> void:
     camera.make_current()
 
 func _align_player_frame() -> void:
+    _apply_character_color()
     # 生成图的每格人物并不居中，逐帧补偿重心和脚底，避免走路左右跳动。
     var centres := {"down": [250.0, 184.5, 125.0], "left": [246.5, 183.0, 124.0], "right": [244.0, 173.0, 122.0], "up": [249.5, 184.0, 120.0]}
     var bottoms := {"down": [353.0, 352.0, 353.0], "left": [346.0, 346.0, 346.0], "right": [339.0, 339.0, 339.0], "up": [342.0, 342.0, 341.0]}
@@ -490,6 +497,30 @@ func _align_player_frame() -> void:
         return
     var col: int = 1 if parts[0] == "idle" else [0, 1, 2, 1][player.frame % 4]
     player.offset = Vector2(181.0 - centres[parts[1]][col], -120.0 + 353.0 - bottoms[parts[1]][col])
+
+func _apply_character_color() -> void:
+    # Per-source calibration against each direction's existing idle art.
+    var calibrations := {
+        "idle_down": [Vector3(0.985, 0.956, 0.977), Vector3(-3.4, 4.5, 2.8)],
+        "investigate_down": [Vector3(0.985, 0.956, 0.977), Vector3(-3.4, 4.5, 2.8)],
+        "walk_down": [Vector3(1.066, 1.008, 0.992), Vector3(-20.5, -5.7, -1.3)],
+        "walk_up": [Vector3(1.06, 1.01, 0.99), Vector3(-19.0, -3.7, 1.1)],
+        "walk_left": [Vector3(0.99, 0.88, 0.85), Vector3(-13.0, 14.5, 19.8)],
+        "walk_right": [Vector3(0.95, 0.83, 0.82), Vector3(-8.1, 20.4, 22.0)],
+        "investigate_left": [Vector3(1.04, 0.96, 0.93), Vector3(-20.0, 2.2, 6.4)],
+        "investigate_right": [Vector3(1.06, 0.98, 0.95), Vector3(-24.8, -1.1, 3.3)],
+        "investigate_up": [Vector3(0.92, 0.82, 0.80), Vector3(-0.3, 25.1, 25.3)]
+    }
+    var correction: Array = calibrations.get(String(player.animation), [Vector3.ONE, Vector3.ZERO])
+    var material := player.material as ShaderMaterial
+    material.set_shader_parameter("color_gain", correction[0])
+    material.set_shader_parameter("color_bias", correction[1] / 255.0)
+    var shadows := {
+        "walk_left": Vector3(-6, -5, -4), "walk_right": Vector3(-6, -5, -4),
+        "investigate_left": Vector3(-4, -3, -3), "investigate_right": Vector3(-4, -3, -3),
+        "investigate_up": Vector3(-8, -5, -5)
+    }
+    material.set_shader_parameter("shadow_bias", shadows.get(String(player.animation), Vector3.ZERO) / 255.0)
 
 func _setup_overview() -> void:
     overview_camera = Camera2D.new()
@@ -554,7 +585,11 @@ func _cell_pos(cell: Vector2i) -> Vector2:
 func _process(_delta: float) -> void:
     if recording_enabled:
         _recording_tick(_delta)
-    if dialogue_open or moving or overview:
+    if dialogue_open or overview:
+        return
+    if moving:
+        if not release_slowed and movement_direction in ["left", "right"] and not Input.is_action_pressed("ui_" + movement_direction):
+            _decelerate_to_grid()
         return
     var dir := Vector2i.ZERO
     if Input.is_action_pressed("ui_up"):
@@ -574,6 +609,8 @@ func _process(_delta: float) -> void:
         if not blocked.has(target):
             _move_to(target)
         else:
+            step_run = 0
+            player.speed_scale = 1.0
             character_motion.idle(facing)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -634,19 +671,54 @@ func _teleport_from_overview(mouse: Vector2) -> void:
 
 func _move_to(target: Vector2i) -> void:
     moving = true
+    movement_target = target
+    release_slowed = false
+    if facing != movement_direction:
+        step_run = 0
+    movement_direction = facing
+    var horizontal := facing in ["left", "right"]
+    current_step_time = 0.32 if horizontal and step_run == 0 else STEP_TIME
+    step_run += 1
     character_motion.walk(facing)
-    var tween := create_tween()
-    tween.tween_property(player, "position", _cell_pos(target), STEP_TIME)
-    tween.tween_callback(func():
-        player_grid = target
-        moving = false
-        if overview_pending:
-            overview_pending = false
-            _toggle_overview()
-            character_motion.idle(facing)
-            return
-        if not Input.is_action_pressed("ui_" + facing):
-            character_motion.idle(facing))
+    player.speed_scale = STEP_TIME / current_step_time if horizontal else 1.0
+    movement_tween = create_tween()
+    var property := movement_tween.tween_property(player, "position", _cell_pos(target), current_step_time)
+    if horizontal and step_run == 1:
+        property.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+    movement_tween.tween_callback(_finish_step)
+
+func _decelerate_to_grid() -> void:
+    # Stop at the current grid destination; never drift into a new collision cell.
+    release_slowed = true
+    var remaining := player.position.distance_to(_cell_pos(movement_target))
+    if remaining < 2.0:
+        return
+    var speed := CELL / current_step_time
+    if step_run == 1 and movement_tween and movement_tween.is_valid():
+        var progress: float = clampf(movement_tween.get_total_elapsed_time() / current_step_time, 0.0, 1.0)
+        speed = maxf(1.0, 2.0 * CELL / current_step_time * progress)
+    if movement_tween and movement_tween.is_valid():
+        movement_tween.kill()
+    # A brief tap must still settle on this tile without taking several seconds.
+    var duration: float = clampf(2.0 * remaining / speed, 0.04, 0.32)
+    movement_tween = create_tween()
+    movement_tween.tween_property(player, "position", _cell_pos(movement_target), duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    movement_tween.tween_callback(_finish_step)
+
+func _finish_step() -> void:
+    player_grid = movement_target
+    moving = false
+    if overview_pending:
+        overview_pending = false
+        step_run = 0
+        player.speed_scale = 1.0
+        _toggle_overview()
+        character_motion.idle(facing)
+        return
+    if not Input.is_action_pressed("ui_" + movement_direction):
+        step_run = 0
+        player.speed_scale = 1.0
+        character_motion.idle(facing)
 
 func _recording_tick(delta: float) -> void:
     recording_time += delta

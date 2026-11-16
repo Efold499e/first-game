@@ -79,6 +79,7 @@ func run_checks() -> void:
     lab._unhandled_input(interact)
     lab.player_grid = Vector2i(20, 14)
     lab.player.position = lab._cell_pos(lab.player_grid)
+    lab.facing = "down"
     lab._move_to(Vector2i(20, 15))
     await create_timer(0.3).timeout
     check(lab.player_grid == Vector2i(20, 15) and not lab.moving, "角色移动并完成位置更新")
@@ -89,7 +90,7 @@ func run_checks() -> void:
     Input.action_press("ui_right")
     await create_timer(0.7).timeout
     Input.action_release("ui_right")
-    await create_timer(0.2).timeout
+    await create_timer(0.5).timeout
     check(lab.player_grid.x > 20 and lab.facing == "right", "方向键驱动连续移动并更新朝向")
     check(observed_frames.size() >= 3, "连续行走时动画帧不会每格重置")
     lab.player_grid = Vector2i(38, 4)
@@ -100,9 +101,10 @@ func run_checks() -> void:
     check(lab.player_grid == Vector2i(38, 4), "面向墙持续移动不会穿过边界")
     lab.player_grid = Vector2i(20, 14)
     lab.player.position = lab._cell_pos(lab.player_grid)
+    lab.facing = "down"
     lab._move_to(Vector2i(20, 15))
     lab._toggle_overview()
-    await create_timer(0.3).timeout
+    await create_timer(0.4).timeout
     check(lab.overview and not lab.overview_pending, "移动中请求全图会在步伐结束后打开")
     lab._toggle_overview()
     lab.character_motion.investigate("left")
@@ -141,5 +143,46 @@ func run_checks() -> void:
     check(lab.player.sprite_frames.get_frame_count("walk_right") == 4 and is_equal_approx(lab.player.scale.x, 0.25), "右向行走使用独立动作及正确缩放")
     lab.character_motion.idle("right")
     check(is_equal_approx(lab.player.scale.x, 0.48), "右向行走结束恢复待机比例")
+    lab.player_grid = Vector2i(20, 14)
+    lab.player.position = lab._cell_pos(lab.player_grid)
+    lab.step_run = 0
+    lab.movement_direction = ""
+    Input.action_press("ui_right")
+    await create_timer(0.04).timeout
+    check(lab.moving and is_equal_approx(lab.current_step_time, 0.32), "水平起步使用较慢速度")
+    var start_x: float = lab.player.position.x
+    await create_timer(0.07).timeout
+    var mid_x: float = lab.player.position.x
+    await create_timer(0.07).timeout
+    var later_x: float = lab.player.position.x
+    check(later_x - mid_x > mid_x - start_x, "起步阶段实际位移逐渐增加")
+    await create_timer(0.20).timeout
+    check(lab.step_run >= 2 and lab.current_step_time <= 0.16, "连续行走逐步加速")
+    await create_timer(0.12).timeout
+    check(is_equal_approx(lab.current_step_time, lab.STEP_TIME), "连续行走达到稳定速度")
+    Input.action_release("ui_right")
+    await create_timer(0.04).timeout
+    check(lab.moving and lab.release_slowed, "松键时当前格内减速")
+    var release_x: float = lab.player.position.x
+    await create_timer(0.05).timeout
+    var coast_x: float = lab.player.position.x
+    await create_timer(0.05).timeout
+    var settle_x: float = lab.player.position.x
+    check(settle_x - coast_x < coast_x - release_x, "松键后实际位移逐渐减小")
+    await create_timer(0.5).timeout
+    var stopped_position: Vector2 = lab.player.position
+    check(not lab.moving and stopped_position.distance_to(lab._cell_pos(lab.player_grid)) < 0.01, "减速后停在当前网格")
+    await create_timer(0.2).timeout
+    check(lab.player.position.distance_to(stopped_position) < 0.01, "停稳后不会继续滑动")
+    lab.player_grid = Vector2i(20, 14)
+    lab.player.position = lab._cell_pos(lab.player_grid)
+    lab.step_run = 0
+    lab.movement_direction = ""
+    Input.action_press("ui_left")
+    await create_timer(0.04).timeout
+    Input.action_release("ui_left")
+    await create_timer(0.5).timeout
+    check(not lab.moving and lab.player_grid == Vector2i(19, 14), "水平短按只前进一步并停稳")
+    check(lab.player.position.distance_to(lab._cell_pos(lab.player_grid)) < 0.01, "短按减速后准确落格")
     print("LAB_TEST_RESULT failures=", failures.size())
     quit(0 if failures.is_empty() else 1)
