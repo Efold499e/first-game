@@ -50,6 +50,8 @@ func _ready() -> void:
     _setup_overview()
     _setup_ui()
     queue_redraw()
+    if OS.get_cmdline_user_args().has("lab-motion-audit") or OS.get_cmdline_user_args().has("lab-motion-audit-normal"):
+        _audit_motion_frames.call_deferred()
     if OS.get_cmdline_user_args().has("lab-action-record"):
         _record_action.call_deferred()
     if OS.get_cmdline_user_args().has("lab-action-capture"):
@@ -64,6 +66,35 @@ func _ready() -> void:
         _set_closeup(true)
     if OS.get_cmdline_user_args().has("lab-capture") or OS.get_cmdline_user_args().has("lab-capture-workstations") or OS.get_cmdline_user_args().has("lab-capture-dialogue") or OS.get_cmdline_user_args().has("lab-capture-overview") or OS.get_cmdline_user_args().has("lab-capture-left") or OS.get_cmdline_user_args().has("lab-capture-door"):
         _capture_preview.call_deferred()
+
+func _audit_motion_frames() -> void:
+    var normal := OS.get_cmdline_user_args().has("lab-motion-audit-normal")
+    var directory := ProjectSettings.globalize_path("res://") + ("../tmp/motion-audit-normal/" if normal else "../tmp/motion-audit/")
+    DirAccess.make_dir_recursive_absolute(directory)
+    player_grid = Vector2i(20, 14)
+    player.position = _cell_pos(player_grid)
+    camera.position_smoothing_enabled = false
+    camera.reset_smoothing()
+    _set_closeup(not normal)
+    top_label.hide()
+    character_motion.idle("down")
+    character_motion._clear_motion()
+    player.visible = false
+    await RenderingServer.frame_post_draw
+    await RenderingServer.frame_post_draw
+    get_viewport().get_texture().get_image().save_png(directory + "background.png")
+    player.visible = true
+    for spec in [["idle_down", 0], ["idle_down", 1], ["investigate_down", 0], ["investigate_down", 1], ["investigate_down", 2], ["investigate_down", 3], ["investigate_down", 4]]:
+        player.play(spec[0])
+        player.pause()
+        player.scale = Vector2(0.33, 0.33)
+        player.frame = spec[1]
+        _align_player_frame()
+        await RenderingServer.frame_post_draw
+        await RenderingServer.frame_post_draw
+        get_viewport().get_texture().get_image().save_png(directory + "%s-%d.png" % [spec[0], spec[1]])
+    print("MOTION_AUDIT_COMPLETE ", directory)
+    get_tree().quit()
 
 func _record_action() -> void:
     player_grid = Vector2i(20, 14)
