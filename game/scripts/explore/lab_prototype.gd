@@ -34,6 +34,8 @@ var movement_direction := ""
 var movement_target := Vector2i.ZERO
 var step_run := 0
 var current_step_time := STEP_TIME
+var walk_speed := CELL / STEP_TIME
+var run_speed := CELL / RUN_STEP_TIME
 var release_slowed := false
 var animation_previous_position := Vector2.ZERO
 var animation_reference_speed := 0.0
@@ -658,8 +660,6 @@ func _process(_delta: float) -> void:
             animation_previous_position = player.position
         if not release_slowed and Input.is_action_pressed("ui_" + movement_direction) and Input.is_action_pressed("run") != movement_running:
             _retime_current_step(Input.is_action_pressed("run"))
-        if not release_slowed and movement_direction in ["left", "right"] and not Input.is_action_pressed("ui_" + movement_direction):
-            _decelerate_to_grid()
         return
     var dir := Vector2i.ZERO
     if Input.is_action_pressed("ui_up"):
@@ -746,23 +746,20 @@ func _move_to(target: Vector2i) -> void:
     if facing != movement_direction:
         step_run = 0
     movement_direction = facing
-    var horizontal := facing in ["left", "right"]
     var running := Input.is_action_pressed("run")
     movement_running = running
-    var steady_time := RUN_STEP_TIME if running else STEP_TIME
+    var steady_time: float = CELL / (run_speed if running else walk_speed)
     animation_reference_speed = CELL / steady_time
     animation_previous_position = player.position
-    current_step_time = steady_time * 1.5 if horizontal and step_run == 0 else steady_time
+    current_step_time = steady_time
     step_run += 1
     if running:
         character_motion.run(facing)
     else:
         character_motion.walk(facing)
-    player.speed_scale = steady_time / current_step_time if horizontal else 1.0
+    player.speed_scale = 1.0
     movement_tween = create_tween()
-    var property := movement_tween.tween_property(player, "position", _cell_pos(target), current_step_time)
-    if horizontal and step_run == 1:
-        property.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+    movement_tween.tween_property(player, "position", _cell_pos(target), current_step_time)
     movement_tween.tween_callback(_finish_step)
 
 func _retime_current_step(running: bool) -> void:
@@ -772,7 +769,7 @@ func _retime_current_step(running: bool) -> void:
     if movement_tween and movement_tween.is_valid():
         movement_tween.kill()
     movement_running = running
-    var steady_time := RUN_STEP_TIME if running else STEP_TIME
+    var steady_time: float = CELL / (run_speed if running else walk_speed)
     current_step_time = steady_time
     animation_reference_speed = CELL / steady_time
     animation_previous_position = player.position
@@ -782,24 +779,6 @@ func _retime_current_step(running: bool) -> void:
         character_motion.walk(facing)
     movement_tween = create_tween()
     movement_tween.tween_property(player, "position", _cell_pos(movement_target), maxf(remaining / animation_reference_speed, 0.001))
-    movement_tween.tween_callback(_finish_step)
-
-func _decelerate_to_grid() -> void:
-    # Stop at the current grid destination; never drift into a new collision cell.
-    release_slowed = true
-    var remaining := player.position.distance_to(_cell_pos(movement_target))
-    if remaining < 2.0:
-        return
-    var speed := CELL / current_step_time
-    if step_run == 1 and movement_tween and movement_tween.is_valid():
-        var progress: float = clampf(movement_tween.get_total_elapsed_time() / current_step_time, 0.0, 1.0)
-        speed = maxf(1.0, 2.0 * CELL / current_step_time * progress)
-    if movement_tween and movement_tween.is_valid():
-        movement_tween.kill()
-    # A brief tap must still settle on this tile without taking several seconds.
-    var duration: float = clampf(2.0 * remaining / speed, 0.04, 0.32)
-    movement_tween = create_tween()
-    movement_tween.tween_property(player, "position", _cell_pos(movement_target), duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
     movement_tween.tween_callback(_finish_step)
 
 func _finish_step() -> void:

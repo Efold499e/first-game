@@ -157,33 +157,29 @@ func run_checks() -> void:
     lab.movement_direction = ""
     Input.action_press("ui_right")
     await create_timer(0.04).timeout
-    check(lab.moving and is_equal_approx(lab.current_step_time, lab.STEP_TIME * 1.5), "水平起步使用较慢速度")
+    check(lab.moving and is_equal_approx(lab.current_step_time, lab.STEP_TIME), "水平起步使用正常速度")
     var start_x: float = lab.player.position.x
-    var start_animation_speed: float = lab.player.speed_scale
-    await create_timer(0.07).timeout
-    var mid_x: float = lab.player.position.x
-    await create_timer(0.07).timeout
-    var later_x: float = lab.player.position.x
-    check(later_x - mid_x > mid_x - start_x, "起步阶段实际位移逐渐增加")
-    check(lab.player.speed_scale > start_animation_speed, "起步时动画速度跟随移动加快")
-    await create_timer(0.65).timeout
-    check(lab.step_run >= 2 and lab.current_step_time <= lab.STEP_TIME, "连续行走逐步加速")
+    var start_time := Time.get_ticks_usec()
     await create_timer(0.12).timeout
-    check(is_equal_approx(lab.current_step_time, lab.STEP_TIME), "连续行走达到稳定速度")
+    var mid_x: float = lab.player.position.x
+    var mid_time := Time.get_ticks_usec()
+    await create_timer(0.12).timeout
+    var later_x: float = lab.player.position.x
+    var later_time := Time.get_ticks_usec()
+    var speed_1: float = (mid_x - start_x) * 1000000.0 / (mid_time - start_time)
+    var speed_2: float = (later_x - mid_x) * 1000000.0 / (later_time - mid_time)
+    check(absf(speed_1 - speed_2) < lab.walk_speed * 0.25, "起步期间移动速度保持稳定")
     Input.action_release("ui_right")
-    await create_timer(0.04).timeout
-    check(lab.moving and lab.release_slowed, "松键时当前格内减速")
+    check(lab.moving and not lab.release_slowed, "松键后按原速度完成当前格")
     var release_x: float = lab.player.position.x
-    var release_animation_speed: float = lab.player.speed_scale
-    await create_timer(0.05).timeout
+    await create_timer(0.10).timeout
     var coast_x: float = lab.player.position.x
-    await create_timer(0.05).timeout
+    await create_timer(0.10).timeout
     var settle_x: float = lab.player.position.x
-    check(settle_x - coast_x < coast_x - release_x, "松键后实际位移逐渐减小")
-    check(lab.player.speed_scale < release_animation_speed, "松键时动画速度跟随移动减慢")
+    check(absf((settle_x - coast_x) - (coast_x - release_x)) < lab.walk_speed * 0.04, "松键后当前格内不缓慢减速")
     await create_timer(0.5).timeout
     var stopped_position: Vector2 = lab.player.position
-    check(not lab.moving and stopped_position.distance_to(lab._cell_pos(lab.player_grid)) < 0.01, "减速后停在当前网格")
+    check(not lab.moving and stopped_position.distance_to(lab._cell_pos(lab.player_grid)) < 0.01, "完成当前格后停稳")
     await create_timer(0.2).timeout
     check(lab.player.position.distance_to(stopped_position) < 0.01, "停稳后不会继续滑动")
     lab.player_grid = Vector2i(20, 14)
@@ -195,7 +191,7 @@ func run_checks() -> void:
     Input.action_release("ui_left")
     await create_timer(0.5).timeout
     check(not lab.moving and lab.player_grid == Vector2i(19, 14), "水平短按只前进一步并停稳")
-    check(lab.player.position.distance_to(lab._cell_pos(lab.player_grid)) < 0.01, "短按减速后准确落格")
+    check(lab.player.position.distance_to(lab._cell_pos(lab.player_grid)) < 0.01, "短按后准确落格")
     for direction in ["down", "left", "right", "up"]:
         check(lab.player.sprite_frames.get_frame_count("run_" + direction) == 8, "跑步有八帧四向素材：" + direction)
         lab.character_motion.run(direction)

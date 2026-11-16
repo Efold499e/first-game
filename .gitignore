@@ -2,4 +2,5 @@
 /tmp/
 /output/video/
 /output/isolated-locomotion/
+/output/motion-console-values.json
 *.tmp
