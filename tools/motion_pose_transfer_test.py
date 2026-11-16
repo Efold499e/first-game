@@ -1,11 +1,13 @@
 """Run one CC0-pose-guided protagonist experiment through local ComfyUI."""
 import argparse, json, shutil, time, urllib.request
 from pathlib import Path
+from PIL import Image
 
 parser = argparse.ArgumentParser()
 parser.add_argument('frame', type=int, choices=range(8))
 parser.add_argument('--denoise', type=float, default=0.58)
 parser.add_argument('--strength', type=float, default=0.85)
+parser.add_argument('--legs-only', action='store_true')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 input_dir = Path('D:/ComfyUI/input')
@@ -30,6 +32,17 @@ p = {
  '13': node('VAEDecode', samples=['12',0], vae=['1',2]),
  '14': node('SaveImage', images=['13',0], filename_prefix=f'codex_motion_pose_{args.frame:02}'),
 }
+if args.legs_only:
+    mask = Image.new('RGB', (384,512), 'black')
+    for y in range(275,512):
+        v = min(255, int((y-275)*255/45))
+        for x in range(384): mask.putpixel((x,y),(v,v,v))
+    mask.save(input_dir / 'codex_motion_legs_mask.png')
+    p['16'] = node('LoadImage', image='codex_motion_legs_mask.png')
+    p['17'] = node('ImageToMask', image=['16',0], channel='red')
+    p['18'] = node('SetLatentNoiseMask', samples=['11',0], mask=['17',0])
+    p['12']['inputs']['latent_image'] = ['18',0]
+    p['14']['inputs']['filename_prefix'] = f'codex_motion_legs_{args.frame:02}'
 base = 'http://127.0.0.1:8194'
 req = urllib.request.Request(base+'/prompt',data=json.dumps({'prompt':p}).encode(),headers={'Content-Type':'application/json'})
 pid = json.load(urllib.request.urlopen(req))['prompt_id']
