@@ -5,8 +5,8 @@ var base_scale := Vector2(0.48, 0.48)
 var motion: Tween
 var state := ""
 var direction := "down"
-var walk_scale := 0.56
-var run_scale := 0.61
+var walk_scale := 0.48
+var run_scale := 0.48
 
 func setup(target: AnimatedSprite2D) -> void:
     sprite = target

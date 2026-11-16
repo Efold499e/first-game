@@ -1,0 +1,1 @@
+investigate_up-2.png: hair_rgb differs from same-direction idle by >12 RGB levels

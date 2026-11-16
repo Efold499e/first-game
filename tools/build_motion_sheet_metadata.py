@@ -7,8 +7,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'game/assets/lab_candidates/protagonist_locomotion_metadata.json'
 SHEETS = {
-    'walk': 'protagonist-walk-casual-four-way-v1.png',
-    'run': 'protagonist-run-four-way-v1.png',
+    'walk': 'protagonist-walk-unified-q-v1.png',
+    'run': 'protagonist-run-unified-q-v1.png',
 }
 directions = ('down', 'left', 'right', 'up')
 result = {}
@@ -31,6 +31,6 @@ for action, filename in SHEETS.items():
             center = (int(head_x.min()) + int(head_x.max())) / 2
             frames.append({'region': [x0, y0, x1-x0, y1-y0], 'head_x': center, 'top': top, 'bottom': bottom})
         rows[direction] = frames
-    result[action] = {'filename': filename, 'size': [width, height], 'scale': 0.56 if action == 'walk' else 0.61, 'directions': rows}
+    result[action] = {'filename': filename, 'size': [width, height], 'scale': 0.48, 'directions': rows}
 OUTPUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 print('measured 32 frames:', OUTPUT)

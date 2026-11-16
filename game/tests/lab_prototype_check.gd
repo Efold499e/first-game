@@ -81,7 +81,7 @@ func run_checks() -> void:
     lab.player.position = lab._cell_pos(lab.player_grid)
     lab.facing = "down"
     lab._move_to(Vector2i(20, 15))
-    await create_timer(0.3).timeout
+    await create_timer(0.4).timeout
     check(lab.player_grid == Vector2i(20, 15) and not lab.moving, "角色移动并完成位置更新")
     check(lab.camera.limit_right == lab.WIDTH * lab.CELL and lab.camera.limit_bottom == lab.HEIGHT * lab.CELL, "相机限制在地图范围")
     lab.player_grid = Vector2i(20, 14)
@@ -104,7 +104,7 @@ func run_checks() -> void:
     lab.facing = "down"
     lab._move_to(Vector2i(20, 15))
     lab._toggle_overview()
-    await create_timer(0.4).timeout
+    await create_timer(0.5).timeout
     check(lab.overview and not lab.overview_pending, "移动中请求全图会在步伐结束后打开")
     lab._toggle_overview()
     lab.character_motion.investigate("left")
@@ -136,11 +136,11 @@ func run_checks() -> void:
     lab.character_motion.idle("up")
     check(is_zero_approx(lab.player.rotation), "切回待机时复位倾斜")
     lab.character_motion.walk("left")
-    check(lab.player.sprite_frames.get_frame_count("walk_left") == 4 and is_equal_approx(lab.player.scale.x, 0.56), "左向行走使用新动作及正确缩放")
+    check(lab.player.sprite_frames.get_frame_count("walk_left") == 4 and is_equal_approx(lab.player.scale.x, 0.48), "左向行走使用新动作及正确缩放")
     lab.character_motion.idle("left")
     check(is_equal_approx(lab.player.scale.x, 0.48), "左向行走结束恢复待机比例")
     lab.character_motion.walk("right")
-    check(lab.player.sprite_frames.get_frame_count("walk_right") == 4 and is_equal_approx(lab.player.scale.x, 0.56), "右向行走使用独立动作及正确缩放")
+    check(lab.player.sprite_frames.get_frame_count("walk_right") == 4 and is_equal_approx(lab.player.scale.x, 0.48), "右向行走使用独立动作及正确缩放")
     lab.character_motion.idle("right")
     check(is_equal_approx(lab.player.scale.x, 0.48), "右向行走结束恢复待机比例")
     lab.player_grid = Vector2i(20, 14)
@@ -149,7 +149,7 @@ func run_checks() -> void:
     lab.movement_direction = ""
     Input.action_press("ui_right")
     await create_timer(0.04).timeout
-    check(lab.moving and is_equal_approx(lab.current_step_time, 0.32), "水平起步使用较慢速度")
+    check(lab.moving and is_equal_approx(lab.current_step_time, lab.STEP_TIME * 1.5), "水平起步使用较慢速度")
     var start_x: float = lab.player.position.x
     var start_animation_speed: float = lab.player.speed_scale
     await create_timer(0.07).timeout
@@ -158,8 +158,8 @@ func run_checks() -> void:
     var later_x: float = lab.player.position.x
     check(later_x - mid_x > mid_x - start_x, "起步阶段实际位移逐渐增加")
     check(lab.player.speed_scale > start_animation_speed, "起步时动画速度跟随移动加快")
-    await create_timer(0.20).timeout
-    check(lab.step_run >= 2 and lab.current_step_time <= 0.16, "连续行走逐步加速")
+    await create_timer(0.36).timeout
+    check(lab.step_run >= 2 and lab.current_step_time <= lab.STEP_TIME, "连续行走逐步加速")
     await create_timer(0.12).timeout
     check(is_equal_approx(lab.current_step_time, lab.STEP_TIME), "连续行走达到稳定速度")
     Input.action_release("ui_right")
@@ -199,11 +199,11 @@ func run_checks() -> void:
     lab.movement_direction = ""
     Input.action_press("run")
     Input.action_press("ui_right")
-    await create_timer(0.27).timeout
+    await create_timer(0.40).timeout
     check(lab.character_motion.state == "run" and lab.player.animation == "run_right", "按住 Shift 和方向键播放跑姿")
     check(is_equal_approx(lab.current_step_time, lab.RUN_STEP_TIME), "持续跑步比行走更快")
     Input.action_release("run")
-    await create_timer(0.22).timeout
+    await create_timer(0.35).timeout
     check(lab.character_motion.state == "walk" and lab.player.animation == "walk_right", "松开 Shift 后回到行走")
     Input.action_release("ui_right")
     await create_timer(0.5).timeout

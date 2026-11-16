@@ -3,8 +3,8 @@ extends Node2D
 const CELL := 80
 const WIDTH := 40
 const HEIGHT := 30
-const STEP_TIME := 0.16
-const RUN_STEP_TIME := 0.10
+const STEP_TIME := 0.32
+const RUN_STEP_TIME := 0.21
 const ART := "res://assets/lab_candidates/"
 const FACE := {"down": Vector2i.DOWN, "up": Vector2i.UP, "left": Vector2i.LEFT, "right": Vector2i.RIGHT}
 # x, width, head-center x, foot-bottom y in the source sheet. Each frame is
@@ -58,6 +58,7 @@ var recording_opened := false
 var recording_closed := false
 var recording_overview := false
 var locomotion_data: Dictionary = {}
+var audit_blank := false
 
 func _ready() -> void:
     if not InputMap.has_action("run"):
@@ -203,6 +204,8 @@ func _capture_preview() -> void:
     get_tree().quit()
 
 func _draw() -> void:
+    if audit_blank:
+        return
     if not floor_texture:
         return
     var size := floor_texture.get_size()
@@ -540,10 +543,14 @@ func _apply_character_color() -> void:
     var calibrations := {
         "idle_down": [Vector3(0.985, 0.956, 0.977), Vector3(-3.4, 4.5, 2.8)],
         "investigate_down": [Vector3(0.985, 0.956, 0.977), Vector3(-3.4, 4.5, 2.8)],
-        "walk_down": [Vector3(1.066, 1.008, 0.992), Vector3(-20.5, -5.7, -1.3)],
-        "walk_up": [Vector3(1.06, 1.01, 0.99), Vector3(-19.0, -3.7, 1.1)],
-        "walk_left": [Vector3(0.99, 0.88, 0.85), Vector3(-13.0, 14.5, 19.8)],
-        "walk_right": [Vector3(0.95, 0.83, 0.82), Vector3(-8.1, 20.4, 22.0)],
+        "walk_down": [Vector3.ONE, Vector3(-8, -4, -5)],
+        "walk_left": [Vector3.ONE, Vector3(-9, -4, -7)],
+        "walk_right": [Vector3.ONE, Vector3(-10, -5, -7)],
+        "walk_up": [Vector3.ONE, Vector3(-10, -5, -5)],
+        "run_down": [Vector3.ONE, Vector3(-9, -4, -5)],
+        "run_left": [Vector3.ONE, Vector3(-11, -5, -8)],
+        "run_right": [Vector3.ONE, Vector3(-13, -7, -8)],
+        "run_up": [Vector3.ONE, Vector3(-13, -7, -7)],
         "investigate_left": [Vector3(1.04, 0.96, 0.93), Vector3(-20.0, 2.2, 6.4)],
         "investigate_right": [Vector3(1.06, 0.98, 0.95), Vector3(-24.8, -1.1, 3.3)],
         "investigate_up": [Vector3(0.92, 0.82, 0.80), Vector3(-0.3, 25.1, 25.3)]
@@ -553,9 +560,12 @@ func _apply_character_color() -> void:
     material.set_shader_parameter("color_gain", correction[0])
     material.set_shader_parameter("color_bias", correction[1] / 255.0)
     var shadows := {
-        "walk_left": Vector3(-6, -5, -4), "walk_right": Vector3(-6, -5, -4),
+        "walk_down": Vector3(2, 3, 9), "walk_left": Vector3(3, 6, 12),
+        "walk_right": Vector3(4, 7, 12), "walk_up": Vector3(3, 7, 10),
+        "run_down": Vector3(-1, 5, 12), "run_left": Vector3(0, 8, 15),
+        "run_right": Vector3(2, 9, 15), "run_up": Vector3(4, 11, 16),
         "investigate_left": Vector3(-4, -3, -3), "investigate_right": Vector3(-4, -3, -3),
-        "investigate_up": Vector3(-8, -5, -5)
+        "investigate_up": Vector3(-17, -12, -12)
     }
     material.set_shader_parameter("shadow_bias", shadows.get(String(player.animation), Vector3.ZERO) / 255.0)
 
@@ -724,7 +734,7 @@ func _move_to(target: Vector2i) -> void:
     var steady_time := RUN_STEP_TIME if running else STEP_TIME
     animation_reference_speed = CELL / steady_time
     animation_previous_position = player.position
-    current_step_time = steady_time * 2.0 if horizontal and step_run == 0 else steady_time
+    current_step_time = steady_time * 1.5 if horizontal and step_run == 0 else steady_time
     step_run += 1
     if running:
         character_motion.run(facing)
