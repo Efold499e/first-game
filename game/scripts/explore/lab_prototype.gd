@@ -59,6 +59,7 @@ var recording_closed := false
 var recording_overview := false
 var locomotion_data: Dictionary = {}
 var audit_blank := false
+var audit_grid := false
 
 func _ready() -> void:
     if not InputMap.has_action("run"):
@@ -205,6 +206,12 @@ func _capture_preview() -> void:
 
 func _draw() -> void:
     if audit_blank:
+        if audit_grid:
+            draw_rect(Rect2(0, 0, WIDTH * CELL, HEIGHT * CELL), Color(0.31, 0.31, 0.31))
+            for x in range(WIDTH + 1):
+                draw_line(Vector2(x * CELL, 0), Vector2(x * CELL, HEIGHT * CELL), Color(0.38, 0.38, 0.38), 2.0)
+            for y in range(HEIGHT + 1):
+                draw_line(Vector2(0, y * CELL), Vector2(WIDTH * CELL, y * CELL), Color(0.38, 0.38, 0.38), 2.0)
         return
     if not floor_texture:
         return

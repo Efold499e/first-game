@@ -1,4 +1,5 @@
 .godot/
 /tmp/
 /output/video/
+/output/isolated-locomotion/
 *.tmp
