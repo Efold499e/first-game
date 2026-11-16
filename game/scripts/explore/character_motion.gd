@@ -44,7 +44,7 @@ func investigate(facing: String) -> void:
     direction = facing
     state = "investigate"
     if sprite.sprite_frames.has_animation("investigate_" + facing):
-        sprite.scale = Vector2(0.33, 0.33) if facing == "down" else base_scale
+        sprite.scale = Vector2(0.33, 0.33) if facing == "down" else (Vector2(0.27, 0.27) if facing == "up" else base_scale)
         sprite.play("investigate_" + facing)
         return
     sprite.play("idle_" + facing)

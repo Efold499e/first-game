@@ -41,3 +41,5 @@
 左向行走 `protagonist-side-walk-v4-highstep.png` 原稿抬膝过高；`protagonist-side-walk-v4-edited.png` 为对原图用 imagegen 直接调整抬腿得到的候选，已单独切帧、校准锚点并接入。背向互动 `protagonist-interaction-back-attempt-v2.png` 仍是侧伸手，未使用。
 
 右向行走 `protagonist-right-walk-v1.png` 参考 v4 四向图与修正左向图独立生成，不镜像发夹；随后对第四帧的脚部做生成式微调得到 `protagonist-right-walk-v1-edited.png`，已独立裁帧、在游戏内校准。
+
+`protagonist-interaction-back-v3.png`：对背向互动第二版进行生成式局部修正，将第三帧侧伸手改为向前且被身体部分遮挡，已接入；`protagonist-left-walk-six-frame-attempt.png` 多帧有重复、未接入。

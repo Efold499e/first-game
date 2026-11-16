@@ -15,6 +15,7 @@ const WALK_V4 := {
 
 const WALK_LEFT_V4 := [[128, 362, 319.0], [693, 337, 861.0], [1206, 365, 1402.5], [1781, 334, 1947.5]]
 const WALK_RIGHT_V1 := [[135, 348, 302.5], [675, 336, 842.5], [1217, 348, 1385.0], [1761, 336, 1928.5]]
+const BACK_GESTURE := [[211, 303, 364.5], [931, 304, 1086.5], [1654, 301, 1810.0]]
 const SIDE_GESTURE := {
     "left": [[159, 180, 237.5, 343], [410, 184, 529.0, 343], [722, 204, 829.5, 343]],
     "right": [[149, 182, 256.5, 337], [446, 182, 519.0, 337], [742, 203, 849.5, 337]]
@@ -97,10 +98,10 @@ func _audit_motion_frames() -> void:
     await RenderingServer.frame_post_draw
     get_viewport().get_texture().get_image().save_png(directory + "background.png")
     player.visible = true
-    for spec in [["idle_down", 0], ["idle_down", 1], ["investigate_down", 0], ["investigate_down", 1], ["investigate_down", 2], ["investigate_down", 3], ["investigate_down", 4], ["walk_down", 0], ["walk_down", 1], ["walk_down", 2], ["walk_down", 3], ["walk_up", 0], ["walk_up", 1], ["walk_up", 2], ["walk_up", 3], ["walk_left", 0], ["walk_left", 1], ["walk_left", 2], ["walk_left", 3], ["walk_right", 0], ["walk_right", 1], ["walk_right", 2], ["walk_right", 3], ["idle_left", 0], ["investigate_left", 0], ["investigate_left", 1], ["investigate_left", 2], ["investigate_left", 3], ["investigate_left", 4], ["idle_right", 0], ["investigate_right", 0], ["investigate_right", 1], ["investigate_right", 2], ["investigate_right", 3], ["investigate_right", 4]]:
+    for spec in [["idle_down", 0], ["idle_down", 1], ["investigate_down", 0], ["investigate_down", 1], ["investigate_down", 2], ["investigate_down", 3], ["investigate_down", 4], ["walk_down", 0], ["walk_down", 1], ["walk_down", 2], ["walk_down", 3], ["walk_up", 0], ["walk_up", 1], ["walk_up", 2], ["walk_up", 3], ["walk_left", 0], ["walk_left", 1], ["walk_left", 2], ["walk_left", 3], ["walk_right", 0], ["walk_right", 1], ["walk_right", 2], ["walk_right", 3], ["idle_left", 0], ["investigate_left", 0], ["investigate_left", 1], ["investigate_left", 2], ["investigate_left", 3], ["investigate_left", 4], ["idle_up", 0], ["investigate_up", 0], ["investigate_up", 1], ["investigate_up", 2], ["investigate_up", 3], ["investigate_up", 4], ["idle_right", 0], ["investigate_right", 0], ["investigate_right", 1], ["investigate_right", 2], ["investigate_right", 3], ["investigate_right", 4]]:
         player.play(spec[0])
         player.pause()
-        player.scale = Vector2(0.245, 0.245) if String(spec[0]) == "walk_left" else (Vector2(0.25, 0.25) if String(spec[0]) == "walk_right" else (Vector2(0.33, 0.33) if String(spec[0]) in ["idle_down", "investigate_down"] else Vector2(0.48, 0.48)))
+        player.scale = Vector2(0.27, 0.27) if String(spec[0]) == "investigate_up" else (Vector2(0.245, 0.245) if String(spec[0]) == "walk_left" else (Vector2(0.25, 0.25) if String(spec[0]) == "walk_right" else (Vector2(0.33, 0.33) if String(spec[0]) in ["idle_down", "investigate_down"] else Vector2(0.48, 0.48))))
         player.frame = spec[1]
         _align_player_frame()
         await RenderingServer.frame_post_draw
@@ -396,6 +397,16 @@ func _spawn_player() -> void:
             gesture_frame.atlas = gestures
             gesture_frame.region = Rect2(item[0], row * 362, item[1], 362)
             frames.add_frame(gesture_name, gesture_frame)
+    var back_gesture: Texture2D = load(ART + "protagonist-interaction-back-v3.png")
+    frames.add_animation("investigate_up")
+    frames.set_animation_speed("investigate_up", 8.0)
+    frames.set_animation_loop("investigate_up", false)
+    for index in [0, 1, 2, 1, 0]:
+        var item: Array = BACK_GESTURE[index]
+        var back_frame := AtlasTexture.new()
+        back_frame.atlas = back_gesture
+        back_frame.region = Rect2(item[0], 0, item[1], 724)
+        frames.add_frame("investigate_up", back_frame)
     # Candidate front-facing inspection/hand gesture, keyed from its green background.
     var action_sheet: Texture2D = load(ART + "protagonist-actions-front-v1.png")
     frames.remove_animation("idle_down")
@@ -445,6 +456,11 @@ func _align_player_frame() -> void:
     var centres := {"down": [250.0, 184.5, 125.0], "left": [246.5, 183.0, 124.0], "right": [244.0, 173.0, 122.0], "up": [249.5, 184.0, 120.0]}
     var bottoms := {"down": [353.0, 352.0, 353.0], "left": [346.0, 346.0, 346.0], "right": [339.0, 339.0, 339.0], "up": [342.0, 342.0, 341.0]}
     var parts := String(player.animation).split("_")
+    if String(player.animation) == "investigate_up":
+        var index: int = [0, 1, 2, 1, 0][player.frame % 5]
+        var data: Array = BACK_GESTURE[index]
+        player.offset = Vector2(data[1] / 2.0 - (data[2] - data[0]) - 2.5, -199.3)
+        return
     if String(player.animation) == "walk_right":
         var data: Array = WALK_RIGHT_V1[player.frame % 4]
         player.offset = Vector2(data[1] / 2.0 - (data[2] - data[0]), [-204.5, -207.5, -204.5, -207.5][player.frame % 4])

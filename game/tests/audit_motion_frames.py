@@ -27,7 +27,7 @@ if max(centers) - min(centers) > 3 or max(bottoms) - min(bottoms) > 2:
     raise SystemExit("FAIL: inconsistent anchor across frames")
 print(f"PASS: center range {max(centers)-min(centers):.1f}px; bottom range {max(bottoms)-min(bottoms)}px")
 
-for direction in ("left", "right"):
+for direction in ("left", "right", "up"):
     feet = []
     for name in [f"idle_{direction}-0"] + [f"investigate_{direction}-{i}" for i in range(5)]:
         image = np.asarray(Image.open(folder / f"{name}.png").convert("RGB"), dtype=np.int16)
