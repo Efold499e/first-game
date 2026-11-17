@@ -1,0 +1,9 @@
+{
+  "status": "needs_review",
+  "errors": [],
+  "pending": [
+    "reference/camera/tolerances are not marked calibrated",
+    "actual rendered appearance, motion and contact require independent evidence"
+  ],
+  "note": "Contract/file checks cannot establish proportions, semantic contact, animation or visual acceptance."
+}

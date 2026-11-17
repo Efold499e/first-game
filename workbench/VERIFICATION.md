@@ -1,5 +1,7 @@
 # P0 verification — 2026-11-17
 
+> Current revision, 2026-11-18: interaction samples are implemented and independently tested (77 checks × four frequency cases; 24-check scene regressions at120/60Hz; 9 scripts compile). Current actor is an articulated diagnostic mesh, not a capsule or approved painted asset. See ../docs/workbench/功能小样验收-v4.md and 本轮交互独立测试.md. Below is the retained initial P0 record, not the latest scope or acceptance.
+
 Engine actually used: Godot 4.7.2.stable.official.ed1daf0bf. Renderer for graphical capture: OpenGL compatibility, NVIDIA RTX 4060 Laptop GPU.
 
 ## Completed checks

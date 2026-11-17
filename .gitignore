@@ -4,3 +4,6 @@
 /output/isolated-locomotion/
 /output/motion-console-values.json
 *.tmp
+/output/workbench/*.avi
+/output/workbench/*.wav
+/output/workbench/*.log

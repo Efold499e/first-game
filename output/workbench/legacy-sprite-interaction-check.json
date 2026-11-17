@@ -1,0 +1,20 @@
+{
+  "status": "reject",
+  "errors": [
+    "missing interaction animation: button_press",
+    "missing interaction animation: seated",
+    "missing interaction animation: sit_down",
+    "missing interaction animation: stand_up",
+    "missing interaction animation: dismount",
+    "missing interaction animation: mount",
+    "missing interaction animation: pedal",
+    "missing interaction animation: riding_idle",
+    "missing interaction animation: stop"
+  ],
+  "pending": [
+    "reference/camera/tolerances are not marked calibrated",
+    "actual rendered appearance, motion and contact require independent evidence",
+    "manifest is not visually accepted; this checker cannot grant that status"
+  ],
+  "note": "Contract/file checks cannot establish proportions, semantic contact, animation or visual acceptance."
+}

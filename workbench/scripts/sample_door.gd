@@ -9,6 +9,33 @@ var title: String = "门"
 var panels: Array[AnimatableBody3D] = []
 var panel_meshes: Array[MeshInstance3D] = []
 var interaction_point: Vector3
+var occupant: CharacterBody3D
+var safety_reopens: int = 0
+var guard_bodies: Array[PhysicsBody3D] = []
+
+func clearance_occupied() -> bool:
+	if is_instance_valid(occupant):
+		var local: Vector3 = to_local(occupant.global_position)
+		if sliding and absf(local.z)<.5 and absf(local.x)<width*.5+.28:
+			return true
+		if not sliding and local.x>-.3 and local.x<width+.3 and local.z<.3 and local.z>-width-.3:
+			return true
+	if guard_bodies.is_empty():
+		return false
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(width,2.15,.85) if sliding else Vector3(width+.6,2.15,width+.6)
+	var offset := Vector3(0,1.075,0) if sliding else Vector3(width*.5,1.075,-width*.5)
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.transform = global_transform*Transform3D(Basis.IDENTITY,offset)
+	var excluded: Array[RID] = []
+	for panel: AnimatableBody3D in panels:
+		excluded.append(panel.get_rid())
+	query.exclude = excluded
+	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(query,32):
+		if hit.get("collider") in guard_bodies:
+			return true
+	return false
 
 func _ready() -> void:
 	for index: int in range(2 if sliding else 1):
@@ -36,6 +63,9 @@ func _ready() -> void:
 	update_panels()
 
 func _physics_process(delta: float) -> void:
+	if not opened and fraction>.001 and clearance_occupied():
+		opened = true
+		safety_reopens += 1
 	fraction = move_toward(fraction, 1.0 if opened else 0.0, delta / 0.65)
 	update_panels()
 
@@ -54,6 +84,8 @@ func request_toggle(player_position: Vector3) -> String:
 		return "请先离开门板扫掠区域"
 	if sliding and opened and absf(local.z) < 0.45 and absf(local.x) < width * 0.5 + 0.24:
 		return "门洞有人，暂不关闭"
+	if opened and clearance_occupied():
+		return "门口有人员或车辆，暂不关闭"
 	opened = not opened
 	return title + ("正在打开" if opened else "正在关闭")
 

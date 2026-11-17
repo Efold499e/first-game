@@ -12,7 +12,13 @@ var actual_speed: float = 0.0
 var travelled: float = 0.0
 var cycle_phase: float = 0.0
 var motion_state: String = "idle"
-var facing_marker: MeshInstance3D
+const AvatarScript = preload("res://scripts/interaction_actor.gd")
+var avatar: Node3D
+var body_shape: CapsuleShape3D
+var locomotion_locked: bool = false
+var gravity_enabled: bool = true
+var scripted_velocity: Vector3 = Vector3.ZERO
+var ride_source: CharacterBody3D
 
 func _ready() -> void:
 	floor_snap_length = 0.3
@@ -22,33 +28,25 @@ func _ready() -> void:
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.24
 	capsule.height = 1.6
+	body_shape = capsule
 	var collider := CollisionShape3D.new()
 	collider.shape = capsule
 	collider.position.y = 0.8
 	add_child(collider)
-	var mesh := CapsuleMesh.new()
-	mesh.radius = 0.24
-	mesh.height = 1.6
-	var visual := MeshInstance3D.new()
-	visual.mesh = mesh
-	visual.position.y = 0.8
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("d5e8ee")
-	material.roughness = 1.0
-	visual.material_override = material
-	add_child(visual)
-	facing_marker = MeshInstance3D.new()
-	var marker_mesh := SphereMesh.new()
-	marker_mesh.radius = 0.09
-	marker_mesh.height = 0.18
-	facing_marker.mesh = marker_mesh
-	var marker_material := StandardMaterial3D.new()
-	marker_material.albedo_color = Color("daaa63")
-	facing_marker.material_override = marker_material
-	add_child(facing_marker)
+	avatar = AvatarScript.new()
+	avatar.name = "DiagnosticActor"
+	add_child(avatar)
 
 func _physics_process(delta: float) -> void:
-	var intent := Input.get_vector("move_left", "move_right", "move_up", "move_down") if control_enabled and not input_suspended else Vector2.ZERO
+	if is_instance_valid(ride_source):
+		global_position = ride_source.global_position
+		velocity = Vector3.ZERO
+		actual_speed = ride_source.actual_speed
+		motion_state = "riding" if actual_speed>.05 else "riding_idle"
+		avatar.facing_angle = ride_source.rotation.y
+		avatar.gait_strength = 0
+		return
+	var intent := Input.get_vector("move_left", "move_right", "move_up", "move_down") if control_enabled and not input_suspended and not locomotion_locked else Vector2.ZERO
 	var right: Vector3 = camera.global_basis.x if camera else Vector3.RIGHT
 	var forward: Vector3 = -camera.global_basis.z if camera else Vector3.FORWARD
 	right.y = 0.0
@@ -60,7 +58,12 @@ func _physics_process(delta: float) -> void:
 	var speed: float = run_speed if running else walk_speed
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
-	velocity.y = -0.1 if is_on_floor() else velocity.y - 18.0 * delta
+	if not scripted_velocity.is_zero_approx() and control_enabled and not input_suspended:
+		velocity = scripted_velocity
+	elif not gravity_enabled:
+		velocity.y = 0
+	else:
+		velocity.y = -0.1 if is_on_floor() else velocity.y - 18.0 * delta
 	var previous: Vector3 = global_position
 	move_and_slide()
 	var movement := Vector2(global_position.x - previous.x, global_position.z - previous.z)
@@ -69,7 +72,9 @@ func _physics_process(delta: float) -> void:
 	motion_state = ("run" if running else "walk") if actual_speed > 0.05 else "idle"
 	if motion_state != "idle":
 		cycle_phase = fposmod(cycle_phase + movement.length() / (2.52 if running else 1.92), 1.0)
-	facing_marker.position = Vector3(facing.x * 0.27, 1.26, facing.y * 0.27)
+	avatar.facing_angle = atan2(facing.x,facing.y)
+	avatar.gait_phase = cycle_phase
+	avatar.gait_strength = minf(1,actual_speed/2.4) if not locomotion_locked else 0
 
 func reset_at(point: Vector3) -> void:
 	global_position = point

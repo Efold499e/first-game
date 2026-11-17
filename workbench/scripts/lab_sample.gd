@@ -2,6 +2,8 @@ extends Node3D
 
 const PlayerScript = preload("res://scripts/player.gd")
 const DoorScript = preload("res://scripts/sample_door.gd")
+const PropScript = preload("res://scripts/prop_layout.gd")
+const InteractionScript = preload("res://scripts/interaction_controller.gd")
 const SIDEWALK: float = 0.12
 const INTERIOR: float = 0.36
 var player: CharacterBody3D
@@ -19,11 +21,17 @@ var message_left: float = 7.0
 var materials: Dictionary[String, StandardMaterial3D] = {}
 var capture_frames: int = 0
 var chinese_font: SystemFont
+var bench_data: Dictionary
+var interactions: Node3D
+var station_canopy: MeshInstance3D
+var feedback: Label
+var lift_near_meshes: Array[MeshInstance3D] = []
 
 func p(x: float, depth: float, height: float = 0.0) -> Vector3:
 	return Vector3(x, height, -depth)
 
 func _ready() -> void:
+	process_physics_priority = -30
 	chinese_font = SystemFont.new()
 	chinese_font.font_names = PackedStringArray(["Microsoft YaHei", "Noto Sans CJK SC"])
 	_setup_inputs()
@@ -36,10 +44,19 @@ func _ready() -> void:
 	add_child(player)
 	player.reset_at(p(7.5, 5.7, SIDEWALK + 0.03))
 	_build_ui()
+	interactions = InteractionScript.new()
+	interactions.name = "Interactions"
+	interactions.world = self
+	add_child(interactions)
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--sample="):
+			select_sample(argument.get_slice("=",1))
 
 func _setup_inputs() -> void:
-	var bindings: Dictionary = {"move_left":[KEY_A, KEY_LEFT], "move_right":[KEY_D, KEY_RIGHT], "move_up":[KEY_W, KEY_UP], "move_down":[KEY_S, KEY_DOWN], "run":[KEY_SHIFT], "interact":[KEY_E], "reset":[KEY_F5], "menu":[KEY_ESCAPE], "colliders":[KEY_F1]}
+	var bindings: Dictionary = {"move_left":[KEY_A, KEY_LEFT], "move_right":[KEY_D, KEY_RIGHT], "move_up":[KEY_W, KEY_UP], "move_down":[KEY_S, KEY_DOWN], "run":[KEY_SHIFT], "interact":[KEY_E], "reset":[KEY_F5], "menu":[KEY_ESCAPE], "colliders":[KEY_F1],"sample_bench":[KEY_F6],"sample_bike":[KEY_F7],"sample_lift":[KEY_F8]}
 	for action: String in bindings:
+		if InputMap.has_action(action):
+			continue
 		InputMap.add_action(action)
 		for key: int in bindings[action]:
 			var event := InputEventKey.new()
@@ -78,10 +95,11 @@ func block(title: String, at: Vector3, size: Vector3, code: String, solid: bool 
 func floor_box(title: String, x: float, z: float, w: float, d: float, top: float, code: String) -> void:
 	block(title, p(x + w / 2.0, z + d / 2.0, top - 0.10), Vector3(w, 0.20, d), code)
 
-func wall(title: String, x: float, z: float, w: float, d: float, h: float = 2.4, front: bool = false) -> void:
+func wall(title: String, x: float, z: float, w: float, d: float, h: float = 2.4, front: bool = false) -> MeshInstance3D:
 	var visual: MeshInstance3D = block(title, p(x + w / 2.0, z + d / 2.0, INTERIOR + h / 2.0), Vector3(w, h, d), "b4b8b2")
 	if front:
 		front_meshes.append(visual)
+	return visual
 
 func ramp(title: String, x: float, z: float, w: float, d: float, base: float, rise: float, steps: int) -> void:
 	# A convex wedge is the physics surface; visible stair treads have no colliders.
@@ -143,10 +161,10 @@ func _build_outside() -> void:
 	for index: int in range(12):
 		block("RoadMark",p(1.4+index*2.5,1.7,.012),Vector3(1.3,.012,.05),"c9c7ae",false)
 	# Station posts, canopy and bench are distinct collision/occlusion objects.
-	block("StationBench",p(5,5.1,.45),Vector3(3.4,.55,.55),"8a9a92")
+	bench_data = PropScript.new().build_bench(self,p(5,5.1,SIDEWALK))
 	for x: float in [2.5,7.7]:
 		block("StationPost",p(x,4.85,1.45),Vector3(.12,2.65,.12),"7c908e")
-	block("StationCanopy",p(5.1,4.85,2.85),Vector3(5.7,.16,1.8),"8d9f95",false)
+	station_canopy = block("StationCanopy",p(5.1,4.85,2.85),Vector3(5.7,.16,1.8),"8d9f95",false)
 	block("StationSign",p(1.6,4.8,1.2),Vector3(.14,2.2,.14),"b7bcb6")
 	block("StationBoard",p(1.6,4.8,2.1),Vector3(.7,.8,.13),"849a9b")
 	text_label("公交站",4.8,5.2,3.2)
@@ -193,8 +211,8 @@ func _build_building() -> void:
 	wall("HallNorthLimit",12.18,13.2,11.72,.18,1.3)
 	wall("LiftLeft",19.35,9.13,.15,2.1,1.3)
 	wall("LiftRight",21.9,9.13,.15,2.1,1.3)
-	wall("LiftFrontLeft",19.35,11.1,.55,.15,1.3)
-	wall("LiftFrontRight",21.5,11.1,.55,.15,1.3)
+	lift_near_meshes.append(wall("LiftFrontLeft",19.35,11.1,.55,.15,1.3))
+	lift_near_meshes.append(wall("LiftFrontRight",21.5,11.1,.55,.15,1.3))
 	left_door = _make_door("左入口门",15.8,9,1.8)
 	right_door = _make_door("右入口门",26,9,1.8)
 	lift_door = _make_door("电梯门",20.7,11.2,1.6,true)
@@ -219,23 +237,37 @@ func _build_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	var column := VBoxContainer.new()
+	var hud := PanelContainer.new()
+	hud.position = Vector2(12,10)
+	var backdrop := StyleBoxFlat.new()
+	backdrop.bg_color = Color(.065,.085,.095,.90)
+	backdrop.content_margin_left = 10
+	backdrop.content_margin_right = 10
+	backdrop.content_margin_top = 6
+	backdrop.content_margin_bottom = 6
+	hud.add_theme_stylebox_override("panel",backdrop)
+	layer.add_child(hud)
 	var theme := Theme.new()
 	theme.default_font = chinese_font
 	theme.default_font_size = 17
 	column.theme = theme
-	column.position = Vector2(18,14)
-	layer.add_child(column)
+	hud.add_child(column)
 	var title := Label.new()
-	title.text = "实验楼一层 · P0 空间与控制试验（几何占位，非正式美术）"
+	title.text = "实验楼一层 · 交互功能小样（诊断人物，正式美术待替换）"
 	title.add_theme_font_size_override("font_size",20)
 	column.add_child(title)
 	var controls := Label.new()
-	controls.text = "WASD / 方向键移动 · Shift 跑 · E 开关门 · F5 回起点 · Esc 暂停 · F1 碰撞"
+	controls.text = "步行 WASD / Shift · E 坐下/骑车/电梯 · 骑车 W前进 S刹车 A/D转向 · F5重置 · Esc菜单"
 	column.add_child(controls)
+	var inspection := Label.new()
+	inspection.text = "测试定位：F6 座椅 / F7 自行车 / F8 电梯（定位与近景镜头，仅用于检查）"
+	column.add_child(inspection)
 	status = Label.new()
 	column.add_child(status)
 	prompt = Label.new()
 	column.add_child(prompt)
+	feedback = Label.new()
+	column.add_child(feedback)
 	menu = PanelContainer.new()
 	menu.theme = theme
 	menu.position = Vector2(330,300)
@@ -249,6 +281,8 @@ func nearest_door() -> Node3D:
 	var chosen: Node3D = null
 	var best: float = 1.9
 	for door: Node3D in doors:
+		if door==lift_door and -player.position.z>11.25:
+			continue
 		var offset: Vector3 = door.interaction_point - player.global_position
 		var horizontal := Vector2(offset.x,offset.z)
 		var distance: float = horizontal.length()
@@ -269,26 +303,47 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("menu"):
 		menu.visible = not menu.visible
 		player.control_enabled = not menu.visible
+	for pair: Array in [["sample_bench","bench"],["sample_bike","bike"],["sample_lift","lift"]]:
+		if Input.is_action_just_pressed(pair[0]):
+			select_sample(pair[1])
 	if Input.is_action_just_pressed("reset"):
+		interactions.reset_sample(true)
 		player.reset_at(p(7.5,5.7,SIDEWALK+.03))
+		camera.size = 23
+		camera.position = p(15.5,-19,23)
+		camera.look_at(p(15.5,9,0))
 	if Input.is_action_just_pressed("colliders"):
 		get_tree().debug_collisions_hint = not get_tree().debug_collisions_hint
-	var door: Node3D = nearest_door() if player.control_enabled else null
-	if door and Input.is_action_just_pressed("interact"):
-		message = door.request_toggle(player.global_position)
-		message_left = 3.0
+	var door: Node3D = nearest_door() if player.control_enabled and interactions.state=="walking" else null
+	if Input.is_action_just_pressed("interact"):
+		if not interactions.handle_interact() and door:
+			message = door.request_toggle(player.global_position)
+			message_left = 3.0
 	message_left = maxf(0,message_left-delta)
 	var inside: bool = player.position.x > 12 and player.position.x < 29 and -player.position.z > 9.2
 	for visual: MeshInstance3D in front_meshes:
 		visual.visible = not inside
 	# The lift's near-side panels can otherwise conceal the actor in the corridor.
 	lift_door.set_visual_fade(player.position.x>19.3 and player.position.x<22.1 and -player.position.z>11.3)
-	status.text = "位置 %.2f, %.2f · 脚点高 %.2f · 实速 %.2f · %s" % [player.position.x,-player.position.z,player.position.y,player.actual_speed,player.motion_state]
-	prompt.text = ("E · " + door.title) if door else (message if message_left > 0 else "左门 → 向里走 → 右转 → 右手侧电梯；右门 → 楼梯")
+	for visual: MeshInstance3D in lift_near_meshes:
+		visual.visible = not (player.position.x>19.3 and player.position.x<22.1 and -player.position.z>11.3)
+	station_canopy.visible = not interactions.state in ["align_seat","sit_down","seated","stand_up"]
+	status.text = "位置 %.2f, %.2f · 脚点高 %.2f · 实速 %.2f · %s / %s" % [player.position.x,-player.position.z,player.position.y,player.actual_speed,player.motion_state,interactions.state]
+	var label: String = interactions.interaction_label()
+	prompt.text = label if not label.is_empty() else (("E · " + door.title) if door else (message if message_left>0 else "左门 → 电梯；右门 → 楼梯；公交站座椅和自行车可交互"))
+	if not interactions.notice.is_empty():
+		message = interactions.notice
+		message_left = 3
+		interactions.notice = ""
+	feedback.text = message if message_left>0 else ""
 	if player.position.y < -3:
+		interactions.reset_sample()
 		player.reset_at(p(7.5,5.7,SIDEWALK+.03))
 
 func _process(_delta: float) -> void:
+	for child: Node in get_children():
+		if child is Label3D:
+			child.pixel_size = .007*camera.size/23.0
 	# Reproducible visual evidence only: no scene teleport or input is hidden in capture mode.
 	if "--capture" in OS.get_cmdline_user_args():
 		capture_frames += 1
@@ -298,3 +353,34 @@ func _process(_delta: float) -> void:
 			DirAccess.make_dir_recursive_absolute(output)
 			get_viewport().get_texture().get_image().save_png(output.path_join("lab-p0-overview.png"))
 			get_tree().quit()
+
+func focus_inspection(point: Vector3) -> void:
+	# Inspection camera only: source geometry and movement axes stay unchanged.
+	camera.size = 7.8
+	camera.global_position = point+Vector3(4.4,7.2,8.8)
+	camera.look_at(point)
+	camera.reset_physics_interpolation()
+
+func select_sample(sample: String) -> void:
+	interactions.reset_sample()
+	menu.visible = false
+	player.control_enabled = true
+	var point: Vector3
+	match sample:
+		"bench":
+			point = interactions.bench_data["anchors"]["approach"].global_position
+			player.facing = Vector2.UP
+			focus_inspection(p(5,5,.75))
+		"bike":
+			point = interactions.bike_data["anchors"]["approach"].global_position
+			player.facing = Vector2.LEFT.rotated(-interactions.bike.rotation.y)
+			focus_inspection(interactions.bike.position+Vector3.UP*.8)
+		"lift":
+			point = interactions.button_approach
+			player.facing = Vector2.DOWN
+			focus_inspection(p(20.9,11.25,1.0))
+		_:
+			return
+	player.reset_at(point+Vector3.UP*.02)
+	message = "测试定位已完成，按 E 触发交互；F5 返回全景与普通起点"
+	message_left = 4

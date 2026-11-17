@@ -1,0 +1,376 @@
+{
+	"arguments": [
+		"--script",
+		"res://tests/test_interactions.gd"
+	],
+	"checks": [
+		{
+			"detail": "",
+			"name": "far_interact_does_not_teleport",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "sit_held_key_single_transition",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "seated_state_stable",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_pelvis",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_foot_left",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_foot_right",
+			"passed": true
+		},
+		{
+			"detail": "max_error=0.0000002",
+			"name": "fixed_bone_lengths_seated",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "seated_walk_input_locked",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "blocked_stand_keeps_seated",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "stand_up_returns_to_walking",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "movement_restored_after_standing",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "seat_reentry",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "rapid_E_during_sit_does_not_duplicate",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "reset_exits_seated",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "mount_held_key_single_transition",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "riding_state_stable",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_pelvis",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_hand_left",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_hand_right",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_foot_left",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_foot_right",
+			"passed": true
+		},
+		{
+			"detail": "max_error=0.0000003",
+			"name": "fixed_bone_lengths_mounted",
+			"passed": true
+		},
+		{
+			"detail": "distance=1.21220",
+			"name": "riding_real_displacement",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "rider_follows_vehicle",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_hand_left",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_foot_left",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "bicycle_brake_stops",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "bike_collision_blocks",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "blocked_wheel_stops",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "blocked_dismount_remains_riding",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "dismount_returns_to_walking",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "movement_restored_after_dismount",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "turn_sample_mount",
+			"passed": true
+		},
+		{
+			"detail": "angle=-1.04200",
+			"name": "ride_right_steers",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_hand_left",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_hand_right",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_foot_left",
+			"passed": true
+		},
+		{
+			"detail": "error=0.00000",
+			"name": "contact_foot_right",
+			"passed": true
+		},
+		{
+			"detail": "max_error=0.0000006",
+			"name": "fixed_bone_lengths_steering",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "riding_menu_freezes_vehicle",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "riding_menu_freezes_rider",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "riding_focus_out_freezes_vehicle",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "riding_focus_out_retains_state",
+			"passed": true
+		},
+		{
+			"detail": "delta=0.68250",
+			"name": "ride_left_reverses_steering",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "reset_exits_riding",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "reset_returns_bicycle_to_parking",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "overhead_obstacle_blocks_mount",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "mount_recovers_after_roof_removed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "rider_collision_enabled",
+			"passed": true
+		},
+		{
+			"detail": "forward=1.03956",
+			"name": "riding_high_beam_blocks_body",
+			"passed": true
+		},
+		{
+			"detail": "head_front=-5.7651 beam_front=-5.7000",
+			"name": "riding_head_does_not_cross_beam",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "overhead_collision_stops_wheel",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "small_pillar_blocks_mount_path",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "blocked_mount_body_stays_outside_pillar",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "blocked_mount_feet_stay_outside_pillar",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "mount_recovers_after_small_pillar_removed",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "dynamic_dismount_started",
+			"passed": true
+		},
+		{
+			"detail": "state=riding notice= player=(14.9, 0.12, -7.1) target=(14.9, 0.12, -7.1) path_back=true rider_clear=true",
+			"name": "dynamic_dismount_returns_safely_to_vehicle",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "rollback_keeps_collision_ownership",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "dynamic_dismount_recovers_after_exit_cleared",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "vehicle_doorway_refuses_closing",
+			"passed": true
+		},
+		{
+			"detail": "distance=0.000000",
+			"name": "door_does_not_squeeze_stationary_bicycle",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "vehicle_antipinch_test_starts_during_close",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "closing_bicycle_occupant_reopens_lift",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "reopening_does_not_squeeze_bicycle",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "button_press_state",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "button_press_locks_movement",
+			"passed": true
+		},
+		{
+			"detail": "phase=0.3000 error=0.00000",
+			"name": "button_hand_reaches_contact",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "button_opens_lift",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "button_returns_to_walking",
+			"passed": true
+		},
+		{
+			"detail": "fraction=0.372",
+			"name": "lift_begins_closing",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "closing_occupant_reopens_lift",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "occupied_lift_remains_open",
+			"passed": true
+		}
+	],
+	"failed": 0,
+	"note": "Injected physical-key events; test fixtures reset positions and insert blockers. Diagnostic geometry/contact checks are not final art or human play acceptance.",
+	"physics_hz": 120
+}
