@@ -1,0 +1,140 @@
+{
+	"arguments": [
+		"--script",
+		"res://tests/test_lab.gd"
+	],
+	"checks": [
+		{
+			"detail": "",
+			"name": "scene_ready",
+			"passed": true
+		},
+		{
+			"detail": "distance=2.3994",
+			"name": "walk_distance",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "release_stops",
+			"passed": true
+		},
+		{
+			"detail": "distance=1.1997",
+			"name": "diagonal_normalized",
+			"passed": true
+		},
+		{
+			"detail": "distance=2.0998",
+			"name": "run_distance",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "opposite_input_cancels",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "reverse_without_coasting",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "ui_captures_movement",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "focus_out_stops",
+			"passed": true
+		},
+		{
+			"detail": "depth=4.570",
+			"name": "station_bench_collision",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "blocked_state_idle",
+			"passed": true
+		},
+		{
+			"detail": "pos=(16.5, 0.120817, -5.081347)",
+			"name": "road_sidewalk_ramp",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "left_door_closed_blocks",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "left_door_key_opens",
+			"passed": true
+		},
+		{
+			"detail": "pos=(16.7, 0.360817, -12.1022)",
+			"name": "left_entry_crossed",
+			"passed": true
+		},
+		{
+			"detail": "pos=(20.69914, 0.360817, -12.1022)",
+			"name": "right_turn_reaches_lift_corridor",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "lift_right_hand_door_opens",
+			"passed": true
+		},
+		{
+			"detail": "pos=(20.69914, 0.360817, -10.34263)",
+			"name": "walk_into_lift_cabin",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "hinge_sweep_prevents_close",
+			"passed": true
+		},
+		{
+			"detail": "x=23.660",
+			"name": "wings_do_not_connect",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "right_door_key_opens",
+			"passed": true
+		},
+		{
+			"detail": "pos=(26.9, 1.960817, -15.46176)",
+			"name": "stairs_rise",
+			"passed": true
+		},
+		{
+			"detail": "pos=(26.9, 0.120817, -7.760758)",
+			"name": "stairs_descend",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "stairs_side_is_blocked",
+			"passed": true
+		},
+		{
+			"detail": "exit-code proof only",
+			"name": "intentional_runner_failure",
+			"passed": false
+		}
+	],
+	"failed": 1,
+	"method": "Injected InputEventKey + Godot physics; not human playtesting or visual animation acceptance",
+	"physics_hz": 120,
+	"project_render_cap": 0,
+	"user_arguments": [
+		"--prove-failure"
+	]
+}
