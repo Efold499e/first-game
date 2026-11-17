@@ -3,6 +3,7 @@ extends SceneTree
 ## Run with -- capture to save scripted input/frames, otherwise interactively.
 const Preview = preload("res://tests/sprite_3d_preview.gd")
 const Adapter = preload("res://tests/sprite_3d_lab_motion.gd")
+const PlaytestDebug = preload("res://tests/sprite_3d_playtest_debug.gd")
 const DIRS := ["down", "left", "right", "up"]
 const ACTIONS := ["idle", "walk", "run"]
 var source: Node2D
@@ -13,6 +14,8 @@ var output_path := "res://../tmp/sprite-3d-lab"
 var hold_samples := 0
 var walk_speed_override := 0.0
 var run_speed_override := 0.0
+var playtest := false
+var playtest_smoke := false
 
 func _finalize() -> void:
     if is_instance_valid(source):
@@ -22,6 +25,11 @@ func _initialize() -> void:
     for arg: String in OS.get_cmdline_user_args():
         if arg == "capture":
             do_capture = true
+        elif arg == "playtest":
+            playtest = true
+        elif arg == "playtest-smoke":
+            playtest = true
+            playtest_smoke = true
         elif arg.begins_with("manifest="):
             manifest = arg.trim_prefix("manifest=")
         elif arg.begins_with("output="):
@@ -96,7 +104,48 @@ func _run() -> void:
     motion.run_scale = source.sprite_scale
     motion.run_scales = {}
     motion.setup(animated)
-    motion.idle("down")
+    motion.idle(lab.facing if playtest else "down")
+    if playtest:
+        # Keep the real laboratory, collisions, camera and interaction UI.
+        lab.player_grid = Vector2i(20, 21)
+        lab.player.position = lab._cell_pos(lab.player_grid)
+        lab._set_closeup(true)
+        lab.camera.position_smoothing_enabled = false
+        lab.camera.reset_smoothing()
+        var debug := PlaytestDebug.new()
+        root.add_child(debug)
+        debug.setup(lab)
+        print("SPRITE_3D_PLAYTEST_READY: laboratory map, movement debug, close-up")
+        if playtest_smoke:
+            assert(not lab.audit_blank and not lab.blocked.is_empty())
+            assert(is_equal_approx(lab.walk_speed, 100.0) and is_equal_approx(lab.run_speed, 200.0))
+            debug._set_value("walk_speed", 110.0)
+            assert(is_equal_approx(lab.walk_speed, 110.0))
+            debug._set_value("walk_speed", 100.0)
+            debug._set_value("walk_cycle", 0.75)
+            assert(is_equal_approx(animated.sprite_frames.get_animation_speed("walk_left"), 0.8))
+            debug._set_value("walk_step", 42.9)
+            assert(is_equal_approx(float(debug.values.walk_cycle), 0.858))
+            debug._set_value("walk_cycle", 0.6)
+            await RenderingServer.frame_post_draw
+            await RenderingServer.frame_post_draw
+            var screenshot := ProjectSettings.globalize_path("res://../tmp/sprite-3d-playtest-smoke.png")
+            var err := root.get_texture().get_image().save_png(screenshot)
+            print("SPRITE_3D_PLAYTEST_SCREENSHOT=", err, " ", screenshot)
+            var start_pos: Vector2 = lab.player.position
+            Input.action_press("ui_left")
+            await create_timer(0.3).timeout
+            assert(lab.player.position.x < start_pos.x and String(lab.player.animation) == "walk_left")
+            Input.action_press("run")
+            await create_timer(0.3).timeout
+            assert(String(lab.player.animation) == "run_left")
+            Input.action_release("run")
+            Input.action_release("ui_left")
+            print("SPRITE_3D_PLAYTEST_INPUT_OK: walk, run, controls and laboratory collision map")
+            source.free()
+            source = null
+            quit(0 if err == OK else 1)
+        return
     # Keep the real controller/camera, but remove obstructions and visual noise.
     lab.audit_blank = true
     lab.audit_grid = true

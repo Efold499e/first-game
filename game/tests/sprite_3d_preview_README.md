@@ -1,5 +1,20 @@
 # 3D-to-2D sprite preview
 
+## Interactive laboratory playtest
+
+Run `launch-protagonist-3d-playtest.cmd` from the project root. This opens the
+actual laboratory map with its furniture and collisions, a 2× camera close-up,
+and a movement-debug panel. Arrow keys move; Shift runs; F2 toggles camera
+close-up and F3 toggles the panel. The panel adjusts walk/run speed, cycle time
+and distance per half-cycle. After editing a number, use the button to release
+input focus. Values are saved to `output/sprite-3d-playtest-values.json` and do
+not alter the normal laboratory defaults.
+
+This manifest deliberately has the experimental weight shift **only in left
+run**; other run directions retain older candidates. Sprite style, foot sliding,
+and motion continuity are not yet approved. Its adjustments to speed and
+timing do not redraw the limbs. Close the window to end the test.
+
 This independent, unobstructed test scene is for checking source frames and
 timing. Its controller deliberately implements simple continuous movement;
 it is **not** the prototype grid controller, so a pass here cannot establish
