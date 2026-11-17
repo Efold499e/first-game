@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "status": "draft_pending_reference_calibration",
+  "scene": "lab_ground_floor",
+  "style_anchor": "assets/prompts/STYLE.md",
+  "reference_status": "character_source_and_interaction_poses_require_validation",
+  "invariants": [
+    "character_identity_and_bone_lengths",
+    "shared_world_unit_scale",
+    "camera_projection_angle_and_export_scale",
+    "canvas_and_common_anchor_mapping",
+    "source_pose_direction_and_sample_time",
+    "prop_contact_anchors_in_shared_source_space"
+  ],
+  "interactions": {
+    "elevator": {
+      "states": ["approach", "button_press", "door_opening", "door_open", "walk_through", "door_closing"],
+      "anchors": ["call_button", "doorway", "cabin_floor"],
+      "guards": ["line_of_sight", "doorway_occupied_blocks_close"]
+    },
+    "bench": {
+      "states": ["approach", "align", "sit_down", "seated", "stand_up", "walk"],
+      "anchors": ["pelvis_seat", "foot_support_left", "foot_support_right", "stand_exit"],
+      "guards": ["seat_available", "standing_capsule_and_exit_clear"]
+    },
+    "bicycle": {
+      "states": ["approach", "mount", "riding_idle", "pedal", "stop", "dismount", "walk"],
+      "anchors": ["pelvis_saddle", "grip_left", "grip_right", "pedal_left", "pedal_right", "exit_left", "exit_right"],
+      "guards": ["vehicle_available", "shared_rider_vehicle_heading", "only_one_motion_authority", "dismount_capsule_and_exit_clear"]
+    }
+  },
+  "candidate_inputs_required": [
+    "identity_reference_id",
+    "style_reference_id",
+    "source_pose_id",
+    "camera_and_transform_id",
+    "direction_and_sample_time",
+    "source_projected_contacts",
+    "recipe_version"
+  ],
+  "screening_states": ["reject", "needs_review", "candidate_pass", "visually_accepted"],
+  "provisional_alerts": {
+    "head_projection_relative_error": 0.03,
+    "contact_distance_over_reference_standing_projection_height": 0.01,
+    "calibration_status": "unvalidated_alerts_not_final_pass_criteria"
+  },
+  "measurement_guards": [
+    "source_anchor_is_expected_position_not_observed_candidate_position",
+    "low_confidence_semantic_detection_requires_review",
+    "compare_to_corresponding_source_pose_not_constant_bbox",
+    "numeric_pass_does_not_imply_visual_acceptance"
+  ],
+  "retry_policy": {
+    "max_targeted_attempts_per_issue_before_method_change": 2,
+    "fix_source_or_camera_before_retry_if_invalid": true,
+    "save_failed_originals_and_failure_reasons": true,
+    "do_not_overwrite_accepted_assets": true,
+    "generation_submission_implemented": false
+  }
+}
