@@ -1,0 +1,349 @@
+{
+  "status": "EXPERIMENTAL_NOT_APPROVED",
+  "canvas": [
+    576,
+    576
+  ],
+  "anchor": [
+    288,
+    501
+  ],
+  "display_height": 169.11258278145695,
+  "animations": {
+    "idle": {
+      "down": [
+        {
+          "file": "idle_down_000.png",
+          "seconds": 1.0
+        }
+      ],
+      "right": [
+        {
+          "file": "idle_right_000.png",
+          "seconds": 1.0
+        }
+      ],
+      "up": [
+        {
+          "file": "idle_up_000.png",
+          "seconds": 1.0
+        }
+      ],
+      "left": [
+        {
+          "file": "idle_left_000.png",
+          "seconds": 1.0
+        }
+      ]
+    },
+    "walk": {
+      "down": [
+        {
+          "file": "walk_down_000.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_down_001.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_down_002.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_down_003.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_down_004.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_down_005.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_down_006.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_down_007.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_down_008.png",
+          "seconds": 0.06666666666666667
+        }
+      ],
+      "right": [
+        {
+          "file": "walk_right_000.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_right_001.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_right_002.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_right_003.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_right_004.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_right_005.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_right_006.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_right_007.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_right_008.png",
+          "seconds": 0.06666666666666667
+        }
+      ],
+      "up": [
+        {
+          "file": "walk_up_000.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_up_001.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_up_002.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_up_003.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_up_004.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_up_005.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_up_006.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_up_007.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_up_008.png",
+          "seconds": 0.06666666666666667
+        }
+      ],
+      "left": [
+        {
+          "file": "walk_left_000.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_left_001.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_left_002.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_left_003.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_left_004.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_left_005.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_left_006.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_left_007.png",
+          "seconds": 0.06666666666666667
+        },
+        {
+          "file": "walk_left_008.png",
+          "seconds": 0.06666666666666667
+        }
+      ]
+    },
+    "run": {
+      "down": [
+        {
+          "file": "run_down_000.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_down_001.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_down_002.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_down_003.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_down_004.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_down_005.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_down_006.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_down_007.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_down_008.png",
+          "seconds": 0.044444444444444446
+        }
+      ],
+      "right": [
+        {
+          "file": "run_right_000.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_right_001.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_right_002.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_right_003.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_right_004.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_right_005.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_right_006.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_right_007.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_right_008.png",
+          "seconds": 0.044444444444444446
+        }
+      ],
+      "up": [
+        {
+          "file": "run_up_000.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_up_001.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_up_002.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_up_003.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_up_004.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_up_005.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_up_006.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_up_007.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_up_008.png",
+          "seconds": 0.044444444444444446
+        }
+      ],
+      "left": [
+        {
+          "file": "run_left_000.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_left_001.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_left_002.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_left_003.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_left_004.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_left_005.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_left_006.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_left_007.png",
+          "seconds": 0.044444444444444446
+        },
+        {
+          "file": "run_left_008.png",
+          "seconds": 0.044444444444444446
+        }
+      ]
+    }
+  },
+  "note": "QA candidate only; source, proportions, pose, contact and switching require visual review"
+}

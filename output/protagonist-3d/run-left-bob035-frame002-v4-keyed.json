@@ -1,0 +1,13 @@
+{
+  "source": "assets\\drafts\\protagonist-3d-to-2d\\run-left-bob035-frame002-v4-green.png",
+  "source_sha256": "ab264025e6176b7367cce801937938628a25147df857c63835154192e69e7104",
+  "background_rgb_median": [
+    3.0,
+    249.0,
+    4.0
+  ],
+  "background_excess": 245.0,
+  "alpha_floor": 0.09,
+  "fully_transparent_pixels": 1292267,
+  "note": "Visual review required: edge color, holes, fine hair and actual pose."
+}

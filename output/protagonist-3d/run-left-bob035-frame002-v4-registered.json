@@ -1,0 +1,20 @@
+{
+  "edit": "output\\protagonist-3d\\run-left-bob035-frame002-v4-cleaned.png",
+  "same_pose_reference": "output\\protagonist-3d\\run4-left-bob035-test-v3-frames\\run_left_002.png",
+  "edit_markers": {
+    "hair_center_x": 646.3465045592706,
+    "hair_width": 446,
+    "silhouette_bottom": 1163
+  },
+  "reference_markers": {
+    "hair_center_x": 296.05699481865287,
+    "hair_width": 214,
+    "silhouette_bottom": 592
+  },
+  "uniform_scale": 0.4798206278026906,
+  "translation": [
+    -18,
+    31
+  ],
+  "note": "Single-frame canvas registration only; not a foot-contact or visual pass."
+}

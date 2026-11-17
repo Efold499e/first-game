@@ -19,9 +19,9 @@ def hair_stats(path):
     h, w = a.shape[:2]
     r, g, b, z = (a[:, :, i] for i in range(4))
     yy = np.arange(h)[:, None]
-    mask = (z > 200) & (r > g+8) & (g > b+5) & (r < 180) & (g < 150) & (yy < h*.48)
+    mask = (z > 200) & (r > g+8) & (g >= b-3) & (r < 180) & (g < 150) & (yy < h*.48)
     y, x = np.nonzero(mask)
-    if len(x) < 50:
+    if len(x) < max(50, h * w * .003):
         raise ValueError(f"Insufficient hair pixels: {path}")
     return np.array([float(x.mean()), float(y.mean())]), int(x.max()-x.min()+1)
 

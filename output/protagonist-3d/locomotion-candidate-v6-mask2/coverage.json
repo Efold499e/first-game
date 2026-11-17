@@ -1,0 +1,130 @@
+{
+  "down": {
+    "walk": {
+      "samples": 210,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cycle_wraps": 6
+    },
+    "run": {
+      "samples": 180,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cycle_wraps": 7
+    }
+  },
+  "right": {
+    "walk": {
+      "samples": 210,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cycle_wraps": 6
+    },
+    "run": {
+      "samples": 180,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cycle_wraps": 7
+    }
+  },
+  "up": {
+    "walk": {
+      "samples": 210,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cycle_wraps": 6
+    },
+    "run": {
+      "samples": 180,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cycle_wraps": 7
+    }
+  },
+  "left": {
+    "walk": {
+      "samples": 210,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cycle_wraps": 6
+    },
+    "run": {
+      "samples": 180,
+      "frame_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "cycle_wraps": 7
+    }
+  }
+}

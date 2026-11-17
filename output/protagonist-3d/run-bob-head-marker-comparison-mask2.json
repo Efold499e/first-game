@@ -1,0 +1,147 @@
+{
+  "note": "Updated broader color mask; approximate image marker, not pelvis or contact. Ground is silhouette bbox bottom. Hair centroid changes with shading and pose.",
+  "sets": {
+    "source_v14": [
+      {
+        "index": 0,
+        "hair_y": 0.29726807214173845,
+        "alpha_bottom_y": 0.916015625,
+        "hair_to_alpha_bottom": 0.6187475528582616
+      },
+      {
+        "index": 1,
+        "hair_y": 0.3067670488020424,
+        "alpha_bottom_y": 0.91796875,
+        "hair_to_alpha_bottom": 0.6112017011979576
+      },
+      {
+        "index": 2,
+        "hair_y": 0.31897673765150913,
+        "alpha_bottom_y": 0.916015625,
+        "hair_to_alpha_bottom": 0.5970388873484909
+      },
+      {
+        "index": 3,
+        "hair_y": 0.3144203472167507,
+        "alpha_bottom_y": 0.916015625,
+        "hair_to_alpha_bottom": 0.6015952777832493
+      },
+      {
+        "index": 4,
+        "hair_y": 0.30000392341494037,
+        "alpha_bottom_y": 0.91796875,
+        "hair_to_alpha_bottom": 0.6179648265850597
+      },
+      {
+        "index": 5,
+        "hair_y": 0.3001784033877039,
+        "alpha_bottom_y": 0.916015625,
+        "hair_to_alpha_bottom": 0.615837221612296
+      },
+      {
+        "index": 6,
+        "hair_y": 0.31493990384615383,
+        "alpha_bottom_y": 0.904296875,
+        "hair_to_alpha_bottom": 0.5893569711538462
+      },
+      {
+        "index": 7,
+        "hair_y": 0.31937303587715127,
+        "alpha_bottom_y": 0.90234375,
+        "hair_to_alpha_bottom": 0.5829707141228487
+      },
+      {
+        "index": 8,
+        "hair_y": 0.3072296164158875,
+        "alpha_bottom_y": 0.904296875,
+        "hair_to_alpha_bottom": 0.5970672585841126
+      }
+    ],
+    "art_v2": [
+      {
+        "index": 0,
+        "hair_y": 0.2516115279129998,
+        "alpha_bottom_y": 0.937799043062201,
+        "hair_to_alpha_bottom": 0.6861875151492012
+      },
+      {
+        "index": 1,
+        "hair_y": 0.2640045285742558,
+        "alpha_bottom_y": 0.9425837320574163,
+        "hair_to_alpha_bottom": 0.6785792034831605
+      },
+      {
+        "index": 2,
+        "hair_y": 0.321553215842969,
+        "alpha_bottom_y": 0.9425837320574163,
+        "hair_to_alpha_bottom": 0.6210305162144474
+      },
+      {
+        "index": 3,
+        "hair_y": 0.27693527548541463,
+        "alpha_bottom_y": 0.9354066985645934,
+        "hair_to_alpha_bottom": 0.6584714230791787
+      },
+      {
+        "index": 4,
+        "hair_y": 0.24899711258545146,
+        "alpha_bottom_y": 0.9354066985645934,
+        "hair_to_alpha_bottom": 0.6864095859791419
+      },
+      {
+        "index": 5,
+        "hair_y": 0.2469806215764352,
+        "alpha_bottom_y": 0.9330143540669856,
+        "hair_to_alpha_bottom": 0.6860337324905504
+      },
+      {
+        "index": 6,
+        "hair_y": 0.25606141741775157,
+        "alpha_bottom_y": 0.9425837320574163,
+        "hair_to_alpha_bottom": 0.6865223146396647
+      },
+      {
+        "index": 7,
+        "hair_y": 0.296979635782538,
+        "alpha_bottom_y": 0.9401913875598086,
+        "hair_to_alpha_bottom": 0.6432117517772706
+      },
+      {
+        "index": 8,
+        "hair_y": 0.25597336534658144,
+        "alpha_bottom_y": 0.9401913875598086,
+        "hair_to_alpha_bottom": 0.6842180222132271
+      }
+    ],
+    "art_v3_keys": [
+      {
+        "index": 1,
+        "hair_y": 0.2649469966463888,
+        "alpha_bottom_y": 0.9441786283891547,
+        "hair_to_alpha_bottom": 0.6792316317427658
+      },
+      {
+        "index": 2,
+        "hair_y": 0.3198465101217858,
+        "alpha_bottom_y": 0.9441786283891547,
+        "hair_to_alpha_bottom": 0.6243321182673689
+      },
+      {
+        "index": 6,
+        "hair_y": 0.25517756713175094,
+        "alpha_bottom_y": 0.9393939393939394,
+        "hair_to_alpha_bottom": 0.6842163722621886
+      },
+      {
+        "index": 7,
+        "hair_y": 0.2929145302525033,
+        "alpha_bottom_y": 0.9393939393939394,
+        "hair_to_alpha_bottom": 0.6464794091414361
+      }
+    ]
+  },
+  "v4_frame_002": {
+    "hair_y": 0.3057463729764921,
+    "alpha_bottom_y": 0.9441786283891547
+  }
+}

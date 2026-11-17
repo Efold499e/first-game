@@ -35,10 +35,12 @@ def hair_center(image):
     h, w = a.shape[:2]
     r, g, b, alpha = (a[:, :, i] for i in range(4))
     y = np.arange(h)[:, None]
-    mask = ((alpha > 200) & (r > g + 8) & (g > b + 5) & (r < 180) &
+    # Hair is often muted reddish brown (green and blue can be almost equal).
+    # The former g > b + 5 rule selected sparse highlights rather than hair.
+    mask = ((alpha > 200) & (r > g + 8) & (g >= b - 3) & (r < 180) &
             (g < 150) & (y < h * .45))
     yy, xx = np.nonzero(mask)
-    if len(xx) < 50:
+    if len(xx) < max(50, h * w * .003):
         raise ValueError("Insufficient hair pixels for candidate registration")
     return float(xx.mean() / w), float(yy.mean() / h)
 
