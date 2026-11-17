@@ -1,0 +1,91 @@
+{
+  "status": "raw_3d_draft_not_final",
+  "fps": 24,
+  "canvas": [
+    512,
+    512
+  ],
+  "camera": {
+    "type": "ORTHO",
+    "scale": 1.4,
+    "target": [
+      0.0,
+      0.0,
+      0.5799999833106995
+    ]
+  },
+  "frames": [
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/000.png"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 1,
+      "source_frame": 3.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/001.png"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 2,
+      "source_frame": 5.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/002.png"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 3,
+      "source_frame": 7.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/003.png"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 4,
+      "source_frame": 9.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/004.png"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 5,
+      "source_frame": 11.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/005.png"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 6,
+      "source_frame": 13.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/006.png"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 7,
+      "source_frame": 15.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/007.png"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 8,
+      "source_frame": 17.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/008.png"
+    }
+  ]
+}

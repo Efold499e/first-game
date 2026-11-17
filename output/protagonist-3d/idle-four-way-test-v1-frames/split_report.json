@@ -1,0 +1,119 @@
+{
+  "status": "mechanical_checks_only_visual_review_required",
+  "board": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\idle-four-way-test-v1-cleaned.png",
+  "board_sha256": "2e557a98a71f2927d598e4631283c6e1fcc5e4f9223f9488cb65f812502b6cb0",
+  "mapping": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v11_idle_direction_board.json",
+  "source_manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v11_idle_directions\\raw_manifest.json",
+  "board_size": [
+    1254,
+    1254
+  ],
+  "frame_canvas": [
+    627,
+    627
+  ],
+  "source_canvas": [
+    512,
+    512
+  ],
+  "grid": [
+    2,
+    2
+  ],
+  "clearance": 2,
+  "rescaled": false,
+  "cells": [
+    {
+      "cell": 0,
+      "action": "idle",
+      "direction": "down",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/down/000.png",
+      "board_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "visible_bbox": [
+        219,
+        27,
+        382,
+        580
+      ],
+      "visible_pixels": 60075,
+      "output_file": "idle_down_000.png"
+    },
+    {
+      "cell": 1,
+      "action": "idle",
+      "direction": "right",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/right/000.png",
+      "board_rect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "visible_bbox": [
+        207,
+        27,
+        389,
+        581
+      ],
+      "visible_pixels": 50396,
+      "output_file": "idle_right_000.png"
+    },
+    {
+      "cell": 2,
+      "action": "idle",
+      "direction": "up",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/up/000.png",
+      "board_rect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "visible_bbox": [
+        221,
+        26,
+        383,
+        583
+      ],
+      "visible_pixels": 61536,
+      "output_file": "idle_up_000.png"
+    },
+    {
+      "cell": 3,
+      "action": "idle",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/left/000.png",
+      "board_rect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "visible_bbox": [
+        236,
+        26,
+        421,
+        585
+      ],
+      "visible_pixels": 50905,
+      "output_file": "idle_left_000.png"
+    }
+  ]
+}

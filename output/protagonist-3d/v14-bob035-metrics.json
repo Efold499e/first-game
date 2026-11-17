@@ -1,0 +1,197 @@
+{
+  "bob": 0.035,
+  "fps": 24,
+  "run_frames": [
+    {
+      "frame": 1,
+      "phase": 0.0,
+      "requested_lowering": 0.0,
+      "actual_head_delta_z": 0.0,
+      "ankle_error": {
+        "L": 3.003425057343598e-08,
+        "R": 3.960037906741593e-08
+      }
+    },
+    {
+      "frame": 2,
+      "phase": 0.05555555555555555,
+      "requested_lowering": 0.0040942222454178855,
+      "actual_head_delta_z": -0.004094302654266357,
+      "ankle_error": {
+        "L": 4.9139953994277565e-08,
+        "R": 6.590711330232818e-08
+      }
+    },
+    {
+      "frame": 3,
+      "phase": 0.1111111111111111,
+      "requested_lowering": 0.01446115689082872,
+      "actual_head_delta_z": -0.014461219310760498,
+      "ankle_error": {
+        "L": 7.598131170262075e-08,
+        "R": 6.05288029062447e-08
+      }
+    },
+    {
+      "frame": 4,
+      "phase": 0.16666666666666666,
+      "requested_lowering": 0.02625,
+      "actual_head_delta_z": -0.026250064373016357,
+      "ankle_error": {
+        "L": 3.332000937312528e-08,
+        "R": 1.0536712127723509e-08
+      }
+    },
+    {
+      "frame": 5,
+      "phase": 0.2222222222222222,
+      "requested_lowering": 0.033944620863753404,
+      "actual_head_delta_z": -0.033944666385650635,
+      "ankle_error": {
+        "L": 6.793549740626247e-08,
+        "R": 5.866593028613784e-08
+      }
+    },
+    {
+      "frame": 6,
+      "phase": 0.2777777777777778,
+      "requested_lowering": 0.033944620863753404,
+      "actual_head_delta_z": -0.033944666385650635,
+      "ankle_error": {
+        "L": 4.316356117373879e-08,
+        "R": 4.423537137746035e-08
+      }
+    },
+    {
+      "frame": 7,
+      "phase": 0.3333333333333333,
+      "requested_lowering": 0.02625000000000001,
+      "actual_head_delta_z": -0.026250064373016357,
+      "ankle_error": {
+        "L": 8.511289699968594e-08,
+        "R": 7.452908539676128e-08
+      }
+    },
+    {
+      "frame": 8,
+      "phase": 0.3888888888888889,
+      "requested_lowering": 0.014461156890828726,
+      "actual_head_delta_z": -0.014461219310760498,
+      "ankle_error": {
+        "L": 2.26600562419676e-08,
+        "R": 7.487740830422111e-08
+      }
+    },
+    {
+      "frame": 9,
+      "phase": 0.4444444444444444,
+      "requested_lowering": 0.004094222245417889,
+      "actual_head_delta_z": -0.004094302654266357,
+      "ankle_error": {
+        "L": 6.006850114687196e-08,
+        "R": 3.268928970170067e-08
+      }
+    },
+    {
+      "frame": 10,
+      "phase": 0.5,
+      "requested_lowering": 0.0,
+      "actual_head_delta_z": 0.0,
+      "ankle_error": {
+        "L": 8.170199468531202e-08,
+        "R": 4.231116433292831e-08
+      }
+    },
+    {
+      "frame": 11,
+      "phase": 0.5555555555555556,
+      "requested_lowering": 0.004094222245417883,
+      "actual_head_delta_z": -0.004094243049621582,
+      "ankle_error": {
+        "L": 4.622963684048823e-08,
+        "R": 5.698598377696557e-08
+      }
+    },
+    {
+      "frame": 12,
+      "phase": 0.6111111111111112,
+      "requested_lowering": 0.01446115689082872,
+      "actual_head_delta_z": -0.014461278915405273,
+      "ankle_error": {
+        "L": 1.043081283569336e-07,
+        "R": 1.1451859883173852e-07
+      }
+    },
+    {
+      "frame": 13,
+      "phase": 0.6666666666666666,
+      "requested_lowering": 0.02624999999999999,
+      "actual_head_delta_z": -0.026250064373016357,
+      "ankle_error": {
+        "L": 1.3743241686893043e-07,
+        "R": 4.622963684048823e-08
+      }
+    },
+    {
+      "frame": 14,
+      "phase": 0.7222222222222222,
+      "requested_lowering": 0.033944620863753404,
+      "actual_head_delta_z": -0.033944666385650635,
+      "ankle_error": {
+        "L": 4.029517556127894e-08,
+        "R": 7.185079724336382e-08
+      }
+    },
+    {
+      "frame": 15,
+      "phase": 0.7777777777777778,
+      "requested_lowering": 0.033944620863753404,
+      "actual_head_delta_z": -0.033944666385650635,
+      "ankle_error": {
+        "L": 1.1231611245633166e-07,
+        "R": 9.134560700684211e-08
+      }
+    },
+    {
+      "frame": 16,
+      "phase": 0.8333333333333334,
+      "requested_lowering": 0.02625,
+      "actual_head_delta_z": -0.026250064373016357,
+      "ankle_error": {
+        "L": 2.26600562419676e-08,
+        "R": 6.54846274526676e-08
+      }
+    },
+    {
+      "frame": 17,
+      "phase": 0.8888888888888888,
+      "requested_lowering": 0.014461156890828731,
+      "actual_head_delta_z": -0.014461278915405273,
+      "ankle_error": {
+        "L": 1.0803341865539551e-07,
+        "R": 3.0719530773294423e-08
+      }
+    },
+    {
+      "frame": 18,
+      "phase": 0.9444444444444444,
+      "requested_lowering": 0.004094222245417901,
+      "actual_head_delta_z": -0.004094243049621582,
+      "ankle_error": {
+        "L": 5.3726900748371916e-08,
+        "R": 2.634178031930877e-08
+      }
+    },
+    {
+      "frame": 19,
+      "phase": 1.0,
+      "requested_lowering": 0.0,
+      "actual_head_delta_z": 0.0,
+      "ankle_error": {
+        "L": 3.003425057343598e-08,
+        "R": 3.960037906741593e-08
+      }
+    }
+  ],
+  "note": "Ankle and head values are diagnostics, not a deformed-shoe or visual pass."
+}

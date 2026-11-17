@@ -1,0 +1,30 @@
+{
+  "source": "output\\protagonist-3d\\walk4-down-test-v3-keyed.png",
+  "sha256": "4a9623ca1711c3c9e28458757d1fc7543a57a815b618d7fb87cfe2317ea19b1b",
+  "threshold": 16,
+  "radius_px": 3,
+  "grid": 2,
+  "cells": [
+    {
+      "cell": 0,
+      "foreground_pixels_over_threshold": 91017,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 1,
+      "foreground_pixels_over_threshold": 91053,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 2,
+      "foreground_pixels_over_threshold": 90515,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 3,
+      "foreground_pixels_over_threshold": 90325,
+      "removed_nonzero_alpha_pixels": 0
+    }
+  ],
+  "note": "Inspect small disconnected details and alpha edges manually; this is not visual approval."
+}

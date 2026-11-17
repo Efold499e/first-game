@@ -1,0 +1,29 @@
+{
+  "source": "assets\\drafts\\protagonist-3d-to-2d\\walk-board-test-v1.png",
+  "sha256": "de6c7fea8d2bf684ac1cb94c05a98c3505e685dbdc63116a78f693d90a58197e",
+  "threshold": 16,
+  "radius_px": 3,
+  "cells": [
+    {
+      "cell": 0,
+      "foreground_pixels_over_threshold": 55355,
+      "removed_nonzero_alpha_pixels": 5376
+    },
+    {
+      "cell": 1,
+      "foreground_pixels_over_threshold": 51527,
+      "removed_nonzero_alpha_pixels": 5570
+    },
+    {
+      "cell": 2,
+      "foreground_pixels_over_threshold": 56488,
+      "removed_nonzero_alpha_pixels": 6375
+    },
+    {
+      "cell": 3,
+      "foreground_pixels_over_threshold": 51731,
+      "removed_nonzero_alpha_pixels": 5602
+    }
+  ],
+  "note": "Inspect small disconnected details and alpha edges manually; this is not visual approval."
+}

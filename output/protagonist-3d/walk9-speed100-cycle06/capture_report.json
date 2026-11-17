@@ -1,0 +1,42 @@
+{
+  "status": "scripted_capture_not_human_playtest",
+  "manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\walk9-board-test-v2-frames\\split_report.json",
+  "manifest_sha256": "b0754f32802d85f04d4dcc2cabcae219319da015ba7cf0fbb0a233ea9334693c",
+  "capture": "D:\\Users\\Administrator\\Desktop\\first-game\\tmp\\walk9-speed100-cycle06",
+  "capture_source_sha256": "00e678b48f6173a7e735a6a65bb7c4852cae421829aa73573072dd190264d8a7",
+  "capture_kind": "partial_left_walk_only",
+  "directions": [
+    "left"
+  ],
+  "capture_fps": 60,
+  "slow_factor": 4,
+  "ffmpeg": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "inputs": {
+    "left": {
+      "frames": 420,
+      "sequence_sha256": "162643721f72073854280360ed09dc50445c597ee59a949dfd93d4fbb89e63f1",
+      "telemetry_sha256": "fec517c21078c0008d3bd63e27addc146d697cc2764d2f8339b8e3356ff135fb"
+    }
+  },
+  "videos": [
+    {
+      "direction": "left",
+      "speed": "normal",
+      "fps": 60,
+      "file": "left-normal.mp4",
+      "frames": 420,
+      "seconds": 7.0,
+      "sha256": "f6154f1f8dc83e34860190282618486bea5e58ca53bef6898cf33b61fa45479b"
+    },
+    {
+      "direction": "left",
+      "speed": "slow",
+      "fps": 15,
+      "file": "left-slow.mp4",
+      "frames": 420,
+      "seconds": 28.0,
+      "sha256": "b6f685f4d3378a3a0819141d4cd6ae0329d36c620737f0245b46fe943da5ccd8"
+    }
+  ],
+  "note": "Videos require visual review at normal and slow speed; no conclusion is implied."
+}

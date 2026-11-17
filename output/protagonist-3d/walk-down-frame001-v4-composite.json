@@ -1,0 +1,13 @@
+{
+  "base": "output\\protagonist-3d\\walk4-down-test-v3-frames\\walk_down_001.png",
+  "base_sha256": "ee78e47f7bac05e7e6905af465e3d9d303814249f55626ba4461d957b7ca96d0",
+  "repair": "output\\protagonist-3d\\walk-down-frame001-test-v4-cleaned.png",
+  "repair_sha256": "9f842f7b13e4af7fa57593f457adca8fcc0c106b529af7abbda6ea7f4f2f3a69",
+  "canvas": [
+    627,
+    627
+  ],
+  "seam_y": 482,
+  "feather_px": 4,
+  "note": "Experimental compositing; inspect seam, pose and animation."
+}

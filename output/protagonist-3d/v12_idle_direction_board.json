@@ -1,0 +1,41 @@
+{
+  "source_manifest": "output\\protagonist-3d\\v12_idle_directions\\raw_manifest.json",
+  "cells": [
+    {
+      "cell": 0,
+      "action": "idle",
+      "direction": "down",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/down/000.png"
+    },
+    {
+      "cell": 1,
+      "action": "idle",
+      "direction": "right",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/right/000.png"
+    },
+    {
+      "cell": 2,
+      "action": "idle",
+      "direction": "up",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/up/000.png"
+    },
+    {
+      "cell": 3,
+      "action": "idle",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/left/000.png"
+    }
+  ]
+}

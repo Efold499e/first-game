@@ -1,0 +1,41 @@
+{
+  "source_manifest": "output\\protagonist-3d\\v13_walk9_frontback\\raw_manifest.json",
+  "cells": [
+    {
+      "cell": 0,
+      "action": "walk",
+      "direction": "down",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/000.png"
+    },
+    {
+      "cell": 1,
+      "action": "walk",
+      "direction": "down",
+      "index": 1,
+      "source_frame": 3.6666666666666665,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/001.png"
+    },
+    {
+      "cell": 2,
+      "action": "walk",
+      "direction": "down",
+      "index": 2,
+      "source_frame": 6.333333333333333,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/002.png"
+    },
+    {
+      "cell": 3,
+      "action": "walk",
+      "direction": "down",
+      "index": 3,
+      "source_frame": 9.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/003.png"
+    }
+  ]
+}

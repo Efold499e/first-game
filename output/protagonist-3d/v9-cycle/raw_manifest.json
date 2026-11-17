@@ -1,0 +1,211 @@
+{
+  "status": "raw_3d_draft_not_final",
+  "fps": 24,
+  "canvas": [
+    384,
+    384
+  ],
+  "camera": {
+    "type": "ORTHO",
+    "scale": 1.5,
+    "target": [
+      0.0,
+      0.0,
+      0.5899999737739563
+    ]
+  },
+  "frames": [
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.0625,
+      "file": "run/down/000.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 1,
+      "source_frame": 2.5,
+      "seconds": 0.0625,
+      "file": "run/down/001.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 2,
+      "source_frame": 4.0,
+      "seconds": 0.0625,
+      "file": "run/down/002.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 3,
+      "source_frame": 5.5,
+      "seconds": 0.0625,
+      "file": "run/down/003.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 4,
+      "source_frame": 7.0,
+      "seconds": 0.0625,
+      "file": "run/down/004.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 5,
+      "source_frame": 8.5,
+      "seconds": 0.0625,
+      "file": "run/down/005.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 6,
+      "source_frame": 10.0,
+      "seconds": 0.0625,
+      "file": "run/down/006.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 7,
+      "source_frame": 11.5,
+      "seconds": 0.0625,
+      "file": "run/down/007.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 8,
+      "source_frame": 13.0,
+      "seconds": 0.0625,
+      "file": "run/down/008.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 9,
+      "source_frame": 14.5,
+      "seconds": 0.0625,
+      "file": "run/down/009.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 10,
+      "source_frame": 16.0,
+      "seconds": 0.0625,
+      "file": "run/down/010.png"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 11,
+      "source_frame": 17.5,
+      "seconds": 0.0625,
+      "file": "run/down/011.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.0625,
+      "file": "run/up/000.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 1,
+      "source_frame": 2.5,
+      "seconds": 0.0625,
+      "file": "run/up/001.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 2,
+      "source_frame": 4.0,
+      "seconds": 0.0625,
+      "file": "run/up/002.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 3,
+      "source_frame": 5.5,
+      "seconds": 0.0625,
+      "file": "run/up/003.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 4,
+      "source_frame": 7.0,
+      "seconds": 0.0625,
+      "file": "run/up/004.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 5,
+      "source_frame": 8.5,
+      "seconds": 0.0625,
+      "file": "run/up/005.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 6,
+      "source_frame": 10.0,
+      "seconds": 0.0625,
+      "file": "run/up/006.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 7,
+      "source_frame": 11.5,
+      "seconds": 0.0625,
+      "file": "run/up/007.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 8,
+      "source_frame": 13.0,
+      "seconds": 0.0625,
+      "file": "run/up/008.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 9,
+      "source_frame": 14.5,
+      "seconds": 0.0625,
+      "file": "run/up/009.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 10,
+      "source_frame": 16.0,
+      "seconds": 0.0625,
+      "file": "run/up/010.png"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 11,
+      "source_frame": 17.5,
+      "seconds": 0.0625,
+      "file": "run/up/011.png"
+    }
+  ]
+}

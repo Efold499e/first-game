@@ -1,0 +1,1986 @@
+{
+  "frames": [
+    {
+      "action": "idle",
+      "direction": "down",
+      "index": 0,
+      "art": "output\\protagonist-3d\\idle-four-way-test-v3-frames\\idle_down_000.png",
+      "art_sha256": "7ac96f0b0db1cab2aa7de97a7a75b4539941facf8177eea556247f1745053483",
+      "3d_pose": "output\\protagonist-3d\\v12_idle_directions\\idle\\down\\000.png",
+      "3d_pose_sha256": "b9290be4be540cdc54932bbcde28cdd2d84ba520fa0c596434aca05b21e50f5a",
+      "source_art_canvas": [
+        627,
+        627
+      ],
+      "uniform_output_scale": 0.8564593301435407,
+      "group_fit_to_3d_height": 1.0485788331395596,
+      "translation_from_model_canvas": [
+        -1,
+        -25
+      ],
+      "output_bbox": [
+        202,
+        35,
+        383,
+        506
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "idle",
+      "direction": "right",
+      "index": 0,
+      "art": "output\\protagonist-3d\\idle-four-way-test-v3-frames\\idle_right_000.png",
+      "art_sha256": "dc2c181bb85ab893f3b6d7a61728aa5528bd143f240ebfd90529f95829e01e72",
+      "3d_pose": "output\\protagonist-3d\\v12_idle_directions\\idle\\right\\000.png",
+      "3d_pose_sha256": "6e5898d47eec8b5e704fd8ef4242a0e01b47d255e0d373b8deb0a791979a9469",
+      "source_art_canvas": [
+        627,
+        627
+      ],
+      "uniform_output_scale": 0.8197767145135566,
+      "group_fit_to_3d_height": 1.004768942831702,
+      "translation_from_model_canvas": [
+        -3,
+        -5
+      ],
+      "output_bbox": [
+        180,
+        55,
+        366,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "idle",
+      "direction": "up",
+      "index": 0,
+      "art": "output\\protagonist-3d\\idle-four-way-test-v3-frames\\idle_up_000.png",
+      "art_sha256": "fe16df39621f3f47e95093b221daac8f2e8ca38793a3b497739ff051bce6edff",
+      "3d_pose": "output\\protagonist-3d\\v12_idle_directions\\idle\\up\\000.png",
+      "3d_pose_sha256": "4777beef2e0bfd0d8333935d2e12e73b673c1203bf069650d538314f8d901155",
+      "source_art_canvas": [
+        627,
+        627
+      ],
+      "uniform_output_scale": 0.8309409888357256,
+      "group_fit_to_3d_height": 1.0170643460350677,
+      "translation_from_model_canvas": [
+        -26,
+        -15
+      ],
+      "output_bbox": [
+        183,
+        40,
+        358,
+        503
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "idle",
+      "direction": "left",
+      "index": 0,
+      "art": "output\\protagonist-3d\\idle-four-way-test-v3-frames\\idle_left_000.png",
+      "art_sha256": "e99b795695c0d7b3e85d974e6c247b2e0e84a31bd1dd7adafdfabcf87858a18d",
+      "3d_pose": "output\\protagonist-3d\\v12_idle_directions\\idle\\left\\000.png",
+      "3d_pose_sha256": "54ef48058d5aaca274358117017dc2893751f6a09ebbcf58746ebddd1394f8cc",
+      "source_art_canvas": [
+        627,
+        627
+      ],
+      "uniform_output_scale": 0.8165869218500797,
+      "group_fit_to_3d_height": 1.0009751807319986,
+      "translation_from_model_canvas": [
+        29,
+        -5
+      ],
+      "output_bbox": [
+        226,
+        52,
+        416,
+        502
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 0,
+      "art": "output\\protagonist-3d\\walk4-down-test-v3-frames\\walk_down_000.png",
+      "art_sha256": "d342b583794e6bfae3fc34142706c6d397797a9b7964e368888944899d7609a3",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\000.png",
+      "3d_pose_sha256": "e3c78b434347150dd8a27527483af3e7f721762a83a0141a08b163dc359fdda3",
+      "source_art_canvas": [
+        627,
+        627
+      ],
+      "uniform_output_scale": 0.8421052631578947,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        -19,
+        -36
+      ],
+      "output_bbox": [
+        173,
+        14,
+        381,
+        510
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 1,
+      "art": "output\\protagonist-3d\\walk-down-frame001-v4-composite.png",
+      "art_sha256": "bb74feb91521fc3874c4d1aac5cf60b742786cc1cf81a4218141e64b156f37b3",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\001.png",
+      "3d_pose_sha256": "50b4cc625de85aaeea61bfccd379e4e009af70f334ee0bb78c1ba261d1db118f",
+      "source_art_canvas": [
+        627,
+        627
+      ],
+      "uniform_output_scale": 0.8421052631578947,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        -12,
+        -36
+      ],
+      "output_bbox": [
+        180,
+        14,
+        387,
+        512
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 2,
+      "art": "output\\protagonist-3d\\walk9-down-test-v2-frames\\walk_down_002.png",
+      "art_sha256": "9cfdf2849d473cdddcf46dd488440b54521e6567589e639e955ce7f90da7b128",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\002.png",
+      "3d_pose_sha256": "1967a8d5acffe00e1915dfff8db119af6f3cccc4b90eaa35b9b988360889c8f6",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.263157894736842,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        -10,
+        -36
+      ],
+      "output_bbox": [
+        181,
+        13,
+        387,
+        512
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 3,
+      "art": "output\\protagonist-3d\\walk9-down-test-v2-frames\\walk_down_003.png",
+      "art_sha256": "c9afb9a7ef4f7d6bbc4f6c5c14d8630418c6e8f80044f5db2ea84ee3fb99c7c1",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\003.png",
+      "3d_pose_sha256": "f8227dbfa24bd52208dbab4f48495fedd5c220ce28f125abe8737bf4bcecbc32",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.263157894736842,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        -8,
+        -36
+      ],
+      "output_bbox": [
+        183,
+        13,
+        392,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 4,
+      "art": "output\\protagonist-3d\\walk9-down-test-v2-frames\\walk_down_004.png",
+      "art_sha256": "3cbd51f22f5ba723fd8185c790ba5577bf596b4308f8ddeb7f97d1ca7455d2ec",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\004.png",
+      "3d_pose_sha256": "50c98a43ab5bda762c97750485c6c774f35c9d502c22bba09accf6ab0a58b2ed",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.263157894736842,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        -3,
+        -36
+      ],
+      "output_bbox": [
+        188,
+        13,
+        396,
+        512
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 5,
+      "art": "output\\protagonist-3d\\walk9-down-test-v2-frames\\walk_down_005.png",
+      "art_sha256": "dbb0ae336ef0602df1faceca53b837193c150bbb2c28d65d0fe99c46632b3da7",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\005.png",
+      "3d_pose_sha256": "ee0ca522a67104885e74bfbdf9cbab7dc14a20d50c8c69910d8e2a6ec28a0fa9",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.263157894736842,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        -9,
+        -36
+      ],
+      "output_bbox": [
+        182,
+        13,
+        388,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 6,
+      "art": "output\\protagonist-3d\\walk9-down-test-v2-frames\\walk_down_006.png",
+      "art_sha256": "6ffcc050e6d858010343405f26477aa0a9785c03a873e882b05230933624a763",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\006.png",
+      "3d_pose_sha256": "f418e2d17df058e21a4111ecd505f90d3b94566cbeda7ec6e2f0fe7f7a25db3a",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.263157894736842,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        0,
+        -36
+      ],
+      "output_bbox": [
+        191,
+        13,
+        400,
+        511
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 7,
+      "art": "output\\protagonist-3d\\walk9-down-test-v2-frames\\walk_down_007.png",
+      "art_sha256": "0c1b16e1e9fc349eafbcde2ecc068a6a0fe313236a389898e3c11faa5657119a",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\007.png",
+      "3d_pose_sha256": "a978b3ec04c97481c7aaf989aeb6ea1854e35109ddbc192e36410fe7c6244cff",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.263157894736842,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        -6,
+        -36
+      ],
+      "output_bbox": [
+        185,
+        13,
+        393,
+        508
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "down",
+      "index": 8,
+      "art": "output\\protagonist-3d\\walk9-down-test-v2-frames\\walk_down_008.png",
+      "art_sha256": "0473b0e8aa570c9ae5f0a436c827280f7067da87cbec09741bfe2564a26a1eb8",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\down\\008.png",
+      "3d_pose_sha256": "1afbcb5f2a6619e85979c23958d71e915b9eafd0ba0b2223c071618e0f627449",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.263157894736842,
+      "group_fit_to_3d_height": 1.0311249627989887,
+      "translation_from_model_canvas": [
+        -9,
+        -36
+      ],
+      "output_bbox": [
+        182,
+        13,
+        388,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 0,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_000.png",
+      "art_sha256": "6316dbff86c5b7c2006a8aa70e5358b03b45b94f31f0e06d24ff56b50f83961a",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\000.png",
+      "3d_pose_sha256": "15c1bded67706f48248f5d22c16d736e57b5b25c19bf857694a4bd3f1cdb0332",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        7,
+        0
+      ],
+      "output_bbox": [
+        182,
+        66,
+        372,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 1,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_001.png",
+      "art_sha256": "2dc944ad6e6e35cd37a856e86eef45841b4124fc047ac22b67c53435c18cd95b",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\001.png",
+      "3d_pose_sha256": "d948a97918f0d9c4215c7d328ace9b1618e44137e6bc7df7f55906237e700d63",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        6,
+        0
+      ],
+      "output_bbox": [
+        181,
+        66,
+        362,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 2,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_002.png",
+      "art_sha256": "cee022ab2ff1d2881aa36f61639da665c21dfb38e43e5e80c0e2be135228335f",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\002.png",
+      "3d_pose_sha256": "09bd0079fa3aa10de7eef20f70d809d33cdc78713440b3d63fad6816216b10c1",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        8,
+        0
+      ],
+      "output_bbox": [
+        183,
+        66,
+        364,
+        503
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 3,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_003.png",
+      "art_sha256": "08b9895ed92532b458f9646e0cec16f1813499f74505f78e8a71d11cbf7b377c",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\003.png",
+      "3d_pose_sha256": "036757633e918aef89bd0a8521831eba030c1a8b80aa185e9e5821b2e9f222d1",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        9,
+        0
+      ],
+      "output_bbox": [
+        183,
+        66,
+        371,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 4,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_004.png",
+      "art_sha256": "8f09b70fa71eaf635819efcabc5021d1a1f890ce12c9ecdf0f83441c6f6cfb9b",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\004.png",
+      "3d_pose_sha256": "ad97eedaafd86da1f3de1b388e8c51e4f9b5a1f4367c4ad35d6e06aaf90bbf10",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        13,
+        0
+      ],
+      "output_bbox": [
+        188,
+        66,
+        390,
+        503
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 5,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_005.png",
+      "art_sha256": "eaf9750f88b00d5209fd4e179c7bc617d37ce7f9719d62c1c1df2252e55a45f6",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\005.png",
+      "3d_pose_sha256": "6419387563b41c48ab4b5113155e053cb19238da6d3442465b34179324183c4f",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        8,
+        0
+      ],
+      "output_bbox": [
+        183,
+        66,
+        372,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 6,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_006.png",
+      "art_sha256": "789a54cb5bc66f9e022383ff313467a3b927c95d16c3ae3436b97cd501eaaa55",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\006.png",
+      "3d_pose_sha256": "74566c7395023d006f52a13910cfaa327856392d4b309fee5e01c0c2c52077c7",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        14,
+        0
+      ],
+      "output_bbox": [
+        188,
+        67,
+        369,
+        506
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 7,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_007.png",
+      "art_sha256": "c4cf39032eaa5e9a4022210db986b0e1f46d8a0b18238284770e98bf0270e146",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\007.png",
+      "3d_pose_sha256": "fbd66ea53a0f56150e154f84ad26f0b51f45cace1133d9b1d064024371cb7bdf",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        17,
+        0
+      ],
+      "output_bbox": [
+        192,
+        67,
+        373,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 8,
+      "art": "output\\protagonist-3d\\walk9-right-test-v1-frames\\walk_right_008.png",
+      "art_sha256": "a8069d5894fc027a7c24ef7d40f75425d93258f23b86d39de9aa03f2860dab28",
+      "3d_pose": "output\\protagonist-3d\\v12_walk9_right\\walk\\right\\008.png",
+      "3d_pose_sha256": "b0e7b61f3d5ef978c17560f52e01fbad8d8b0ba3adba09cdb1717578a438a0ae",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.19377990430622,
+      "group_fit_to_3d_height": 0.9745161774438155,
+      "translation_from_model_canvas": [
+        13,
+        0
+      ],
+      "output_bbox": [
+        188,
+        67,
+        374,
+        506
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 0,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_000.png",
+      "art_sha256": "32d466a5e11366cf03de2080e71b4abd7902ec47115ca31bb42e3ee7e0654aa6",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\000.png",
+      "3d_pose_sha256": "472be306c0133f98ea8900bdf5415c08103a3f0c7633e704eaaf3885a3824c76",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -17,
+        -19
+      ],
+      "output_bbox": [
+        177,
+        35,
+        360,
+        510
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 1,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_001.png",
+      "art_sha256": "2601606af9f854ebd9fe9463a930187cc70fefeb19acd0baaa86f4e1fb850edb",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\001.png",
+      "3d_pose_sha256": "f27aaae0bbfc65ac368fc53bd09b52afe4c194d8e1e85479d0659dab0389988a",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -19,
+        -19
+      ],
+      "output_bbox": [
+        176,
+        35,
+        359,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 2,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_002.png",
+      "art_sha256": "deea1d377bc56e5e2be3d297a9882023dd99fa7e5844ad9f7814dd8bdd3d7349",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\002.png",
+      "3d_pose_sha256": "7b0c1a2cdafaed7872a0aa5310b3123bfdfa04f78451ba6fa51eddf1cb592ef3",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -17,
+        -19
+      ],
+      "output_bbox": [
+        178,
+        35,
+        360,
+        496
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 3,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_003.png",
+      "art_sha256": "e630058db5ccdd3d18265811026967fbb3a7f26d0ae80720a6292afc6ce7e0b2",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\003.png",
+      "3d_pose_sha256": "5a3f5d10463f62ed8d8c426c010b23b38cd84272cf386c8b2edddfffe9121bd6",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -15,
+        -19
+      ],
+      "output_bbox": [
+        180,
+        35,
+        362,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 4,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_004.png",
+      "art_sha256": "d51a36a481023873a9230d31b8086baaebc1554d102f0322d7aa82a25162351b",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\004.png",
+      "3d_pose_sha256": "c04abcdb08cb5737cf70e8e3b53e64d11ee46d3fc3ce53fe3d1d67dfde41d0a1",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -19,
+        -19
+      ],
+      "output_bbox": [
+        176,
+        36,
+        359,
+        502
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 5,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_005.png",
+      "art_sha256": "a2c251df1155da612dc5f3657beef05dafc3d463313bbe3a81d697508c933dde",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\005.png",
+      "3d_pose_sha256": "3ffbe64895f1c0fc76764cf5dbc17f324567e45b789cb0a36959e2aa085d2c2c",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -17,
+        -19
+      ],
+      "output_bbox": [
+        178,
+        35,
+        361,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 6,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_006.png",
+      "art_sha256": "d89cbaa0cd3befd127d3d5616f7bf76ffaa4530855ec8675aaeb79c4d60c7798",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\006.png",
+      "3d_pose_sha256": "78d2b979519a42955704ae08eaa309336472ff9cb3a200fcb54f4b9044e0379a",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -12,
+        -19
+      ],
+      "output_bbox": [
+        183,
+        36,
+        365,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 7,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_007.png",
+      "art_sha256": "c5c20ef850fa6077df339a59702d87c2512dd5579c39ee79fc6d83797c6afcbc",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\007.png",
+      "3d_pose_sha256": "98cffbfc368c18fa5a828e1ac681f5f09e0fb1f5840ae06c2f5382b0773a5349",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -19,
+        -19
+      ],
+      "output_bbox": [
+        176,
+        36,
+        358,
+        502
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "up",
+      "index": 8,
+      "art": "output\\protagonist-3d\\walk9-up-test-v1-frames\\walk_up_008.png",
+      "art_sha256": "3987c9bcc2d9dc8e4b1f36f07106def365dd5b090d27935d39dc810d267abf6c",
+      "3d_pose": "output\\protagonist-3d\\v13_walk9_frontback\\walk\\up\\008.png",
+      "3d_pose_sha256": "57006cb6f688110266675bc992859f632e62982cf52b6bd780a2be13bcc9fa6d",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.222488038277512,
+      "group_fit_to_3d_height": 0.9986531813680354,
+      "translation_from_model_canvas": [
+        -17,
+        -19
+      ],
+      "output_bbox": [
+        178,
+        36,
+        360,
+        510
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 0,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_000.png",
+      "art_sha256": "581815b8123dc52bc06a05437193e22c24e2b9cf2502f83f1bf7125ce6c4514c",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\000.png",
+      "3d_pose_sha256": "a1ae3b21739545ba67ab5e187523a04dd2d98f3c8d171c2af7e6cf6b7366be17",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        42,
+        8
+      ],
+      "output_bbox": [
+        202,
+        63,
+        398,
+        503
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 1,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_001.png",
+      "art_sha256": "0a01c716a08dac26a8414236eba004ad7638b0ff20adbf7a1f791213a0421596",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\001.png",
+      "3d_pose_sha256": "6dc7c6de9ad402e997fad68e1a6a890ac060d508c9521e8c60ef7127c28acf3f",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        45,
+        8
+      ],
+      "output_bbox": [
+        222,
+        63,
+        401,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 2,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_002.png",
+      "art_sha256": "62a0c5223c9270e35e209707397aa1fdd6555dd4561acd3686bdb4c087e94885",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\002.png",
+      "3d_pose_sha256": "cc6ebc68fd247ec80eee9230d2f5e4a0cca9c415a66a761bb60b0c666a6497aa",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        44,
+        8
+      ],
+      "output_bbox": [
+        225,
+        63,
+        399,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 3,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_003.png",
+      "art_sha256": "0a5c08005b401d648c0d963a67751dc9cf174d34e20c09b1c8c419b2b58865e1",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\003.png",
+      "3d_pose_sha256": "174d9b29ea4251eb087016e547072e85ce5c19cdbb6a3bffa722d83caa74138b",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        44,
+        8
+      ],
+      "output_bbox": [
+        218,
+        63,
+        400,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 4,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_004.png",
+      "art_sha256": "9a5fcb0a1ed2ad0728f95f0d88e81c1d36da8be4d98c650f3414d6cc1bed8884",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\004.png",
+      "3d_pose_sha256": "9fa87c3fe86afa3a3706d0fc238e4e7634bfb7b6269b9420d4a2870d043d4bcc",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        40,
+        8
+      ],
+      "output_bbox": [
+        207,
+        63,
+        395,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 5,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_005.png",
+      "art_sha256": "b61aa0e4392b9277c8a98dfb2eb110fc633f34b5cf42c43034972cd86bc769f7",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\005.png",
+      "3d_pose_sha256": "46a2464e5f0e15f541d236b695611cd70eb690ad605aef4b0f77f379db1bedad",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        43,
+        8
+      ],
+      "output_bbox": [
+        209,
+        63,
+        398,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 6,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_006.png",
+      "art_sha256": "0013c37827f392ba2b3d4ff585a9ec300105cf0369529d7413eedf9cd3f4256a",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\006.png",
+      "3d_pose_sha256": "fe465737108b4629deac983036cdf4b17b6ac457e31dfc8d760be349b46af8b2",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        41,
+        8
+      ],
+      "output_bbox": [
+        222,
+        63,
+        397,
+        507
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 7,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_007.png",
+      "art_sha256": "cf74937285f99539dc18443fd7cc7954e668c578ebd4f0ea421f3f22cc7f7c18",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\007.png",
+      "3d_pose_sha256": "8c90da4e91a95998c6db8bddc944661b910f42cb863d5aa9fbf1c69cb149bee7",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        36,
+        8
+      ],
+      "output_bbox": [
+        217,
+        63,
+        391,
+        507
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 8,
+      "art": "output\\protagonist-3d\\walk9-board-test-v2-frames\\walk_left_008.png",
+      "art_sha256": "fb225bbe56eb4edfa8f2406dbd7fa732c76a4ee5aa8af1c48b58ffd77ad00b82",
+      "3d_pose": "output\\protagonist-3d\\v10_walk9_test_raw\\walk\\left\\008.png",
+      "3d_pose_sha256": "1aa5e42f85b1cceb79918690db12e356892ee6d5a7426f79cae72c2d7169919e",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1555023923444976,
+      "group_fit_to_3d_height": 0.9429572268268801,
+      "translation_from_model_canvas": [
+        41,
+        8
+      ],
+      "output_bbox": [
+        214,
+        63,
+        396,
+        507
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 0,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_000.png",
+      "art_sha256": "f1a0439e709544ab2f02646acb5d947706d6bd471f38cc6bed41d685bae76ce7",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\000.png",
+      "3d_pose_sha256": "b2bf84155d56df3dde81323c72bbb1a1b8e0207c8ed4ddeba765dabb730dbf18",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -9,
+        -22
+      ],
+      "output_bbox": [
+        181,
+        34,
+        377,
+        510
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 1,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_001.png",
+      "art_sha256": "4eee1ed2a07e8834cbeb48179b1520f926993f6afaeef1526d0bad0b48b59b6d",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\001.png",
+      "3d_pose_sha256": "7a80613d6b5d76b829d8f73e60e17f0ac3373af515535c4178029689bee1c58a",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -9,
+        -22
+      ],
+      "output_bbox": [
+        181,
+        34,
+        377,
+        499
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 2,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_002.png",
+      "art_sha256": "e745e58bf0342712d88284042375713def90bb86b40ab63adbc31d422c6221f4",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\002.png",
+      "3d_pose_sha256": "d8bcaa30a78fbc2d447e4c384a1cef409b953837491b1c6cca239e54475c2eec",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -7,
+        -22
+      ],
+      "output_bbox": [
+        183,
+        34,
+        379,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 3,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_003.png",
+      "art_sha256": "52f69bf534696207fecf4a5d84cc2b696ab71993bfc4397fef4e499447b429b2",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\003.png",
+      "3d_pose_sha256": "03d8fca6840a3956912a52173af9c26622197142a85cabac50e5586391ab2a1c",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -11,
+        -22
+      ],
+      "output_bbox": [
+        179,
+        34,
+        374,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 4,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_004.png",
+      "art_sha256": "223e5543cdc4fc1ec3555a355a8572a32e5dd3600650fa8f365381a302521308",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\004.png",
+      "3d_pose_sha256": "8f42a02ab7a759e2bfc16b55d02cbf1e1098b614f3ca8eac68343f0337cf673a",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -10,
+        -22
+      ],
+      "output_bbox": [
+        180,
+        34,
+        376,
+        500
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 5,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_005.png",
+      "art_sha256": "b216da5aa1f87b74c6303f669e48597750a751f31447b0f45410b99f84204491",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\005.png",
+      "3d_pose_sha256": "d63fa4364e2ab3e4adfa7c25e0f6861184e664e8464cf6fa37de92a2ad5e0095",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -10,
+        -22
+      ],
+      "output_bbox": [
+        181,
+        34,
+        376,
+        511
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 6,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_006.png",
+      "art_sha256": "e42d2df4d09abb147a98cc5ddd903a5d2e63b1b5332d2e47ce784d6339d0dd7c",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\006.png",
+      "3d_pose_sha256": "92fee7905533226848b9c3b0f6bb15323a0251131c53574461dd833376f3cd60",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -14,
+        -22
+      ],
+      "output_bbox": [
+        176,
+        34,
+        371,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 7,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_007.png",
+      "art_sha256": "32b7b5c3b1de4da8f9031656d5047317d88261dc635839ae80b843a040841e5e",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\007.png",
+      "3d_pose_sha256": "29ff40a785ecf698665104fb70b9cbb57570fe96eea15fda04e08be1191ce6d1",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -14,
+        -22
+      ],
+      "output_bbox": [
+        176,
+        34,
+        372,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "down",
+      "index": 8,
+      "art": "output\\protagonist-3d\\run9-down-test-v1-frames\\run_down_008.png",
+      "art_sha256": "4e20e89631f825fd7f7c12983f8bd846e69e812389a3e611ce4051db05b9ab3a",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\down\\008.png",
+      "3d_pose_sha256": "45a7a4fb154e31cf28a762906ed1091a91b20c97d43b79bd6057b18b9709fe13",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.2248803827751196,
+      "group_fit_to_3d_height": 1.0009555153967538,
+      "translation_from_model_canvas": [
+        -9,
+        -22
+      ],
+      "output_bbox": [
+        181,
+        34,
+        377,
+        500
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 0,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_000.png",
+      "art_sha256": "7e5da2986e4a03ffbd16fbaf7773442e60a4d404ef333b30a44bcb58bc05433c",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\000.png",
+      "3d_pose_sha256": "938d47ba53b0ef9162306733732c7c6d20f90ee92e71252083f94fbe0f33dbf5",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        34,
+        13
+      ],
+      "output_bbox": [
+        186,
+        76,
+        401,
+        500
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 1,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_001.png",
+      "art_sha256": "40777816c77e208ad00e8d46b2bda67fb4a930374fb5419c478bc380e45f4943",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\001.png",
+      "3d_pose_sha256": "c5e3fe2f528d358e70a6b40c031407aebbaec689e00533e540853bef133d3ae7",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        39,
+        13
+      ],
+      "output_bbox": [
+        196,
+        76,
+        389,
+        500
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 2,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_002.png",
+      "art_sha256": "feffc1ae9c227fb985414095632e1208bc4ec2a350ff45e52325a20f9f53e9a4",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\002.png",
+      "3d_pose_sha256": "519cc2bedc2c51685f8f4be92054945215e124b3e3dc2187a36432679598b1a1",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        40,
+        13
+      ],
+      "output_bbox": [
+        200,
+        76,
+        390,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 3,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_003.png",
+      "art_sha256": "faae8be659b300bdbec6fb5755cd62d33b05f56c6ae794a98a72b3138f814f69",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\003.png",
+      "3d_pose_sha256": "fdf9d21f3da6e287aa9c2fb5f821b1cc9a3f2a09f2d7aa667b850433aad8e7c6",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        37,
+        13
+      ],
+      "output_bbox": [
+        197,
+        76,
+        387,
+        501
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 4,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_004.png",
+      "art_sha256": "bb5d4bd02c76fc947ba721e183361ac08809582228022e8522726d3a66d82976",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\004.png",
+      "3d_pose_sha256": "74f7b3580e045dd9c0c5931bf005c8b80ad4d1c6fc37f425b176e34228e08c5c",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        35,
+        13
+      ],
+      "output_bbox": [
+        195,
+        76,
+        385,
+        501
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 5,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_005.png",
+      "art_sha256": "46a4218044c7c1420897468d702a5dcd80a57a297b29d9775a66a9af4a71cc75",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\005.png",
+      "3d_pose_sha256": "0c3eb342c6d9740708084bb4fcd17645f9894f48fc2f01ac791723e51959f1e5",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        39,
+        13
+      ],
+      "output_bbox": [
+        199,
+        76,
+        389,
+        504
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 6,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_006.png",
+      "art_sha256": "6731f1609ad8c552877c3d8a517f1d40542c0b5e77d817e71da69c4f6a5ab8f8",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\006.png",
+      "3d_pose_sha256": "e7bec93d349843b188d5ec1b34fc42e20a277423adc9d9e3535edab1e3bcadfc",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        40,
+        13
+      ],
+      "output_bbox": [
+        200,
+        77,
+        390,
+        503
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 7,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_007.png",
+      "art_sha256": "8d2cd026f6e4662ebf03ea4fc9169897c7ddc7353730065eb7d985f1797732a9",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\007.png",
+      "3d_pose_sha256": "c395c50eb549c86824ca99eb2d4d39960502d3e72bf0c642bb5c5ee5dc9ff9e1",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        34,
+        13
+      ],
+      "output_bbox": [
+        194,
+        77,
+        384,
+        503
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "right",
+      "index": 8,
+      "art": "output\\protagonist-3d\\run9-right-test-v1-frames\\run_right_008.png",
+      "art_sha256": "c7b6c7909597a51c2811faa390db7bafd0adccb44c435ff1f9222d278953071f",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\right\\008.png",
+      "3d_pose_sha256": "ebfdf14f7518eee1038be8942a2177582a0eef4e52419fd114674d17b3c1b50b",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.1602870813397128,
+      "group_fit_to_3d_height": 0.9479666589180282,
+      "translation_from_model_canvas": [
+        34,
+        13
+      ],
+      "output_bbox": [
+        194,
+        77,
+        384,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 0,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_000.png",
+      "art_sha256": "667af2d6b8dbebbd2ccc3d0381e85bbd9919b59d9de1852c2f5a5629dbd8f9b2",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\000.png",
+      "3d_pose_sha256": "9ac501e0a0a636fc6d4ae545c5f43b60ec4b7b1162764acb29273be614e4ab9f",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -18,
+        -13
+      ],
+      "output_bbox": [
+        170,
+        43,
+        363,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 1,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_001.png",
+      "art_sha256": "0676e59d9ccc7735f2dc882ebc02734664e2c0e4f59bf9390328bf4f3613774d",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\001.png",
+      "3d_pose_sha256": "791e1e80767135a2269bdb1856a47571aefd3f0e9f8ac3b2b92892eaf90ab890",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -17,
+        -13
+      ],
+      "output_bbox": [
+        171,
+        43,
+        364,
+        500
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 2,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_002.png",
+      "art_sha256": "551c65ea38539050e378ec744fdf6992a8ecad47fd64b296729239aa069b80c5",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\002.png",
+      "3d_pose_sha256": "e4456834381cd9b43de0ffc7d52e4e12b6b9c16410fa5b9c0d0eed72652942a8",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -19,
+        -13
+      ],
+      "output_bbox": [
+        169,
+        43,
+        362,
+        500
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 3,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_003.png",
+      "art_sha256": "27f24e8a5cdb795977ade0d4ffe943ed11ca2d345c11066b338390c00060552b",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\003.png",
+      "3d_pose_sha256": "fb53e635b9bdaa4b78fbcfb299398c9849ac55eef42ab7f4276a95fa3fb5e348",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -18,
+        -13
+      ],
+      "output_bbox": [
+        170,
+        41,
+        363,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 4,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_004.png",
+      "art_sha256": "d8d1654769831dd5df4eb4f2d1c6800dfdf3d17b47ab3a65a30c79362f424580",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\004.png",
+      "3d_pose_sha256": "d242a6ab6de2587453ab75ce2d033b4dc9f231a0a86c91a455594429fe9a7c72",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -16,
+        -13
+      ],
+      "output_bbox": [
+        172,
+        43,
+        365,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 5,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_005.png",
+      "art_sha256": "a40cb03287f01d503f8c9450c48ef1c4a4bf178cdd9ffe2479b2e8fc3a6911bf",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\005.png",
+      "3d_pose_sha256": "147c1adcb7b88774b4d245a97ace206f7c2919e5a0e9e7026bed676f0c980157",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -20,
+        -13
+      ],
+      "output_bbox": [
+        168,
+        41,
+        361,
+        509
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 6,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_006.png",
+      "art_sha256": "da5b4dd96139d3eb641464d2c9afbd160324e337826b57ea9084cc8a58233186",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\006.png",
+      "3d_pose_sha256": "f7be4f7976126d8207285e6dcd30f55fea5314111311f9cab724119f77316dde",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -21,
+        -13
+      ],
+      "output_bbox": [
+        167,
+        43,
+        360,
+        500
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 7,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_007.png",
+      "art_sha256": "e3952040a3d2cc3d5890a8a11f1dc350fa1e8340c458a9b00189a77f0844ec87",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\007.png",
+      "3d_pose_sha256": "1cda514c0a5385011642f46bf3f01b938ec8ad19f3b026a03480af2da9ce3015",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -17,
+        -13
+      ],
+      "output_bbox": [
+        171,
+        43,
+        364,
+        507
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "up",
+      "index": 8,
+      "art": "output\\protagonist-3d\\run9-up-test-v1-frames\\run_up_008.png",
+      "art_sha256": "85f943ceb2319f02275b86590083c7e122a49b495afbb0ed7febed604cd514a8",
+      "3d_pose": "output\\protagonist-3d\\v12_remaining9\\run\\up\\008.png",
+      "3d_pose_sha256": "1fc7d442ba0f9be72107379a3529d23277f639398452cf7b8086f581f763b208",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.200956937799043,
+      "group_fit_to_3d_height": 0.9798248923635968,
+      "translation_from_model_canvas": [
+        -16,
+        -13
+      ],
+      "output_bbox": [
+        172,
+        43,
+        365,
+        503
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 0,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_000.png",
+      "art_sha256": "0a366dd3179239cdbac88c785c1b4fa0295ae612d3dcab1bb515ccc97dc807ae",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\000.png",
+      "3d_pose_sha256": "6e8cec3f7c47f2fbbd8059a7901ad700c8eae69eede72057d45ab87e092b2d75",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        66,
+        33
+      ],
+      "output_bbox": [
+        222,
+        89,
+        448,
+        501
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 1,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_001.png",
+      "art_sha256": "6d2196d770412590e9abf3f7c49eb553f7ab09669027cf2c2b055fbbb8018ebd",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\001.png",
+      "3d_pose_sha256": "d9fe76c6ddc94f5d896a527e13a558669f878133033a5b3d94cdb3d67b5f046d",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        78,
+        33
+      ],
+      "output_bbox": [
+        230,
+        88,
+        445,
+        501
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 2,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_002.png",
+      "art_sha256": "4784000c12e1acad0c334265eb59e05f50ca2e4f81dd10430a3e6198661f7f79",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\002.png",
+      "3d_pose_sha256": "9933001dc37b7bb23420c6c96828331ee7a39c8f493c691605e71a4cea73cdae",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        74,
+        33
+      ],
+      "output_bbox": [
+        224,
+        88,
+        408,
+        501
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 3,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_003.png",
+      "art_sha256": "4326af2a8ea74e6aa7a471cf676df26913ea3cde9f10c4565b69e2b84b84dc06",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\003.png",
+      "3d_pose_sha256": "309419bfb32decc98634dfa674094a5bab48c31f2627880642d385a0c3873bc9",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        66,
+        33
+      ],
+      "output_bbox": [
+        222,
+        84,
+        407,
+        501
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 4,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_004.png",
+      "art_sha256": "4b965d7ec2591c2182104f16436bd88f74198cf06b32a55ab23c832201f8b5a2",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\004.png",
+      "3d_pose_sha256": "377ac4c0211654103f3ab42291badd7c0624be4564513e2846be5da490b28616",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        76,
+        33
+      ],
+      "output_bbox": [
+        225,
+        88,
+        414,
+        501
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 5,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_005.png",
+      "art_sha256": "1407d08261220567bcbb076b584bf9c5b19bb67a287a0c68d628f479df1ae1cd",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\005.png",
+      "3d_pose_sha256": "124d65d33af4b69025a16de6178d88a87ed976cf81a650f000246f9d86824431",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        72,
+        33
+      ],
+      "output_bbox": [
+        217,
+        88,
+        433,
+        501
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 6,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_006.png",
+      "art_sha256": "f730e09129111362db4e073fcaa9ab850c7170ede1365ff68073c85e6cb0c81b",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\006.png",
+      "3d_pose_sha256": "4f935e85312945a29b9425853d18b6f1e7d8bda0e9b007827512590fbade0737",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        71,
+        33
+      ],
+      "output_bbox": [
+        227,
+        85,
+        432,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 7,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_007.png",
+      "art_sha256": "e00f2f9b78c3bfd941f0293df6cc7c472449ec97a2254c266a428480cf1de186",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\007.png",
+      "3d_pose_sha256": "7f2eeff2c7a379c3921d7abc6590737250fa176f9e8557d3d3d9e8feb4dbbfbf",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        75,
+        33
+      ],
+      "output_bbox": [
+        226,
+        88,
+        398,
+        505
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    },
+    {
+      "action": "run",
+      "direction": "left",
+      "index": 8,
+      "art": "output\\protagonist-3d\\run9-left-test-v2-frames\\run_left_008.png",
+      "art_sha256": "92fcfbf15fd95fc2046d6a8e1726e3b94c1c774d00c13d736876b6c31fc0d910",
+      "3d_pose": "output\\protagonist-3d\\v12_run9_left\\run\\left\\008.png",
+      "3d_pose_sha256": "d8dc139bdb5440e5aa08edb03ecd50b22830ad37785343b18025eecc49e825eb",
+      "source_art_canvas": [
+        418,
+        418
+      ],
+      "uniform_output_scale": 1.0980861244019138,
+      "group_fit_to_3d_height": 0.8957080475433291,
+      "translation_from_model_canvas": [
+        70,
+        33
+      ],
+      "output_bbox": [
+        221,
+        85,
+        413,
+        507
+      ],
+      "registration": "corresponding 3D hair x, group median 3D bottom y"
+    }
+  ],
+  "idle_median_visible_height_px": 456.5,
+  "cycle_seconds": {
+    "walk": 0.6,
+    "run": 0.4
+  },
+  "timing_note": "left-walk exploratory settings; not yet calibrated for other directions or running"
+}

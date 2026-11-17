@@ -1,0 +1,188 @@
+[
+  {
+    "mesh": "beret brim",
+    "vertices": 610,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "beret crown",
+    "vertices": 610,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "blouse button placket",
+    "vertices": 50,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "Body",
+    "vertices": 7581,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "Face",
+    "vertices": 2339,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "Hair001",
+    "vertices": 15050,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "half ponytail strand -1",
+    "vertices": 50,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "half ponytail strand 0",
+    "vertices": 50,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "half ponytail strand 1",
+    "vertices": 50,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "left hairpin",
+    "vertices": 610,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "ponytail fine strand -1",
+    "vertices": 30,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "ponytail fine strand 0",
+    "vertices": 30,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "ponytail fine strand 1",
+    "vertices": 30,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "ponytail tie",
+    "vertices": 250,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 00",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 01",
+    "vertices": 70,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 02",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 03",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 04",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 05",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 06",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 07",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 08",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 09",
+    "vertices": 70,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 10",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 11",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 12",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 13",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 14",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "skirt pleat 15",
+    "vertices": 60,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  },
+  {
+    "mesh": "waist seam",
+    "vertices": 650,
+    "armature_modifiers": 1,
+    "unweighted": 0
+  }
+]

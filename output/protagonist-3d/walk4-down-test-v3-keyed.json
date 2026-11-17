@@ -1,0 +1,13 @@
+{
+  "source": "assets\\drafts\\protagonist-3d-to-2d\\walk4-down-test-v3-green.png",
+  "source_sha256": "5ec1f1f22ecb632c966ec1cf90706e40656a83239479a4f1325e0dffc89aa3b5",
+  "background_rgb_median": [
+    2.0,
+    250.0,
+    3.0
+  ],
+  "background_excess": 247.0,
+  "alpha_floor": 0.09,
+  "fully_transparent_pixels": 1209601,
+  "note": "Visual review required: edge color, holes, fine hair and actual pose."
+}

@@ -1,0 +1,15 @@
+{
+  "source": "assets\\drafts\\protagonist-3d-to-2d\\walk-down-frame001-test-v4-transparent.png",
+  "sha256": "d4cebcd001c1b4b413138dcad7e712ebf32abaec94c2534c79c33d5ecf0bda68",
+  "threshold": 16,
+  "radius_px": 3,
+  "grid": 1,
+  "cells": [
+    {
+      "cell": 0,
+      "foreground_pixels_over_threshold": 363344,
+      "removed_nonzero_alpha_pixels": 6067
+    }
+  ],
+  "note": "Inspect small disconnected details and alpha edges manually; this is not visual approval."
+}

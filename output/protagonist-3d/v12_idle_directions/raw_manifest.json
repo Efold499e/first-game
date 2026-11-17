@@ -1,0 +1,51 @@
+{
+  "status": "raw_3d_draft_not_final",
+  "fps": 24,
+  "canvas": [
+    512,
+    512
+  ],
+  "camera": {
+    "type": "ORTHO",
+    "scale": 1.4,
+    "target": [
+      0.0,
+      0.0,
+      0.5799999833106995
+    ]
+  },
+  "frames": [
+    {
+      "action": "idle",
+      "direction": "down",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/down/000.png"
+    },
+    {
+      "action": "idle",
+      "direction": "right",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/right/000.png"
+    },
+    {
+      "action": "idle",
+      "direction": "up",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/up/000.png"
+    },
+    {
+      "action": "idle",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 2.0,
+      "file": "idle/left/000.png"
+    }
+  ]
+}

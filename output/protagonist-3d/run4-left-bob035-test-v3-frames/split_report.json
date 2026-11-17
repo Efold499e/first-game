@@ -1,0 +1,119 @@
+{
+  "status": "mechanical_checks_only_visual_review_required",
+  "board": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\run4-left-bob035-test-v3-cleaned.png",
+  "board_sha256": "4de36302cdb6dbda5fd6fcc461fd4522d1bcb0c758175e81c6312bc06128ed7f",
+  "mapping": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v14-bob035-run4-left-board.json",
+  "source_manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v14-bob035-run9\\raw_manifest.json",
+  "board_size": [
+    1254,
+    1254
+  ],
+  "frame_canvas": [
+    627,
+    627
+  ],
+  "source_canvas": [
+    512,
+    512
+  ],
+  "grid": [
+    2,
+    2
+  ],
+  "clearance": 2,
+  "rescaled": false,
+  "cells": [
+    {
+      "cell": 0,
+      "action": "run",
+      "direction": "left",
+      "index": 1,
+      "source_frame": 3.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/001.png",
+      "board_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "visible_bbox": [
+        195,
+        39,
+        442,
+        592
+      ],
+      "visible_pixels": 75280,
+      "output_file": "run_left_001.png"
+    },
+    {
+      "cell": 1,
+      "action": "run",
+      "direction": "left",
+      "index": 2,
+      "source_frame": 5.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/002.png",
+      "board_rect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "visible_bbox": [
+        200,
+        77,
+        422,
+        592
+      ],
+      "visible_pixels": 68245,
+      "output_file": "run_left_002.png"
+    },
+    {
+      "cell": 2,
+      "action": "run",
+      "direction": "left",
+      "index": 6,
+      "source_frame": 13.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/006.png",
+      "board_rect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "visible_bbox": [
+        196,
+        35,
+        426,
+        589
+      ],
+      "visible_pixels": 72070,
+      "output_file": "run_left_006.png"
+    },
+    {
+      "cell": 3,
+      "action": "run",
+      "direction": "left",
+      "index": 7,
+      "source_frame": 15.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/007.png",
+      "board_rect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "visible_bbox": [
+        199,
+        61,
+        418,
+        589
+      ],
+      "visible_pixels": 68254,
+      "output_file": "run_left_007.png"
+    }
+  ]
+}

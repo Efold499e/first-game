@@ -1,0 +1,42 @@
+{
+  "status": "scripted_capture_not_human_playtest",
+  "manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\locomotion-bob-left-v3\\manifest.json",
+  "manifest_sha256": "aacd9d8003af127e6ea639e8e2b3d1892f57554fb120b8a257864f9d3e7492b6",
+  "capture": "D:\\Users\\Administrator\\Desktop\\first-game\\tmp\\locomotion-bob-left-v3",
+  "capture_source_sha256": "1cfd2372df372c67ea9654a9bee159445dac98e16732f2deea872dc3f3ff6667",
+  "capture_kind": "lab_grid",
+  "directions": [
+    "left"
+  ],
+  "capture_fps": 60,
+  "slow_factor": 4,
+  "ffmpeg": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "inputs": {
+    "left": {
+      "frames": 590,
+      "sequence_sha256": "e8e253a73cf048fa0c358d759fb97886c70cbd1c9f231dae6ab1e24beb005cb8",
+      "telemetry_sha256": "b0e136377d55079df0f440491c88f217350c9fd689bedb6febd06565c74ef993"
+    }
+  },
+  "videos": [
+    {
+      "direction": "left",
+      "speed": "normal",
+      "fps": 60,
+      "file": "left-normal.mp4",
+      "frames": 590,
+      "seconds": 9.83,
+      "sha256": "c3b1cf966d9a91bb88c5b2e1586da6ea085ce58e1d9394d2dde18d9c64eeb2cf"
+    },
+    {
+      "direction": "left",
+      "speed": "slow",
+      "fps": 15,
+      "file": "left-slow.mp4",
+      "frames": 590,
+      "seconds": 39.33,
+      "sha256": "41dfb998dadadae2f7318fc2d796a21e9dcd60a92bb060a30bf03fed4bf09d23"
+    }
+  ],
+  "note": "Videos require visual review at normal and slow speed; no conclusion is implied."
+}

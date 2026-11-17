@@ -1,0 +1,115 @@
+{
+  "status": "mechanical_checks_only_visual_review_required",
+  "board": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\walk-board-test-v1-cleaned.png",
+  "board_sha256": "6edf792628eaa575a0ac1841b1aee9aafb9b8b0cf7ec3095e2fc224543076c75",
+  "mapping": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v6_style_test_board.json",
+  "source_manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v6_style_test_raw\\raw_manifest.json",
+  "board_size": [
+    1254,
+    1254
+  ],
+  "frame_canvas": [
+    627,
+    627
+  ],
+  "source_canvas": [
+    512,
+    512
+  ],
+  "clearance": 2,
+  "rescaled": false,
+  "cells": [
+    {
+      "cell": 0,
+      "action": "walk",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.25,
+      "file": "walk/left/000.png",
+      "board_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "visible_bbox": [
+        173,
+        43,
+        400,
+        573
+      ],
+      "visible_pixels": 59543,
+      "output_file": "walk_left_000.png"
+    },
+    {
+      "cell": 1,
+      "action": "walk",
+      "direction": "left",
+      "index": 1,
+      "source_frame": 7.0,
+      "seconds": 0.25,
+      "file": "walk/left/001.png",
+      "board_rect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "visible_bbox": [
+        206,
+        42,
+        401,
+        574
+      ],
+      "visible_pixels": 55135,
+      "output_file": "walk_left_001.png"
+    },
+    {
+      "cell": 2,
+      "action": "walk",
+      "direction": "left",
+      "index": 2,
+      "source_frame": 13.0,
+      "seconds": 0.25,
+      "file": "walk/left/002.png",
+      "board_rect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "visible_bbox": [
+        176,
+        42,
+        400,
+        572
+      ],
+      "visible_pixels": 60712,
+      "output_file": "walk_left_002.png"
+    },
+    {
+      "cell": 3,
+      "action": "walk",
+      "direction": "left",
+      "index": 3,
+      "source_frame": 19.0,
+      "seconds": 0.25,
+      "file": "walk/left/003.png",
+      "board_rect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "visible_bbox": [
+        207,
+        42,
+        400,
+        572
+      ],
+      "visible_pixels": 55382,
+      "output_file": "walk_left_003.png"
+    }
+  ]
+}

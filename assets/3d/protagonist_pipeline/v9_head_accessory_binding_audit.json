@@ -1,0 +1,20 @@
+{
+  "walk": {
+    "beret brim": 2.4027400458748785e-07,
+    "beret crown": 3.2816403427042423e-07,
+    "half ponytail strand -1": 1.7881393432617188e-07,
+    "half ponytail strand 0": 1.6391277313232422e-07,
+    "half ponytail strand 1": 1.7881393432617188e-07,
+    "left hairpin": 2.0914776396182476e-07,
+    "ponytail tie": 2.388837866383414e-07
+  },
+  "run": {
+    "beret brim": 2.980232252980386e-07,
+    "beret crown": 2.686345037418596e-07,
+    "half ponytail strand -1": 1.341104507446289e-07,
+    "half ponytail strand 0": 1.228781230931777e-07,
+    "half ponytail strand 1": 1.519626234052415e-07,
+    "left hairpin": 1.519626234052415e-07,
+    "ponytail tie": 2.0914777206167642e-07
+  }
+}

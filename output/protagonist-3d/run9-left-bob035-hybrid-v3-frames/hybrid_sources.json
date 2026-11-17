@@ -1,0 +1,47 @@
+[
+  {
+    "index": 0,
+    "source": "output\\protagonist-3d\\run9-left-bob035-test-v2-frames\\run_left_000.png",
+    "sha256": "631107482008830786c5eaa74255f7c677748c95d49084f874d183f265f5558a"
+  },
+  {
+    "index": 1,
+    "source": "output\\protagonist-3d\\run4-left-bob035-test-v3-frames\\run_left_001.png",
+    "sha256": "6ff882fa5f1287e026f4852386bcc7a8fea6c493cd1ac9c0179927326b31a1ab"
+  },
+  {
+    "index": 2,
+    "source": "output\\protagonist-3d\\run4-left-bob035-test-v3-frames\\run_left_002.png",
+    "sha256": "5380fb9b2838305fb2b7c73ee44efdaed4b8efca63b36560d37c19f1f9183196"
+  },
+  {
+    "index": 3,
+    "source": "output\\protagonist-3d\\run9-left-bob035-test-v2-frames\\run_left_003.png",
+    "sha256": "a8a1a379b0477d23062ba7e5ab0679aa363166fc24526a96a6229fa014ddb7e9"
+  },
+  {
+    "index": 4,
+    "source": "output\\protagonist-3d\\run9-left-bob035-test-v2-frames\\run_left_004.png",
+    "sha256": "8675ebb6b8ef70514a94ef1460340cf6d1e7310196da2d4cc5bb7f5e6df84b0f"
+  },
+  {
+    "index": 5,
+    "source": "output\\protagonist-3d\\run9-left-bob035-test-v2-frames\\run_left_005.png",
+    "sha256": "235eecd06bffded501a1e77ce4b001c5ccefa1ac2984c6265054a781db9c6d67"
+  },
+  {
+    "index": 6,
+    "source": "output\\protagonist-3d\\run4-left-bob035-test-v3-frames\\run_left_006.png",
+    "sha256": "5b1791908a16d549e9204f9029cec45adf714bcce0b67ce213004f15d004ab1c"
+  },
+  {
+    "index": 7,
+    "source": "output\\protagonist-3d\\run4-left-bob035-test-v3-frames\\run_left_007.png",
+    "sha256": "ae2803d4b8932de715e81650842b11ef67a36edc5e8d8bd90d01030cffee364c"
+  },
+  {
+    "index": 8,
+    "source": "output\\protagonist-3d\\run9-left-bob035-test-v2-frames\\run_left_008.png",
+    "sha256": "ecb36b50dce1fecc462e938ab4141efb35da9bbd39afe96ba398a61febf0aca0"
+  }
+]

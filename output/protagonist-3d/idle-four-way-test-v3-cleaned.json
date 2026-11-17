@@ -1,0 +1,30 @@
+{
+  "source": "output\\protagonist-3d\\idle-four-way-test-v3-keyed.png",
+  "sha256": "e9dd1cb404247073ed17dcfbc78b4ac42411e489c06fc31d7726ccb6505d3ce8",
+  "threshold": 16,
+  "radius_px": 3,
+  "grid": 2,
+  "cells": [
+    {
+      "cell": 0,
+      "foreground_pixels_over_threshold": 75585,
+      "removed_nonzero_alpha_pixels": 3
+    },
+    {
+      "cell": 1,
+      "foreground_pixels_over_threshold": 60859,
+      "removed_nonzero_alpha_pixels": 3
+    },
+    {
+      "cell": 2,
+      "foreground_pixels_over_threshold": 76698,
+      "removed_nonzero_alpha_pixels": 2
+    },
+    {
+      "cell": 3,
+      "foreground_pixels_over_threshold": 62852,
+      "removed_nonzero_alpha_pixels": 0
+    }
+  ],
+  "note": "Inspect small disconnected details and alpha edges manually; this is not visual approval."
+}

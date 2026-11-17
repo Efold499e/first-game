@@ -1,0 +1,91 @@
+{
+  "status": "raw_3d_draft_not_final",
+  "fps": 24,
+  "canvas": [
+    512,
+    512
+  ],
+  "camera": {
+    "type": "ORTHO",
+    "scale": 1.4,
+    "target": [
+      0.0,
+      0.0,
+      0.5799999833106995
+    ]
+  },
+  "frames": [
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/000.png"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 1,
+      "source_frame": 3.6666666666666665,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/001.png"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 2,
+      "source_frame": 6.333333333333333,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/002.png"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 3,
+      "source_frame": 9.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/003.png"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 4,
+      "source_frame": 11.666666666666666,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/004.png"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 5,
+      "source_frame": 14.333333333333334,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/005.png"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 6,
+      "source_frame": 17.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/006.png"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 7,
+      "source_frame": 19.666666666666668,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/007.png"
+    },
+    {
+      "action": "walk",
+      "direction": "right",
+      "index": 8,
+      "source_frame": 22.333333333333332,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/008.png"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "source_manifest": "output\\protagonist-3d\\v13_walk9_frontback\\raw_manifest.json",
+  "cells": [
+    {
+      "cell": 0,
+      "action": "walk",
+      "direction": "down",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/000.png"
+    },
+    {
+      "cell": 1,
+      "action": "walk",
+      "direction": "down",
+      "index": 1,
+      "source_frame": 3.6666666666666665,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/001.png"
+    },
+    {
+      "cell": 2,
+      "action": "walk",
+      "direction": "down",
+      "index": 2,
+      "source_frame": 6.333333333333333,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/002.png"
+    },
+    {
+      "cell": 3,
+      "action": "walk",
+      "direction": "down",
+      "index": 3,
+      "source_frame": 9.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/003.png"
+    },
+    {
+      "cell": 4,
+      "action": "walk",
+      "direction": "down",
+      "index": 4,
+      "source_frame": 11.666666666666666,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/004.png"
+    },
+    {
+      "cell": 5,
+      "action": "walk",
+      "direction": "down",
+      "index": 5,
+      "source_frame": 14.333333333333334,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/005.png"
+    },
+    {
+      "cell": 6,
+      "action": "walk",
+      "direction": "down",
+      "index": 6,
+      "source_frame": 17.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/006.png"
+    },
+    {
+      "cell": 7,
+      "action": "walk",
+      "direction": "down",
+      "index": 7,
+      "source_frame": 19.666666666666668,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/007.png"
+    },
+    {
+      "cell": 8,
+      "action": "walk",
+      "direction": "down",
+      "index": 8,
+      "source_frame": 22.333333333333332,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/008.png"
+    }
+  ]
+}

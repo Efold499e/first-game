@@ -1,0 +1,41 @@
+{
+  "source_manifest": "output\\protagonist-3d\\candidate_motion_test\\raw_manifest.json",
+  "cells": [
+    {
+      "cell": 0,
+      "action": "run",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.1875,
+      "file": "run/left/000.png"
+    },
+    {
+      "cell": 1,
+      "action": "run",
+      "direction": "left",
+      "index": 1,
+      "source_frame": 5.5,
+      "seconds": 0.1875,
+      "file": "run/left/001.png"
+    },
+    {
+      "cell": 2,
+      "action": "run",
+      "direction": "left",
+      "index": 2,
+      "source_frame": 10.0,
+      "seconds": 0.1875,
+      "file": "run/left/002.png"
+    },
+    {
+      "cell": 3,
+      "action": "run",
+      "direction": "left",
+      "index": 3,
+      "source_frame": 14.5,
+      "seconds": 0.1875,
+      "file": "run/left/003.png"
+    }
+  ]
+}

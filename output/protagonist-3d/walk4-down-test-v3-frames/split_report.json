@@ -1,0 +1,119 @@
+{
+  "status": "mechanical_checks_only_visual_review_required",
+  "board": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\walk4-down-test-v3-cleaned.png",
+  "board_sha256": "4a9623ca1711c3c9e28458757d1fc7543a57a815b618d7fb87cfe2317ea19b1b",
+  "mapping": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v13_walk4_down_source_board.json",
+  "source_manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v13_walk9_frontback\\raw_manifest.json",
+  "board_size": [
+    1254,
+    1254
+  ],
+  "frame_canvas": [
+    627,
+    627
+  ],
+  "source_canvas": [
+    512,
+    512
+  ],
+  "grid": [
+    2,
+    2
+  ],
+  "clearance": 2,
+  "rescaled": false,
+  "cells": [
+    {
+      "cell": 0,
+      "action": "walk",
+      "direction": "down",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/000.png",
+      "board_rect": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "visible_bbox": [
+        193,
+        24,
+        434,
+        607
+      ],
+      "visible_pixels": 91019,
+      "output_file": "walk_down_000.png"
+    },
+    {
+      "cell": 1,
+      "action": "walk",
+      "direction": "down",
+      "index": 1,
+      "source_frame": 3.6666666666666665,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/001.png",
+      "board_rect": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "visible_bbox": [
+        193,
+        24,
+        433,
+        607
+      ],
+      "visible_pixels": 91054,
+      "output_file": "walk_down_001.png"
+    },
+    {
+      "cell": 2,
+      "action": "walk",
+      "direction": "down",
+      "index": 2,
+      "source_frame": 6.333333333333333,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/002.png",
+      "board_rect": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "visible_bbox": [
+        192,
+        24,
+        432,
+        609
+      ],
+      "visible_pixels": 90515,
+      "output_file": "walk_down_002.png"
+    },
+    {
+      "cell": 3,
+      "action": "walk",
+      "direction": "down",
+      "index": 3,
+      "source_frame": 9.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/down/003.png",
+      "board_rect": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "visible_bbox": [
+        193,
+        24,
+        433,
+        606
+      ],
+      "visible_pixels": 90327,
+      "output_file": "walk_down_003.png"
+    }
+  ]
+}

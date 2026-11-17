@@ -1,0 +1,41 @@
+{
+  "source_manifest": "output\\protagonist-3d\\v14-bob035-run9\\raw_manifest.json",
+  "cells": [
+    {
+      "cell": 0,
+      "action": "run",
+      "direction": "left",
+      "index": 1,
+      "source_frame": 3.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/001.png"
+    },
+    {
+      "cell": 1,
+      "action": "run",
+      "direction": "left",
+      "index": 2,
+      "source_frame": 5.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/002.png"
+    },
+    {
+      "cell": 2,
+      "action": "run",
+      "direction": "left",
+      "index": 6,
+      "source_frame": 13.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/006.png"
+    },
+    {
+      "cell": 3,
+      "action": "run",
+      "direction": "left",
+      "index": 7,
+      "source_frame": 15.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/007.png"
+    }
+  ]
+}

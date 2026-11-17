@@ -1,0 +1,55 @@
+{
+  "source": "output\\protagonist-3d\\walk9-board-test-v2-keyed.png",
+  "sha256": "a169df03507e48d9a69fd7bf9f96aba8ffc8db7667b72484bb138859ad4014f9",
+  "threshold": 16,
+  "radius_px": 3,
+  "grid": 3,
+  "cells": [
+    {
+      "cell": 0,
+      "foreground_pixels_over_threshold": 32144,
+      "removed_nonzero_alpha_pixels": 1
+    },
+    {
+      "cell": 1,
+      "foreground_pixels_over_threshold": 31390,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 2,
+      "foreground_pixels_over_threshold": 30357,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 3,
+      "foreground_pixels_over_threshold": 30532,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 4,
+      "foreground_pixels_over_threshold": 31362,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 5,
+      "foreground_pixels_over_threshold": 31683,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 6,
+      "foreground_pixels_over_threshold": 32041,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 7,
+      "foreground_pixels_over_threshold": 29833,
+      "removed_nonzero_alpha_pixels": 1
+    },
+    {
+      "cell": 8,
+      "foreground_pixels_over_threshold": 32323,
+      "removed_nonzero_alpha_pixels": 4
+    }
+  ],
+  "note": "Inspect small disconnected details and alpha edges manually; this is not visual approval."
+}

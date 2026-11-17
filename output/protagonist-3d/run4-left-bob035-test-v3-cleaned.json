@@ -1,0 +1,30 @@
+{
+  "source": "output\\protagonist-3d\\run4-left-bob035-test-v3-keyed.png",
+  "sha256": "173e508e21e40d3d1341b308b2f4f647542fbc1b53c5feb05b42b35f7ebc19f8",
+  "threshold": 16,
+  "radius_px": 3,
+  "grid": 2,
+  "cells": [
+    {
+      "cell": 0,
+      "foreground_pixels_over_threshold": 75276,
+      "removed_nonzero_alpha_pixels": 1
+    },
+    {
+      "cell": 1,
+      "foreground_pixels_over_threshold": 68236,
+      "removed_nonzero_alpha_pixels": 2
+    },
+    {
+      "cell": 2,
+      "foreground_pixels_over_threshold": 72064,
+      "removed_nonzero_alpha_pixels": 1
+    },
+    {
+      "cell": 3,
+      "foreground_pixels_over_threshold": 68254,
+      "removed_nonzero_alpha_pixels": 0
+    }
+  ],
+  "note": "Inspect small disconnected details and alpha edges manually; this is not visual approval."
+}

@@ -1,0 +1,13 @@
+{
+  "source": "assets\\drafts\\protagonist-3d-to-2d\\run9-right-test-v1-green.png",
+  "source_sha256": "1ac54e26348ed579d70f52addea528248ea32834dec7a6933739b18d04e931d1",
+  "background_rgb_median": [
+    2.0,
+    249.0,
+    3.0
+  ],
+  "background_excess": 246.0,
+  "alpha_floor": 0.09,
+  "fully_transparent_pixels": 1268973,
+  "note": "Visual review required: edge color, holes, fine hair and actual pose."
+}

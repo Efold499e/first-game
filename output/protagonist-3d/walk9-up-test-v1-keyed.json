@@ -1,0 +1,13 @@
+{
+  "source": "assets\\drafts\\protagonist-3d-to-2d\\walk9-up-test-v1-green.png",
+  "source_sha256": "73e086be3bdf03a84f6c998f203ffd62cac46ce6c04c77aa4342431d3a716bdf",
+  "background_rgb_median": [
+    2.0,
+    249.0,
+    4.0
+  ],
+  "background_excess": 245.0,
+  "alpha_floor": 0.09,
+  "fully_transparent_pixels": 1230152,
+  "note": "Visual review required: edge color, holes, fine hair and actual pose."
+}

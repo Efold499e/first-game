@@ -1,0 +1,14 @@
+{
+  "idle": {
+    "source_frames": 48,
+    "seam_max_matrix_abs_delta": 0.0
+  },
+  "walk": {
+    "source_frames": 24,
+    "seam_max_matrix_abs_delta": 0.0
+  },
+  "run": {
+    "source_frames": 18,
+    "seam_max_matrix_abs_delta": 0.0
+  }
+}

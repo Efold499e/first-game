@@ -1,0 +1,114 @@
+{
+  "status": "scripted_capture_not_human_playtest",
+  "manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\locomotion-candidate-v2\\manifest.json",
+  "manifest_sha256": "20e61d1d25370aa097ddb032e7025051d3f5fe95c4bc66e9d0614c91782e3930",
+  "capture": "D:\\Users\\Administrator\\Desktop\\first-game\\tmp\\locomotion-candidate-v2",
+  "capture_source_sha256": "d0b78234751f115c492126c2af758fc1dd4a22a661b51c718be1cea0f1f52c6b",
+  "capture_kind": "lab_grid",
+  "directions": [
+    "down",
+    "right",
+    "up",
+    "left"
+  ],
+  "capture_fps": 60,
+  "slow_factor": 4,
+  "ffmpeg": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "inputs": {
+    "down": {
+      "frames": 590,
+      "sequence_sha256": "c4825d5c3c56b4ce853c096eb37682738e6c7168f6d45f4632c5e1087da31263",
+      "telemetry_sha256": "2b112a1b95282da145d06f4b8b9276c5c8a6ac30e4919b95ac2703fa7df8e00a"
+    },
+    "right": {
+      "frames": 590,
+      "sequence_sha256": "0701ca1ad577adcfffd7028d8be27503dfa1643d414cb4c4d9eb1330bf293a02",
+      "telemetry_sha256": "b999c057bd3b90b862f33d6c0dcc9296cc8ff5da227cb31ddbf8605892498bb0"
+    },
+    "up": {
+      "frames": 590,
+      "sequence_sha256": "9403ca62337cc44d4dbdf8b46be65df5a3939877f5e610c858cb51fd42b7c475",
+      "telemetry_sha256": "4fff4e96da80e56a95810ce35c9691a5a99a13d73ce054fd52ac0f9568afb63e"
+    },
+    "left": {
+      "frames": 590,
+      "sequence_sha256": "ec19cf4d6ff6d6ffb007e7e8eaec5df94bd498999150ef81b701f3e3c9277159",
+      "telemetry_sha256": "6e1e16d40e3f2cf507f50c374b67c46901f4273ac7b56ca939f56fcfc1d5429f"
+    }
+  },
+  "videos": [
+    {
+      "direction": "down",
+      "speed": "normal",
+      "fps": 60,
+      "file": "down-normal.mp4",
+      "frames": 590,
+      "seconds": 9.83,
+      "sha256": "38f862afdc39f1574063cfa9476c64e9c837f243ab1ffd2db5d5041427848e56"
+    },
+    {
+      "direction": "down",
+      "speed": "slow",
+      "fps": 15,
+      "file": "down-slow.mp4",
+      "frames": 590,
+      "seconds": 39.33,
+      "sha256": "6df153fc07c877e85de2bce9d37a87f1c8ee0aaea2ed29fc0ae6dcb3a2e79e16"
+    },
+    {
+      "direction": "right",
+      "speed": "normal",
+      "fps": 60,
+      "file": "right-normal.mp4",
+      "frames": 590,
+      "seconds": 9.83,
+      "sha256": "cf232e4a00fd73ceca408984194645492a46e36bbd02c21f6df8590b2c61e79f"
+    },
+    {
+      "direction": "right",
+      "speed": "slow",
+      "fps": 15,
+      "file": "right-slow.mp4",
+      "frames": 590,
+      "seconds": 39.33,
+      "sha256": "186c328068d9f7e6cc31125709ec200fe745c3b203a7668124693e0712ed9248"
+    },
+    {
+      "direction": "up",
+      "speed": "normal",
+      "fps": 60,
+      "file": "up-normal.mp4",
+      "frames": 590,
+      "seconds": 9.83,
+      "sha256": "462edd240181aa797411ac76e3f23ede8eb4a7783fcba1ffa1525580aa3778e1"
+    },
+    {
+      "direction": "up",
+      "speed": "slow",
+      "fps": 15,
+      "file": "up-slow.mp4",
+      "frames": 590,
+      "seconds": 39.33,
+      "sha256": "1bc9c15ca6e1bff986ab558d55a54ab4c2ae0d2978fcce3d97e109084d613ae1"
+    },
+    {
+      "direction": "left",
+      "speed": "normal",
+      "fps": 60,
+      "file": "left-normal.mp4",
+      "frames": 590,
+      "seconds": 9.83,
+      "sha256": "c7494d84deaf1f7c76e082412e1e43e8089a7f8196d71818c8b664e21c3e1555"
+    },
+    {
+      "direction": "left",
+      "speed": "slow",
+      "fps": 15,
+      "file": "left-slow.mp4",
+      "frames": 590,
+      "seconds": 39.33,
+      "sha256": "11d3cd2f333c5887dd4ea4e939af17908da61e08ffe18734fb4d9743bf1d2dfe"
+    }
+  ],
+  "note": "Videos require visual review at normal and slow speed; no conclusion is implied."
+}

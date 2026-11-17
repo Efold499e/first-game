@@ -1,0 +1,13 @@
+{
+  "source": "assets\\drafts\\protagonist-3d-to-2d\\idle-four-way-test-v2-green.png",
+  "source_sha256": "a0c93b6373f7a7a154fd2676d9af3ea2f47806978af54a909e378a259d60e6c3",
+  "background_rgb_median": [
+    2.0,
+    249.0,
+    2.0
+  ],
+  "background_excess": 247.0,
+  "alpha_floor": 0.09,
+  "fully_transparent_pixels": 1310433,
+  "note": "Visual review required: edge color, holes, fine hair and actual pose."
+}

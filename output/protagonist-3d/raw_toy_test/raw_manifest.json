@@ -1,0 +1,51 @@
+{
+  "status": "raw_3d_draft_not_final",
+  "fps": 24,
+  "canvas": [
+    512,
+    512
+  ],
+  "camera": {
+    "type": "ORTHO",
+    "scale": 3.5,
+    "target": [
+      0.0,
+      0.0,
+      1.2699999809265137
+    ]
+  },
+  "frames": [
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.25,
+      "file": "walk/left/000.png"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 1,
+      "source_frame": 7.0,
+      "seconds": 0.25,
+      "file": "walk/left/001.png"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 2,
+      "source_frame": 13.0,
+      "seconds": 0.25,
+      "file": "walk/left/002.png"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 3,
+      "source_frame": 19.0,
+      "seconds": 0.25,
+      "file": "walk/left/003.png"
+    }
+  ]
+}

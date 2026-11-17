@@ -1,0 +1,91 @@
+{
+  "assumptions": {
+    "anchor": [
+      209.0,
+      399.0
+    ],
+    "anchor_method": "canvas horizontal center and median visible alpha bottom; not a support contact",
+    "canvas": [
+      418.0,
+      418.0
+    ],
+    "cycle_seconds": 1.0,
+    "grid_scene_units": 80.0,
+    "idle": "none; frozen last walk frame",
+    "scale": 0.352785145888594,
+    "seconds_per_grid": 0.52,
+    "speed_scene_units_per_second": 153.846153846154,
+    "support_contacts": "not annotated; cannot infer slip from visible alpha bottom",
+    "target_visible_height_scene_units": 133.0
+  },
+  "capture_kind": "partial_left_walk_only",
+  "expected_samples_per_direction": 420,
+  "frames": [
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 0,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_000.png",
+      "sha256": "581815b8123dc52bc06a05437193e22c24e2b9cf2502f83f1bf7125ce6c4514c"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 1,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_001.png",
+      "sha256": "0a01c716a08dac26a8414236eba004ad7638b0ff20adbf7a1f791213a0421596"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 2,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_002.png",
+      "sha256": "62a0c5223c9270e35e209707397aa1fdd6555dd4561acd3686bdb4c087e94885"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 3,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_003.png",
+      "sha256": "0a5c08005b401d648c0d963a67751dc9cf174d34e20c09b1c8c419b2b58865e1"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 4,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_004.png",
+      "sha256": "9a5fcb0a1ed2ad0728f95f0d88e81c1d36da8be4d98c650f3414d6cc1bed8884"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 5,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_005.png",
+      "sha256": "b61aa0e4392b9277c8a98dfb2eb110fc633f34b5cf42c43034972cd86bc769f7"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 6,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_006.png",
+      "sha256": "0013c37827f392ba2b3d4ff585a9ec300105cf0369529d7413eedf9cd3f4256a"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 7,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_007.png",
+      "sha256": "cf74937285f99539dc18443fd7cc7954e668c578ebd4f0ea421f3f22cc7f7c18"
+    },
+    {
+      "action": "walk",
+      "direction": "left",
+      "index": 8,
+      "path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/walk_left_008.png",
+      "sha256": "fb225bbe56eb4edfa8f2406dbd7fa732c76a4ee5aa8af1c48b58ffd77ad00b82"
+    }
+  ],
+  "input": "scripted",
+  "manifest_path": "D:/Users/Administrator/Desktop/first-game/game/../output/protagonist-3d/walk9-board-test-v2-frames/split_report.json",
+  "manifest_sha256": "b0754f32802d85f04d4dcc2cabcae219319da015ba7cf0fbb0a233ea9334693c"
+}

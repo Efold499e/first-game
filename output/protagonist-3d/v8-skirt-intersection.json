@@ -1,0 +1,180 @@
+{
+  "file": "D:\\Users\\Administrator\\Desktop\\first-game\\assets\\3d\\protagonist_pipeline\\protagonist_vroid_v8_run_revision.blend",
+  "skirt_polygons": 700,
+  "leg_polygons": 858,
+  "limitation": "Overlap counts include interior and waist contacts. They do not prove visible clipping or its absence. Only compare equal topology and poses.",
+  "actions": {
+    "walk": [
+      {
+        "frame": 1,
+        "overlap_pairs": 70
+      },
+      {
+        "frame": 2,
+        "overlap_pairs": 72
+      },
+      {
+        "frame": 3,
+        "overlap_pairs": 71
+      },
+      {
+        "frame": 4,
+        "overlap_pairs": 67
+      },
+      {
+        "frame": 5,
+        "overlap_pairs": 66
+      },
+      {
+        "frame": 6,
+        "overlap_pairs": 66
+      },
+      {
+        "frame": 7,
+        "overlap_pairs": 62
+      },
+      {
+        "frame": 8,
+        "overlap_pairs": 53
+      },
+      {
+        "frame": 9,
+        "overlap_pairs": 57
+      },
+      {
+        "frame": 10,
+        "overlap_pairs": 53
+      },
+      {
+        "frame": 11,
+        "overlap_pairs": 52
+      },
+      {
+        "frame": 12,
+        "overlap_pairs": 54
+      },
+      {
+        "frame": 13,
+        "overlap_pairs": 54
+      },
+      {
+        "frame": 14,
+        "overlap_pairs": 50
+      },
+      {
+        "frame": 15,
+        "overlap_pairs": 49
+      },
+      {
+        "frame": 16,
+        "overlap_pairs": 58
+      },
+      {
+        "frame": 17,
+        "overlap_pairs": 58
+      },
+      {
+        "frame": 18,
+        "overlap_pairs": 67
+      },
+      {
+        "frame": 19,
+        "overlap_pairs": 64
+      },
+      {
+        "frame": 20,
+        "overlap_pairs": 64
+      },
+      {
+        "frame": 21,
+        "overlap_pairs": 66
+      },
+      {
+        "frame": 22,
+        "overlap_pairs": 78
+      },
+      {
+        "frame": 23,
+        "overlap_pairs": 77
+      },
+      {
+        "frame": 24,
+        "overlap_pairs": 64
+      }
+    ],
+    "run": [
+      {
+        "frame": 1,
+        "overlap_pairs": 68
+      },
+      {
+        "frame": 2,
+        "overlap_pairs": 64
+      },
+      {
+        "frame": 3,
+        "overlap_pairs": 68
+      },
+      {
+        "frame": 4,
+        "overlap_pairs": 64
+      },
+      {
+        "frame": 5,
+        "overlap_pairs": 51
+      },
+      {
+        "frame": 6,
+        "overlap_pairs": 45
+      },
+      {
+        "frame": 7,
+        "overlap_pairs": 180
+      },
+      {
+        "frame": 8,
+        "overlap_pairs": 176
+      },
+      {
+        "frame": 9,
+        "overlap_pairs": 177
+      },
+      {
+        "frame": 10,
+        "overlap_pairs": 44
+      },
+      {
+        "frame": 11,
+        "overlap_pairs": 48
+      },
+      {
+        "frame": 12,
+        "overlap_pairs": 51
+      },
+      {
+        "frame": 13,
+        "overlap_pairs": 56
+      },
+      {
+        "frame": 14,
+        "overlap_pairs": 53
+      },
+      {
+        "frame": 15,
+        "overlap_pairs": 55
+      },
+      {
+        "frame": 16,
+        "overlap_pairs": 153
+      },
+      {
+        "frame": 17,
+        "overlap_pairs": 153
+      },
+      {
+        "frame": 18,
+        "overlap_pairs": 152
+      }
+    ]
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "status": "mechanical_checks_only_visual_review_required",
+  "board": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\walk9-right-test-v1-cleaned.png",
+  "board_sha256": "4d72f0493f9453df8770e559034744bf9527cba571f4eade255df9981cf80716",
+  "mapping": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v12_walk9_right_board.json",
+  "source_manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v12_walk9_right\\raw_manifest.json",
+  "board_size": [
+    1254,
+    1254
+  ],
+  "frame_canvas": [
+    418,
+    418
+  ],
+  "source_canvas": [
+    512,
+    512
+  ],
+  "grid": [
+    3,
+    3
+  ],
+  "clearance": 2,
+  "rescaled": false,
+  "cells": [
+    {
+      "cell": 0,
+      "action": "walk",
+      "direction": "right",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/000.png",
+      "board_rect": [
+        0,
+        0,
+        418,
+        418
+      ],
+      "visible_bbox": [
+        122,
+        31,
+        278,
+        394
+      ],
+      "visible_pixels": 29899,
+      "output_file": "walk_right_000.png"
+    },
+    {
+      "cell": 1,
+      "action": "walk",
+      "direction": "right",
+      "index": 1,
+      "source_frame": 3.6666666666666665,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/001.png",
+      "board_rect": [
+        418,
+        0,
+        836,
+        418
+      ],
+      "visible_bbox": [
+        122,
+        31,
+        269,
+        393
+      ],
+      "visible_pixels": 29737,
+      "output_file": "walk_right_001.png"
+    },
+    {
+      "cell": 2,
+      "action": "walk",
+      "direction": "right",
+      "index": 2,
+      "source_frame": 6.333333333333333,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/002.png",
+      "board_rect": [
+        836,
+        0,
+        1254,
+        418
+      ],
+      "visible_bbox": [
+        122,
+        31,
+        269,
+        392
+      ],
+      "visible_pixels": 28515,
+      "output_file": "walk_right_002.png"
+    },
+    {
+      "cell": 3,
+      "action": "walk",
+      "direction": "right",
+      "index": 3,
+      "source_frame": 9.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/003.png",
+      "board_rect": [
+        0,
+        418,
+        418,
+        836
+      ],
+      "visible_bbox": [
+        121,
+        31,
+        274,
+        393
+      ],
+      "visible_pixels": 28630,
+      "output_file": "walk_right_003.png"
+    },
+    {
+      "cell": 4,
+      "action": "walk",
+      "direction": "right",
+      "index": 4,
+      "source_frame": 11.666666666666666,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/004.png",
+      "board_rect": [
+        418,
+        418,
+        836,
+        836
+      ],
+      "visible_bbox": [
+        122,
+        31,
+        287,
+        392
+      ],
+      "visible_pixels": 30102,
+      "output_file": "walk_right_004.png"
+    },
+    {
+      "cell": 5,
+      "action": "walk",
+      "direction": "right",
+      "index": 5,
+      "source_frame": 14.333333333333334,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/005.png",
+      "board_rect": [
+        836,
+        418,
+        1254,
+        836
+      ],
+      "visible_bbox": [
+        122,
+        31,
+        276,
+        393
+      ],
+      "visible_pixels": 30161,
+      "output_file": "walk_right_005.png"
+    },
+    {
+      "cell": 6,
+      "action": "walk",
+      "direction": "right",
+      "index": 6,
+      "source_frame": 17.0,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/006.png",
+      "board_rect": [
+        0,
+        836,
+        418,
+        1254
+      ],
+      "visible_bbox": [
+        121,
+        32,
+        268,
+        396
+      ],
+      "visible_pixels": 30006,
+      "output_file": "walk_right_006.png"
+    },
+    {
+      "cell": 7,
+      "action": "walk",
+      "direction": "right",
+      "index": 7,
+      "source_frame": 19.666666666666668,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/007.png",
+      "board_rect": [
+        418,
+        836,
+        836,
+        1254
+      ],
+      "visible_bbox": [
+        122,
+        32,
+        269,
+        393
+      ],
+      "visible_pixels": 27961,
+      "output_file": "walk_right_007.png"
+    },
+    {
+      "cell": 8,
+      "action": "walk",
+      "direction": "right",
+      "index": 8,
+      "source_frame": 22.333333333333332,
+      "seconds": 0.1111111111111111,
+      "file": "walk/right/008.png",
+      "board_rect": [
+        836,
+        836,
+        1254,
+        1254
+      ],
+      "visible_bbox": [
+        122,
+        32,
+        273,
+        396
+      ],
+      "visible_pixels": 29626,
+      "output_file": "walk_right_008.png"
+    }
+  ]
+}

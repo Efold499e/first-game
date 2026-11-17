@@ -1,0 +1,234 @@
+{
+  "status": "mechanical_checks_only_visual_review_required",
+  "board": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\run9-left-test-v2-cleaned.png",
+  "board_sha256": "8f64244cd55b714a738d17c2e457bdd7265be86195243d5dd720f92f467d0ddb",
+  "mapping": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v12_run9_left_board.json",
+  "source_manifest": "D:\\Users\\Administrator\\Desktop\\first-game\\output\\protagonist-3d\\v12_run9_left\\raw_manifest.json",
+  "board_size": [
+    1254,
+    1254
+  ],
+  "frame_canvas": [
+    418,
+    418
+  ],
+  "source_canvas": [
+    512,
+    512
+  ],
+  "grid": [
+    3,
+    3
+  ],
+  "clearance": 2,
+  "rescaled": false,
+  "cells": [
+    {
+      "cell": 0,
+      "action": "run",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/000.png",
+      "board_rect": [
+        0,
+        0,
+        418,
+        418
+      ],
+      "visible_bbox": [
+        115,
+        24,
+        317,
+        395
+      ],
+      "visible_pixels": 35026,
+      "output_file": "run_left_000.png"
+    },
+    {
+      "cell": 1,
+      "action": "run",
+      "direction": "left",
+      "index": 1,
+      "source_frame": 3.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/001.png",
+      "board_rect": [
+        418,
+        0,
+        836,
+        418
+      ],
+      "visible_bbox": [
+        111,
+        23,
+        304,
+        396
+      ],
+      "visible_pixels": 32274,
+      "output_file": "run_left_001.png"
+    },
+    {
+      "cell": 2,
+      "action": "run",
+      "direction": "left",
+      "index": 2,
+      "source_frame": 5.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/002.png",
+      "board_rect": [
+        836,
+        0,
+        1254,
+        418
+      ],
+      "visible_bbox": [
+        110,
+        23,
+        274,
+        397
+      ],
+      "visible_pixels": 30506,
+      "output_file": "run_left_002.png"
+    },
+    {
+      "cell": 3,
+      "action": "run",
+      "direction": "left",
+      "index": 3,
+      "source_frame": 7.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/003.png",
+      "board_rect": [
+        0,
+        418,
+        418,
+        836
+      ],
+      "visible_bbox": [
+        115,
+        20,
+        279,
+        396
+      ],
+      "visible_pixels": 31352,
+      "output_file": "run_left_003.png"
+    },
+    {
+      "cell": 4,
+      "action": "run",
+      "direction": "left",
+      "index": 4,
+      "source_frame": 9.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/004.png",
+      "board_rect": [
+        418,
+        418,
+        836,
+        836
+      ],
+      "visible_bbox": [
+        109,
+        21,
+        276,
+        397
+      ],
+      "visible_pixels": 34368,
+      "output_file": "run_left_004.png"
+    },
+    {
+      "cell": 5,
+      "action": "run",
+      "direction": "left",
+      "index": 5,
+      "source_frame": 11.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/005.png",
+      "board_rect": [
+        836,
+        418,
+        1254,
+        836
+      ],
+      "visible_bbox": [
+        105,
+        22,
+        298,
+        396
+      ],
+      "visible_pixels": 34652,
+      "output_file": "run_left_005.png"
+    },
+    {
+      "cell": 6,
+      "action": "run",
+      "direction": "left",
+      "index": 6,
+      "source_frame": 13.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/006.png",
+      "board_rect": [
+        0,
+        836,
+        418,
+        1254
+      ],
+      "visible_bbox": [
+        115,
+        20,
+        297,
+        398
+      ],
+      "visible_pixels": 32541,
+      "output_file": "run_left_006.png"
+    },
+    {
+      "cell": 7,
+      "action": "run",
+      "direction": "left",
+      "index": 7,
+      "source_frame": 15.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/007.png",
+      "board_rect": [
+        418,
+        836,
+        836,
+        1254
+      ],
+      "visible_bbox": [
+        111,
+        21,
+        263,
+        398
+      ],
+      "visible_pixels": 29458,
+      "output_file": "run_left_007.png"
+    },
+    {
+      "cell": 8,
+      "action": "run",
+      "direction": "left",
+      "index": 8,
+      "source_frame": 17.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/left/008.png",
+      "board_rect": [
+        836,
+        836,
+        1254,
+        1254
+      ],
+      "visible_bbox": [
+        111,
+        20,
+        281,
+        400
+      ],
+      "visible_pixels": 33915,
+      "output_file": "run_left_008.png"
+    }
+  ]
+}

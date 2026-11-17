@@ -1,0 +1,13 @@
+{
+  "source": "assets\\drafts\\protagonist-3d-to-2d\\walk9-board-test-v2-green.png",
+  "source_sha256": "bf562547dab256cb0687704e02c6abd138f44b5d97cc87019f54ebcda0dc181c",
+  "background_rgb_median": [
+    3.0,
+    248.0,
+    2.0
+  ],
+  "background_excess": 245.0,
+  "alpha_floor": 0.09,
+  "fully_transparent_pixels": 1290820,
+  "note": "Visual review required: edge color, holes, fine hair and actual pose."
+}

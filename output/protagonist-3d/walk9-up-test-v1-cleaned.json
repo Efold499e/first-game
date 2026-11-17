@@ -1,0 +1,55 @@
+{
+  "source": "output\\protagonist-3d\\walk9-up-test-v1-keyed.png",
+  "sha256": "e829fdd3ef2e4fb8a99872d8b9f20b7c097e239d78ec11ac04952f8187c521db",
+  "threshold": 16,
+  "radius_px": 3,
+  "grid": 3,
+  "cells": [
+    {
+      "cell": 0,
+      "foreground_pixels_over_threshold": 38063,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 1,
+      "foreground_pixels_over_threshold": 38405,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 2,
+      "foreground_pixels_over_threshold": 38177,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 3,
+      "foreground_pixels_over_threshold": 37338,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 4,
+      "foreground_pixels_over_threshold": 37548,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 5,
+      "foreground_pixels_over_threshold": 38329,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 6,
+      "foreground_pixels_over_threshold": 38362,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 7,
+      "foreground_pixels_over_threshold": 37844,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 8,
+      "foreground_pixels_over_threshold": 38268,
+      "removed_nonzero_alpha_pixels": 0
+    }
+  ],
+  "note": "Inspect small disconnected details and alpha edges manually; this is not visual approval."
+}

@@ -1,0 +1,55 @@
+{
+  "source": "output\\protagonist-3d\\run9-left-test-v1-keyed.png",
+  "sha256": "f5179d5b638c6ba2e29afdb02827be3f2ca960d06e7194f7d9524ca6682ee1b0",
+  "threshold": 16,
+  "radius_px": 3,
+  "grid": 3,
+  "cells": [
+    {
+      "cell": 0,
+      "foreground_pixels_over_threshold": 36931,
+      "removed_nonzero_alpha_pixels": 1
+    },
+    {
+      "cell": 1,
+      "foreground_pixels_over_threshold": 35801,
+      "removed_nonzero_alpha_pixels": 3
+    },
+    {
+      "cell": 2,
+      "foreground_pixels_over_threshold": 33800,
+      "removed_nonzero_alpha_pixels": 1
+    },
+    {
+      "cell": 3,
+      "foreground_pixels_over_threshold": 34668,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 4,
+      "foreground_pixels_over_threshold": 37194,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 5,
+      "foreground_pixels_over_threshold": 37781,
+      "removed_nonzero_alpha_pixels": 1
+    },
+    {
+      "cell": 6,
+      "foreground_pixels_over_threshold": 36288,
+      "removed_nonzero_alpha_pixels": 0
+    },
+    {
+      "cell": 7,
+      "foreground_pixels_over_threshold": 33164,
+      "removed_nonzero_alpha_pixels": 1
+    },
+    {
+      "cell": 8,
+      "foreground_pixels_over_threshold": 36594,
+      "removed_nonzero_alpha_pixels": 0
+    }
+  ],
+  "note": "Inspect small disconnected details and alpha edges manually; this is not visual approval."
+}

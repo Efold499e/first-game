@@ -1,0 +1,86 @@
+{
+  "source_manifest": "output\\protagonist-3d\\v12_remaining9\\raw_manifest.json",
+  "cells": [
+    {
+      "cell": 0,
+      "action": "run",
+      "direction": "right",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/000.png"
+    },
+    {
+      "cell": 1,
+      "action": "run",
+      "direction": "right",
+      "index": 1,
+      "source_frame": 3.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/001.png"
+    },
+    {
+      "cell": 2,
+      "action": "run",
+      "direction": "right",
+      "index": 2,
+      "source_frame": 5.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/002.png"
+    },
+    {
+      "cell": 3,
+      "action": "run",
+      "direction": "right",
+      "index": 3,
+      "source_frame": 7.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/003.png"
+    },
+    {
+      "cell": 4,
+      "action": "run",
+      "direction": "right",
+      "index": 4,
+      "source_frame": 9.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/004.png"
+    },
+    {
+      "cell": 5,
+      "action": "run",
+      "direction": "right",
+      "index": 5,
+      "source_frame": 11.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/005.png"
+    },
+    {
+      "cell": 6,
+      "action": "run",
+      "direction": "right",
+      "index": 6,
+      "source_frame": 13.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/006.png"
+    },
+    {
+      "cell": 7,
+      "action": "run",
+      "direction": "right",
+      "index": 7,
+      "source_frame": 15.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/007.png"
+    },
+    {
+      "cell": 8,
+      "action": "run",
+      "direction": "right",
+      "index": 8,
+      "source_frame": 17.0,
+      "seconds": 0.08333333333333333,
+      "file": "run/right/008.png"
+    }
+  ]
+}

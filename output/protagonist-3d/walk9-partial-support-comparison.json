@@ -1,0 +1,689 @@
+{
+  "scope": "exploratory left-walk frames 0–4 only; toe proxy is not verified physical contact",
+  "source_row": 390,
+  "minimum_alpha": 128,
+  "toe_x_by_frame": {
+    "0": 119,
+    "1": 129,
+    "2": 150,
+    "3": 174,
+    "4": 195
+  },
+  "runs": [
+    {
+      "capture": "tmp\\walk9-partial-godot-v2",
+      "speed": 153.846153846154,
+      "cycle_seconds": 1.0,
+      "sample_count": 32,
+      "toe_proxy_world_range": 53.18832791246686,
+      "toe_proxy_start_to_end": -53.18832791246686,
+      "first": {
+        "sample": 20,
+        "frame": 0,
+        "player_x": -2.564103,
+        "toe_proxy_world_x": -34.314766129973464
+      },
+      "last": {
+        "sample": 52,
+        "frame": 4,
+        "player_x": -82.564102,
+        "toe_proxy_world_x": -87.50309404244032
+      },
+      "observations": [
+        {
+          "sample": 20,
+          "frame": 0,
+          "player_x": -2.564103,
+          "toe_proxy_world_x": -34.314766129973464
+        },
+        {
+          "sample": 21,
+          "frame": 0,
+          "player_x": -5.128205,
+          "toe_proxy_world_x": -36.87886812997346
+        },
+        {
+          "sample": 22,
+          "frame": 0,
+          "player_x": -7.692307,
+          "toe_proxy_world_x": -39.44297012997346
+        },
+        {
+          "sample": 23,
+          "frame": 0,
+          "player_x": -10.256411,
+          "toe_proxy_world_x": -42.00707412997346
+        },
+        {
+          "sample": 24,
+          "frame": 0,
+          "player_x": -12.820513,
+          "toe_proxy_world_x": -44.57117612997346
+        },
+        {
+          "sample": 25,
+          "frame": 0,
+          "player_x": -15.384615,
+          "toe_proxy_world_x": -47.13527812997346
+        },
+        {
+          "sample": 26,
+          "frame": 1,
+          "player_x": -17.948717,
+          "toe_proxy_world_x": -46.171528671087515
+        },
+        {
+          "sample": 27,
+          "frame": 1,
+          "player_x": -20.512821,
+          "toe_proxy_world_x": -48.735632671087515
+        },
+        {
+          "sample": 28,
+          "frame": 1,
+          "player_x": -23.076923,
+          "toe_proxy_world_x": -51.29973467108752
+        },
+        {
+          "sample": 29,
+          "frame": 1,
+          "player_x": -25.641026,
+          "toe_proxy_world_x": -53.86383767108752
+        },
+        {
+          "sample": 30,
+          "frame": 1,
+          "player_x": -28.205128,
+          "toe_proxy_world_x": -56.427939671087515
+        },
+        {
+          "sample": 31,
+          "frame": 1,
+          "player_x": -30.76923,
+          "toe_proxy_world_x": -58.99204167108752
+        },
+        {
+          "sample": 32,
+          "frame": 1,
+          "player_x": -33.333332,
+          "toe_proxy_world_x": -61.55614367108752
+        },
+        {
+          "sample": 33,
+          "frame": 2,
+          "player_x": -35.897434,
+          "toe_proxy_world_x": -56.711757607427046
+        },
+        {
+          "sample": 34,
+          "frame": 2,
+          "player_x": -38.46154,
+          "toe_proxy_world_x": -59.27586360742704
+        },
+        {
+          "sample": 35,
+          "frame": 2,
+          "player_x": -41.025642,
+          "toe_proxy_world_x": -61.83996560742705
+        },
+        {
+          "sample": 36,
+          "frame": 2,
+          "player_x": -43.589745,
+          "toe_proxy_world_x": -64.40406860742705
+        },
+        {
+          "sample": 37,
+          "frame": 2,
+          "player_x": -46.153847,
+          "toe_proxy_world_x": -66.96817060742704
+        },
+        {
+          "sample": 38,
+          "frame": 2,
+          "player_x": -48.717949,
+          "toe_proxy_world_x": -69.53227260742705
+        },
+        {
+          "sample": 39,
+          "frame": 3,
+          "player_x": -51.282051,
+          "toe_proxy_world_x": -63.62953110610079
+        },
+        {
+          "sample": 40,
+          "frame": 3,
+          "player_x": -53.846153,
+          "toe_proxy_world_x": -66.19363310610079
+        },
+        {
+          "sample": 41,
+          "frame": 3,
+          "player_x": -56.410255,
+          "toe_proxy_world_x": -68.7577351061008
+        },
+        {
+          "sample": 42,
+          "frame": 3,
+          "player_x": -58.974358,
+          "toe_proxy_world_x": -71.32183810610078
+        },
+        {
+          "sample": 43,
+          "frame": 3,
+          "player_x": -61.53846,
+          "toe_proxy_world_x": -73.88594010610079
+        },
+        {
+          "sample": 44,
+          "frame": 3,
+          "player_x": -64.102562,
+          "toe_proxy_world_x": -76.4500421061008
+        },
+        {
+          "sample": 45,
+          "frame": 3,
+          "player_x": -66.666664,
+          "toe_proxy_world_x": -79.01414410610079
+        },
+        {
+          "sample": 46,
+          "frame": 4,
+          "player_x": -69.230766,
+          "toe_proxy_world_x": -74.16975804244032
+        },
+        {
+          "sample": 47,
+          "frame": 4,
+          "player_x": -71.794868,
+          "toe_proxy_world_x": -76.73386004244031
+        },
+        {
+          "sample": 48,
+          "frame": 4,
+          "player_x": -74.358971,
+          "toe_proxy_world_x": -79.29796304244032
+        },
+        {
+          "sample": 49,
+          "frame": 4,
+          "player_x": -76.92308,
+          "toe_proxy_world_x": -81.86207204244032
+        },
+        {
+          "sample": 50,
+          "frame": 4,
+          "player_x": -79.487183,
+          "toe_proxy_world_x": -84.42617504244032
+        },
+        {
+          "sample": 52,
+          "frame": 4,
+          "player_x": -82.564102,
+          "toe_proxy_world_x": -87.50309404244032
+        }
+      ]
+    },
+    {
+      "capture": "tmp\\walk9-speed100-cycle1",
+      "speed": 100.0,
+      "cycle_seconds": 1.0,
+      "sample_count": 33,
+      "toe_proxy_world_range": 26.52166191246686,
+      "toe_proxy_start_to_end": -26.52166191246686,
+      "first": {
+        "sample": 20,
+        "frame": 0,
+        "player_x": -1.666667,
+        "toe_proxy_world_x": -33.41733012997346
+      },
+      "last": {
+        "sample": 52,
+        "frame": 4,
+        "player_x": -55.0,
+        "toe_proxy_world_x": -59.93899204244032
+      },
+      "observations": [
+        {
+          "sample": 20,
+          "frame": 0,
+          "player_x": -1.666667,
+          "toe_proxy_world_x": -33.41733012997346
+        },
+        {
+          "sample": 21,
+          "frame": 0,
+          "player_x": -3.333333,
+          "toe_proxy_world_x": -35.083996129973464
+        },
+        {
+          "sample": 22,
+          "frame": 0,
+          "player_x": -5.0,
+          "toe_proxy_world_x": -36.75066312997346
+        },
+        {
+          "sample": 23,
+          "frame": 0,
+          "player_x": -6.666667,
+          "toe_proxy_world_x": -38.417330129973465
+        },
+        {
+          "sample": 24,
+          "frame": 0,
+          "player_x": -8.333333,
+          "toe_proxy_world_x": -40.08399612997346
+        },
+        {
+          "sample": 25,
+          "frame": 0,
+          "player_x": -10.0,
+          "toe_proxy_world_x": -41.75066312997346
+        },
+        {
+          "sample": 26,
+          "frame": 1,
+          "player_x": -11.666667,
+          "toe_proxy_world_x": -39.88947867108752
+        },
+        {
+          "sample": 27,
+          "frame": 1,
+          "player_x": -13.333333,
+          "toe_proxy_world_x": -41.55614467108752
+        },
+        {
+          "sample": 28,
+          "frame": 1,
+          "player_x": -15.0,
+          "toe_proxy_world_x": -43.22281167108752
+        },
+        {
+          "sample": 29,
+          "frame": 1,
+          "player_x": -16.666666,
+          "toe_proxy_world_x": -44.88947767108752
+        },
+        {
+          "sample": 30,
+          "frame": 1,
+          "player_x": -18.333334,
+          "toe_proxy_world_x": -46.55614567108752
+        },
+        {
+          "sample": 31,
+          "frame": 1,
+          "player_x": -20.0,
+          "toe_proxy_world_x": -48.22281167108752
+        },
+        {
+          "sample": 32,
+          "frame": 1,
+          "player_x": -21.666666,
+          "toe_proxy_world_x": -49.88947767108752
+        },
+        {
+          "sample": 33,
+          "frame": 2,
+          "player_x": -23.333334,
+          "toe_proxy_world_x": -44.14765760742705
+        },
+        {
+          "sample": 34,
+          "frame": 2,
+          "player_x": -25.0,
+          "toe_proxy_world_x": -45.81432360742704
+        },
+        {
+          "sample": 35,
+          "frame": 2,
+          "player_x": -26.666666,
+          "toe_proxy_world_x": -47.48098960742705
+        },
+        {
+          "sample": 36,
+          "frame": 2,
+          "player_x": -28.333334,
+          "toe_proxy_world_x": -49.14765760742705
+        },
+        {
+          "sample": 37,
+          "frame": 2,
+          "player_x": -30.0,
+          "toe_proxy_world_x": -50.81432360742704
+        },
+        {
+          "sample": 38,
+          "frame": 2,
+          "player_x": -31.666666,
+          "toe_proxy_world_x": -52.48098960742705
+        },
+        {
+          "sample": 39,
+          "frame": 3,
+          "player_x": -33.333332,
+          "toe_proxy_world_x": -45.68081210610079
+        },
+        {
+          "sample": 40,
+          "frame": 3,
+          "player_x": -35.0,
+          "toe_proxy_world_x": -47.34748010610079
+        },
+        {
+          "sample": 41,
+          "frame": 3,
+          "player_x": -36.666668,
+          "toe_proxy_world_x": -49.01414810610079
+        },
+        {
+          "sample": 42,
+          "frame": 3,
+          "player_x": -38.333332,
+          "toe_proxy_world_x": -50.68081210610079
+        },
+        {
+          "sample": 43,
+          "frame": 3,
+          "player_x": -40.0,
+          "toe_proxy_world_x": -52.34748010610079
+        },
+        {
+          "sample": 44,
+          "frame": 3,
+          "player_x": -41.666668,
+          "toe_proxy_world_x": -54.01414810610079
+        },
+        {
+          "sample": 45,
+          "frame": 3,
+          "player_x": -43.333332,
+          "toe_proxy_world_x": -55.68081210610079
+        },
+        {
+          "sample": 46,
+          "frame": 4,
+          "player_x": -45.0,
+          "toe_proxy_world_x": -49.93899204244032
+        },
+        {
+          "sample": 47,
+          "frame": 4,
+          "player_x": -46.666668,
+          "toe_proxy_world_x": -51.60566004244032
+        },
+        {
+          "sample": 48,
+          "frame": 4,
+          "player_x": -48.333332,
+          "toe_proxy_world_x": -53.27232404244032
+        },
+        {
+          "sample": 49,
+          "frame": 4,
+          "player_x": -50.0,
+          "toe_proxy_world_x": -54.93899204244032
+        },
+        {
+          "sample": 50,
+          "frame": 4,
+          "player_x": -51.666668,
+          "toe_proxy_world_x": -56.60566004244032
+        },
+        {
+          "sample": 51,
+          "frame": 4,
+          "player_x": -53.333332,
+          "toe_proxy_world_x": -58.27232404244032
+        },
+        {
+          "sample": 52,
+          "frame": 4,
+          "player_x": -55.0,
+          "toe_proxy_world_x": -59.93899204244032
+        }
+      ]
+    },
+    {
+      "capture": "tmp\\walk9-speed100-cycle06",
+      "speed": 100.0,
+      "cycle_seconds": 0.6,
+      "sample_count": 19,
+      "toe_proxy_world_range": 8.283820628647202,
+      "toe_proxy_start_to_end": -3.1883279124668604,
+      "first": {
+        "sample": 20,
+        "frame": 0,
+        "player_x": -1.666667,
+        "toe_proxy_world_x": -33.41733012997346
+      },
+      "last": {
+        "sample": 38,
+        "frame": 4,
+        "player_x": -31.666666,
+        "toe_proxy_world_x": -36.60565804244032
+      },
+      "observations": [
+        {
+          "sample": 20,
+          "frame": 0,
+          "player_x": -1.666667,
+          "toe_proxy_world_x": -33.41733012997346
+        },
+        {
+          "sample": 21,
+          "frame": 0,
+          "player_x": -3.333333,
+          "toe_proxy_world_x": -35.083996129973464
+        },
+        {
+          "sample": 22,
+          "frame": 0,
+          "player_x": -5.0,
+          "toe_proxy_world_x": -36.75066312997346
+        },
+        {
+          "sample": 23,
+          "frame": 1,
+          "player_x": -6.666667,
+          "toe_proxy_world_x": -34.88947867108752
+        },
+        {
+          "sample": 24,
+          "frame": 1,
+          "player_x": -8.333333,
+          "toe_proxy_world_x": -36.55614467108752
+        },
+        {
+          "sample": 25,
+          "frame": 1,
+          "player_x": -10.0,
+          "toe_proxy_world_x": -38.22281167108752
+        },
+        {
+          "sample": 26,
+          "frame": 1,
+          "player_x": -11.666667,
+          "toe_proxy_world_x": -39.88947867108752
+        },
+        {
+          "sample": 27,
+          "frame": 2,
+          "player_x": -13.333333,
+          "toe_proxy_world_x": -34.147656607427045
+        },
+        {
+          "sample": 28,
+          "frame": 2,
+          "player_x": -15.0,
+          "toe_proxy_world_x": -35.81432360742704
+        },
+        {
+          "sample": 29,
+          "frame": 2,
+          "player_x": -16.666666,
+          "toe_proxy_world_x": -37.48098960742705
+        },
+        {
+          "sample": 30,
+          "frame": 2,
+          "player_x": -18.333334,
+          "toe_proxy_world_x": -39.14765760742705
+        },
+        {
+          "sample": 31,
+          "frame": 3,
+          "player_x": -20.0,
+          "toe_proxy_world_x": -32.34748010610079
+        },
+        {
+          "sample": 32,
+          "frame": 3,
+          "player_x": -21.666666,
+          "toe_proxy_world_x": -34.01414610610079
+        },
+        {
+          "sample": 33,
+          "frame": 3,
+          "player_x": -23.333334,
+          "toe_proxy_world_x": -35.68081410610079
+        },
+        {
+          "sample": 34,
+          "frame": 3,
+          "player_x": -25.0,
+          "toe_proxy_world_x": -37.34748010610079
+        },
+        {
+          "sample": 35,
+          "frame": 4,
+          "player_x": -26.666666,
+          "toe_proxy_world_x": -31.605658042440314
+        },
+        {
+          "sample": 36,
+          "frame": 4,
+          "player_x": -28.333334,
+          "toe_proxy_world_x": -33.27232604244032
+        },
+        {
+          "sample": 37,
+          "frame": 4,
+          "player_x": -30.0,
+          "toe_proxy_world_x": -34.93899204244032
+        },
+        {
+          "sample": 38,
+          "frame": 4,
+          "player_x": -31.666666,
+          "toe_proxy_world_x": -36.60565804244032
+        }
+      ]
+    },
+    {
+      "capture": "tmp\\walk9-speed100-cycle04",
+      "speed": 100.0,
+      "cycle_seconds": 0.4,
+      "sample_count": 13,
+      "toe_proxy_world_range": 13.283818628647207,
+      "toe_proxy_start_to_end": 6.811672087533143,
+      "first": {
+        "sample": 20,
+        "frame": 0,
+        "player_x": -1.666667,
+        "toe_proxy_world_x": -33.41733012997346
+      },
+      "last": {
+        "sample": 32,
+        "frame": 4,
+        "player_x": -21.666666,
+        "toe_proxy_world_x": -26.605658042440314
+      },
+      "observations": [
+        {
+          "sample": 20,
+          "frame": 0,
+          "player_x": -1.666667,
+          "toe_proxy_world_x": -33.41733012997346
+        },
+        {
+          "sample": 21,
+          "frame": 0,
+          "player_x": -3.333333,
+          "toe_proxy_world_x": -35.083996129973464
+        },
+        {
+          "sample": 22,
+          "frame": 1,
+          "player_x": -5.0,
+          "toe_proxy_world_x": -33.22281167108752
+        },
+        {
+          "sample": 23,
+          "frame": 1,
+          "player_x": -6.666667,
+          "toe_proxy_world_x": -34.88947867108752
+        },
+        {
+          "sample": 24,
+          "frame": 1,
+          "player_x": -8.333333,
+          "toe_proxy_world_x": -36.55614467108752
+        },
+        {
+          "sample": 25,
+          "frame": 2,
+          "player_x": -10.0,
+          "toe_proxy_world_x": -30.814323607427045
+        },
+        {
+          "sample": 26,
+          "frame": 2,
+          "player_x": -11.666667,
+          "toe_proxy_world_x": -32.480990607427046
+        },
+        {
+          "sample": 27,
+          "frame": 3,
+          "player_x": -13.333333,
+          "toe_proxy_world_x": -25.68081310610079
+        },
+        {
+          "sample": 28,
+          "frame": 3,
+          "player_x": -15.0,
+          "toe_proxy_world_x": -27.34748010610079
+        },
+        {
+          "sample": 29,
+          "frame": 3,
+          "player_x": -16.666666,
+          "toe_proxy_world_x": -29.01414610610079
+        },
+        {
+          "sample": 30,
+          "frame": 4,
+          "player_x": -18.333334,
+          "toe_proxy_world_x": -23.272326042440316
+        },
+        {
+          "sample": 31,
+          "frame": 4,
+          "player_x": -20.0,
+          "toe_proxy_world_x": -24.938992042440315
+        },
+        {
+          "sample": 32,
+          "frame": 4,
+          "player_x": -21.666666,
+          "toe_proxy_world_x": -26.605658042440314
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "same-foot correspondence inferred visually",
+    "no full cycle, other direction, run, final art, or human-play verification",
+    "discrete frames necessarily move with the body while held"
+  ]
+}

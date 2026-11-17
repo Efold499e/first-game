@@ -1,0 +1,41 @@
+{
+  "source_manifest": "output\\protagonist-3d\\raw_toy_test\\raw_manifest.json",
+  "cells": [
+    {
+      "cell": 0,
+      "action": "walk",
+      "direction": "left",
+      "index": 0,
+      "source_frame": 1.0,
+      "seconds": 0.25,
+      "file": "walk/left/000.png"
+    },
+    {
+      "cell": 1,
+      "action": "walk",
+      "direction": "left",
+      "index": 1,
+      "source_frame": 7.0,
+      "seconds": 0.25,
+      "file": "walk/left/001.png"
+    },
+    {
+      "cell": 2,
+      "action": "walk",
+      "direction": "left",
+      "index": 2,
+      "source_frame": 13.0,
+      "seconds": 0.25,
+      "file": "walk/left/002.png"
+    },
+    {
+      "cell": 3,
+      "action": "walk",
+      "direction": "left",
+      "index": 3,
+      "source_frame": 19.0,
+      "seconds": 0.25,
+      "file": "walk/left/003.png"
+    }
+  ]
+}
