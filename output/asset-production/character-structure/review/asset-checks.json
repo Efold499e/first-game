@@ -1,0 +1,249 @@
+{
+  "checked_png_bounds_and_hash": {
+    "controls/walk-E/00.png": [
+      199,
+      156,
+      337,
+      417
+    ],
+    "controls/walk-E/01.png": [
+      196,
+      156,
+      330,
+      417
+    ],
+    "controls/walk-E/02.png": [
+      189,
+      156,
+      322,
+      417
+    ],
+    "controls/walk-E/03.png": [
+      184,
+      155,
+      315,
+      416
+    ],
+    "controls/walk-E/04.png": [
+      187,
+      155,
+      308,
+      415
+    ],
+    "controls/walk-E/05.png": [
+      197,
+      154,
+      301,
+      412
+    ],
+    "controls/walk-E/06.png": [
+      199,
+      154,
+      302,
+      409
+    ],
+    "controls/walk-E/07.png": [
+      199,
+      154,
+      303,
+      405
+    ],
+    "controls/walk-E/08.png": [
+      199,
+      155,
+      307,
+      404
+    ],
+    "controls/walk-E/09.png": [
+      199,
+      155,
+      320,
+      406
+    ],
+    "controls/walk-E/10.png": [
+      199,
+      156,
+      333,
+      411
+    ],
+    "controls/walk-E/11.png": [
+      199,
+      156,
+      339,
+      415
+    ],
+    "controls/walk-E/12.png": [
+      199,
+      156,
+      337,
+      417
+    ],
+    "controls/walk-E/13.png": [
+      196,
+      156,
+      330,
+      417
+    ],
+    "controls/walk-E/14.png": [
+      189,
+      156,
+      322,
+      417
+    ],
+    "controls/walk-E/15.png": [
+      184,
+      155,
+      315,
+      417
+    ],
+    "controls/walk-E/16.png": [
+      187,
+      155,
+      308,
+      417
+    ],
+    "controls/walk-E/17.png": [
+      197,
+      154,
+      301,
+      417
+    ],
+    "controls/walk-E/18.png": [
+      199,
+      154,
+      302,
+      417
+    ],
+    "controls/walk-E/19.png": [
+      199,
+      154,
+      303,
+      417
+    ],
+    "controls/walk-E/20.png": [
+      199,
+      155,
+      307,
+      417
+    ],
+    "controls/walk-E/21.png": [
+      199,
+      155,
+      320,
+      417
+    ],
+    "controls/walk-E/22.png": [
+      199,
+      156,
+      333,
+      417
+    ],
+    "controls/walk-E/23.png": [
+      199,
+      156,
+      339,
+      417
+    ],
+    "controls/stand-E.png": [
+      199,
+      146,
+      298,
+      417
+    ],
+    "controls/stand-front.png": [
+      200,
+      144,
+      314,
+      418
+    ],
+    "controls/stand-front-oblique.png": [
+      205,
+      146,
+      312,
+      421
+    ],
+    "controls/stand-W.png": [
+      214,
+      141,
+      313,
+      417
+    ],
+    "controls/ride-0/character.png": [
+      196,
+      139,
+      386,
+      390
+    ],
+    "controls/ride-0/bike.png": [
+      81,
+      215,
+      430,
+      402
+    ],
+    "controls/ride-0/composite.png": [
+      81,
+      139,
+      430,
+      402
+    ],
+    "controls/ride-0/character-visible.png": [
+      196,
+      139,
+      386,
+      390
+    ],
+    "controls/ride-0/bike-visible.png": [
+      81,
+      223,
+      430,
+      402
+    ],
+    "controls/ride-1/character.png": [
+      197,
+      139,
+      386,
+      345
+    ],
+    "controls/ride-1/bike.png": [
+      81,
+      215,
+      430,
+      402
+    ],
+    "controls/ride-1/composite.png": [
+      81,
+      139,
+      430,
+      402
+    ],
+    "controls/ride-1/character-visible.png": [
+      202,
+      139,
+      386,
+      345
+    ],
+    "controls/ride-1/bike-visible.png": [
+      81,
+      223,
+      430,
+      402
+    ]
+  },
+  "occlusion": [
+    {
+      "phase_radians": 0.0,
+      "opaque_rider_pixels_occluded_by_bike": 304,
+      "opaque_bike_pixels_occluded_by_rider": 4083,
+      "front_overlap_file": "controls/ride-0/bike-in-front-of-character.png",
+      "front_overlap_sha256": "bdb9d69171a0c7620d0ce437efa28b4e3d9ee07476f281d7bac25bc9c11a06cb"
+    },
+    {
+      "phase_radians": 3.14159265358979,
+      "opaque_rider_pixels_occluded_by_bike": 443,
+      "opaque_bike_pixels_occluded_by_rider": 3329,
+      "front_overlap_file": "controls/ride-1/bike-in-front-of-character.png",
+      "front_overlap_sha256": "9a1a1bf3cda699a7455140335f92633d0e0eb5d2c56a968dbb85bb148192fa55"
+    }
+  ],
+  "engine_walk_captured_frames": 79
+}

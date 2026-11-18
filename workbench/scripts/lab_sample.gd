@@ -51,8 +51,10 @@ func _ready() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--sample="):
 			select_sample(argument.get_slice("=",1))
-	if "--g01-preview" in OS.get_cmdline_user_args():
-		var preview: Node3D = load("res://scripts/g01_preview.gd").new()
+	var args: PackedStringArray = OS.get_cmdline_user_args()
+	if "--g01-preview" in args or "--structure-preview" in args:
+		var path: String = "res://scripts/character_structure_preview.gd" if "--structure-preview" in args else "res://scripts/g01_preview.gd"
+		var preview: Node3D = load(path).new()
 		preview.name = "G01Preview"
 		preview.scene = self
 		add_child(preview)
