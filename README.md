@@ -4,7 +4,7 @@
 
 新样板：[workbench/](workbench/README.md)，双击 [launch-workbench.cmd](launch-workbench.cmd) 正常进入，或 [launch-interaction-samples.cmd](launch-interaction-samples.cmd) 检查座椅、自行车、电梯交互。当前为几何体与固定骨长诊断人物，已有交互动作，正式厚涂美术未制作。当前功能与证据见 [功能小样验收-v4](docs/workbench/功能小样验收-v4.md)，布局见 v2，素材约束见 v3。
 
-实机参考：[方向与实机参考](docs/workbench/方向与实机参考.md)。`game/` 仍是旧 demo。新对话先读 [HANDOFF.md](HANDOFF.md)。
+实机参考见 [方向与实机参考](docs/workbench/方向与实机参考.md)。`game/` 是旧 demo。新对话先读 [当前交接](HANDOFF.md) 和 [项目意图与验收](docs/workbench/项目意图与验收.md)。
 
 以下是旧剧情项目的历史说明。
 
