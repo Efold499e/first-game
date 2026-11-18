@@ -51,6 +51,11 @@ func _ready() -> void:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--sample="):
 			select_sample(argument.get_slice("=",1))
+	if "--g01-preview" in OS.get_cmdline_user_args():
+		var preview: Node3D = load("res://scripts/g01_preview.gd").new()
+		preview.name = "G01Preview"
+		preview.scene = self
+		add_child(preview)
 
 func _setup_inputs() -> void:
 	var bindings: Dictionary = {"move_left":[KEY_A, KEY_LEFT], "move_right":[KEY_D, KEY_RIGHT], "move_up":[KEY_W, KEY_UP], "move_down":[KEY_S, KEY_DOWN], "run":[KEY_SHIFT], "interact":[KEY_E], "reset":[KEY_F5], "menu":[KEY_ESCAPE], "colliders":[KEY_F1],"sample_bench":[KEY_F6],"sample_bike":[KEY_F7],"sample_lift":[KEY_F8]}
