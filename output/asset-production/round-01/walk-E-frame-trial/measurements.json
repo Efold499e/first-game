@@ -1,0 +1,75 @@
+{
+  "source_frame_indices": [
+    8,
+    9,
+    10
+  ],
+  "source_seconds": [
+    0.3333333333333333,
+    0.375,
+    0.4166666666666667
+  ],
+  "source_heel_x_512": [
+    234,
+    226,
+    219
+  ],
+  "source_left_ankle_x_512": [
+    245.0925750732422,
+    237.77830505371094,
+    230.46401977539062
+  ],
+  "source_near_minus_far_sole_y_512": [
+    7,
+    8,
+    12
+  ],
+  "comparison": {
+    "attempt-01": {
+      "raw_sha256": "e7e0eade5d6e9325d47df8d6ce11bba0cf6fd3ba1e673d0eeb339af5fe90485e",
+      "raw_size": [
+        2172,
+        724
+      ],
+      "nonzero_alpha_pixels": 387330,
+      "very_faint_alpha_pixels_1_to_15": 68955,
+      "uniform_scale": 0.39487179487179486,
+      "raw_board_pose_pitch": 634.1311808965214,
+      "far_heel_x_512": [
+        229.415539665504,
+        211.1996374653392,
+        198.51194039337943
+      ],
+      "near_minus_far_sole_y_512": [
+        -3.158974358974359,
+        2.3692307692307693,
+        6.712820512820513
+      ],
+      "normal_pixels_per_control_pixel": 0.14266304347826086,
+      "plant_heel_net_drift_08_to_10_in_normal_px": -2.268855874419947
+    },
+    "attempt-02": {
+      "raw_sha256": "e1fde5c25b836786a3162c53907900a9e743867709409bee23de296dbbb35614",
+      "raw_size": [
+        2172,
+        724
+      ],
+      "nonzero_alpha_pixels": 384728,
+      "very_faint_alpha_pixels_1_to_15": 54137,
+      "uniform_scale": 0.39086294416243655,
+      "raw_board_pose_pitch": 639.0941201141321,
+      "far_heel_x_512": [
+        221.2922236959188,
+        210.31127319445596,
+        197.7668709163435
+      ],
+      "near_minus_far_sole_y_512": [
+        -7.817258883248731,
+        -0.39086294416243655,
+        4.690355329949239
+      ],
+      "normal_pixels_per_control_pixel": 0.14266304347826086,
+      "plant_heel_net_drift_08_to_10_in_normal_px": -1.2162527742600653
+    }
+  }
+}
