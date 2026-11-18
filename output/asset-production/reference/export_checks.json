@@ -1,0 +1,92 @@
+{
+	"checks": [
+		{
+			"detail": "",
+			"name": "exterior-normal_saved",
+			"passed": true
+		},
+		{
+			"detail": "(960, 600)",
+			"name": "exterior-normal_pixel_dimensions",
+			"passed": true
+		},
+		{
+			"detail": "sample_colors=30",
+			"name": "exterior-normal_nonblank",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "bench_reached_seated",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "bench-seated-inspection_saved",
+			"passed": true
+		},
+		{
+			"detail": "(960, 600)",
+			"name": "bench-seated-inspection_pixel_dimensions",
+			"passed": true
+		},
+		{
+			"detail": "sample_colors=44",
+			"name": "bench-seated-inspection_nonblank",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "bike_reached_riding",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "bike-mounted-inspection_saved",
+			"passed": true
+		},
+		{
+			"detail": "(960, 600)",
+			"name": "bike-mounted-inspection_pixel_dimensions",
+			"passed": true
+		},
+		{
+			"detail": "sample_colors=57",
+			"name": "bike-mounted-inspection_nonblank",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "lift_button_contact_phase",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "lift-button-inspection_saved",
+			"passed": true
+		},
+		{
+			"detail": "(960, 600)",
+			"name": "lift-button-inspection_pixel_dimensions",
+			"passed": true
+		},
+		{
+			"detail": "sample_colors=56",
+			"name": "lift-button-inspection_nonblank",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "scene_geometry_json_decodes",
+			"passed": true
+		},
+		{
+			"detail": "",
+			"name": "four_reference_images",
+			"passed": true
+		}
+	],
+	"classification": "diagnostic_geometry_not_final_character_or_art",
+	"failed": 0,
+	"scope": "Render export structure and reached diagnostic poses only; not final character/style/animation acceptance."
+}

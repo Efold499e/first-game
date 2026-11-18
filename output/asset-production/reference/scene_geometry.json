@@ -1,0 +1,4737 @@
+{
+	"classification": "diagnostic_geometry_not_final_character_or_art",
+	"coordinate_system": {
+		"site_depth": "-world_z",
+		"unit": "shared_scene_unit_not_claimed_real_survey_meter",
+		"x": "right",
+		"y": "up",
+		"z": "toward_road"
+	},
+	"engine": "4.7.2-stable (official)",
+	"exporter_version": "lab-reference-v1",
+	"limitations": [
+		"All geometry, colors and articulated actor are diagnostic placeholders, not final character, proportions, costume or painted art.",
+		"Do not treat the stick figure as an approved character master.",
+		"Different camera profiles use different orthographic sizes; use world coordinates and the per-shot camera projection to compare dimensions.",
+		"These PNGs are clean rendered structural references, not transparent sprites, depth maps, semantic masks or finished animation.",
+		"The normal exterior keeps current cutaway/simplified building geometry; it is not a surveyed real building.",
+		"This export does not call image generation or consume generation credits."
+	],
+	"normal_camera": {
+		"orthographic_size": 23.0,
+		"profile_id": "main-normal-v1",
+		"transform": {
+			"basis_columns": [
+				[
+					1.0,
+					0.0,
+					0.0
+				],
+				[
+					0.0,
+					0.772726237773895,
+					-0.634739398956299
+				],
+				[
+					0.0,
+					0.634739398956299,
+					0.772726237773895
+				]
+			],
+			"origin": [
+				15.5,
+				23.0,
+				19.0
+			]
+		}
+	},
+	"render": {
+		"background": "opaque_current_diagnostic_scene",
+		"hud_hidden": true,
+		"pixels": [
+			960,
+			600
+		],
+		"scene_labels_hidden": true
+	},
+	"scene_geometry": {
+		"bench": {
+			"anchors": {
+				"approach": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.0,
+						0.0149999931454659,
+						0.960000038146973
+					],
+					"node_path": "/root/LabSample/InteractiveBench/SeatApproach",
+					"pixel": [
+						206.086944580078,
+						377.752593994141
+					],
+					"world": [
+						5.0,
+						0.134999990463257,
+						-4.1399998664856
+					]
+				},
+				"foot_left": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						-0.139999866485596,
+						0.0249999985098839,
+						0.449999809265137
+					],
+					"node_path": "/root/LabSample/InteractiveBench/SeatedFootLeft",
+					"pixel": [
+						202.434799194336,
+						369.106231689453
+					],
+					"world": [
+						4.8600001335144,
+						0.144999995827675,
+						-4.65000009536743
+					]
+				},
+				"foot_right": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.139999866485596,
+						0.0249999985098839,
+						0.449999809265137
+					],
+					"node_path": "/root/LabSample/InteractiveBench/SeatedFootRight",
+					"pixel": [
+						209.739105224609,
+						369.106231689453
+					],
+					"world": [
+						5.1399998664856,
+						0.144999995827675,
+						-4.65000009536743
+					]
+				},
+				"pelvis": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.0,
+						0.589999973773956,
+						0.0
+					],
+					"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+					"pixel": [
+						206.086944580078,
+						350.265594482422
+					],
+					"world": [
+						5.0,
+						0.709999978542328,
+						-5.09999990463257
+					]
+				},
+				"seat": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.0,
+						0.589999973773956,
+						0.0
+					],
+					"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+					"pixel": [
+						206.086944580078,
+						350.265594482422
+					],
+					"world": [
+						5.0,
+						0.709999978542328,
+						-5.09999990463257
+					]
+				},
+				"seat_surface": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.0,
+						0.5,
+						0.0
+					],
+					"node_path": "/root/LabSample/InteractiveBench/SeatSurface",
+					"pixel": [
+						206.086944580078,
+						352.079833984375
+					],
+					"world": [
+						5.0,
+						0.620000004768372,
+						-5.09999990463257
+					]
+				},
+				"stand_exit": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.0,
+						0.0149999931454659,
+						0.960000038146973
+					],
+					"node_path": "/root/LabSample/InteractiveBench/StandExit",
+					"pixel": [
+						206.086944580078,
+						377.752593994141
+					],
+					"world": [
+						5.0,
+						0.134999990463257,
+						-4.1399998664856
+					]
+				},
+				"stand_exit_left": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						-0.849999904632568,
+						0.0149999931454659,
+						0.960000038146973
+					],
+					"node_path": "/root/LabSample/InteractiveBench/StandExitLeft",
+					"pixel": [
+						183.913024902344,
+						377.752593994141
+					],
+					"world": [
+						4.15000009536743,
+						0.134999990463257,
+						-4.1399998664856
+					]
+				},
+				"stand_exit_right": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.849999904632568,
+						0.0149999931454659,
+						0.960000038146973
+					],
+					"node_path": "/root/LabSample/InteractiveBench/StandExitRight",
+					"pixel": [
+						228.260879516602,
+						377.752593994141
+					],
+					"world": [
+						5.84999990463257,
+						0.134999990463257,
+						-4.1399998664856
+					]
+				}
+			},
+			"classification": "diagnostic_geometry_not_final_character_or_art",
+			"dimensions": [
+				3.40000009536743,
+				1.0900000333786,
+				0.584999978542328
+			],
+			"metadata": {
+				"bounds_max": [
+					1.70000004768372,
+					1.0900000333786,
+					0.275000005960464
+				],
+				"bounds_min": [
+					-1.70000004768372,
+					0.0,
+					-0.310000002384186
+				],
+				"forward_axis": "+Z",
+				"origin": "sidewalk_contact_point",
+				"pelvis_above_seat_surface": 0.09,
+				"purpose": "diagnostic_geometry_not_final_art",
+				"seat_surface_above_origin": 0.5,
+				"world_units_per_character_height": 1.6
+			},
+			"transform": {
+				"basis_columns": [
+					[
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0
+					]
+				],
+				"origin": [
+					5.0,
+					0.119999997317791,
+					-5.09999990463257
+				]
+			}
+		},
+		"bicycle": {
+			"anchors": {
+				"approach": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.899999618530273,
+						0.0149999931454659,
+						-0.0999999046325684
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeApproach",
+					"pixel": [
+						487.826080322266,
+						327.083801269531
+					],
+					"world": [
+						15.7999992370605,
+						0.134999990463257,
+						-7.19999980926514
+					]
+				},
+				"exit_left": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						-0.899999618530273,
+						0.0149999931454659,
+						-0.0999999046325684
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitLeft",
+					"pixel": [
+						440.869567871094,
+						327.083801269531
+					],
+					"world": [
+						14.0,
+						0.134999990463257,
+						-7.19999980926514
+					]
+				},
+				"exit_right": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.899999618530273,
+						0.0149999931454659,
+						-0.0999999046325684
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitRight",
+					"pixel": [
+						487.826080322266,
+						327.083801269531
+					],
+					"world": [
+						15.7999992370605,
+						0.134999990463257,
+						-7.19999980926514
+					]
+				},
+				"grip_left": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						-0.239999771118164,
+						1.05999994277954,
+						0.650000095367432
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripLeft",
+					"pixel": [
+						458.086944580078,
+						318.437438964844
+					],
+					"world": [
+						14.6599998474121,
+						1.17999994754791,
+						-6.44999980926514
+					]
+				},
+				"grip_right": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.239999771118164,
+						1.05999994277954,
+						0.650000095367432
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripRight",
+					"pixel": [
+						470.608673095703,
+						318.437438964844
+					],
+					"world": [
+						15.1399993896484,
+						1.17999994754791,
+						-6.44999980926514
+					]
+				},
+				"mount_left": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						-0.899999618530273,
+						0.0149999931454659,
+						-0.0999999046325684
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountLeft",
+					"pixel": [
+						440.869567871094,
+						327.083801269531
+					],
+					"world": [
+						14.0,
+						0.134999990463257,
+						-7.19999980926514
+					]
+				},
+				"mount_right": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.899999618530273,
+						0.0149999931454659,
+						-0.0999999046325684
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountRight",
+					"pixel": [
+						487.826080322266,
+						327.083801269531
+					],
+					"world": [
+						15.7999992370605,
+						0.134999990463257,
+						-7.19999980926514
+					]
+				},
+				"pedal_left": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						-0.199999809265137,
+						0.270000010728836,
+						-0.0199999809265137
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalLeft",
+					"pixel": [
+						459.130432128906,
+						323.268218994141
+					],
+					"world": [
+						14.6999998092651,
+						0.390000015497208,
+						-7.11999988555908
+					]
+				},
+				"pedal_right": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.199999809265137,
+						0.590000033378601,
+						-0.0199999809265137
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalRight",
+					"pixel": [
+						469.565216064453,
+						316.817626953125
+					],
+					"world": [
+						15.0999994277954,
+						0.710000038146973,
+						-7.11999988555908
+					]
+				},
+				"saddle": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.0,
+						1.0,
+						-0.199999809265137
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddlePelvis",
+					"pixel": [
+						464.347808837891,
+						305.572265625
+					],
+					"world": [
+						14.8999996185303,
+						1.12000000476837,
+						-7.29999971389771
+					]
+				},
+				"saddle_surface": {
+					"in_front_of_camera": true,
+					"local_to_prop_root": [
+						0.0,
+						0.964999914169312,
+						-0.199999809265137
+					],
+					"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddleSurface",
+					"pixel": [
+						464.347808837891,
+						306.27783203125
+					],
+					"world": [
+						14.8999996185303,
+						1.08499991893768,
+						-7.29999971389771
+					]
+				}
+			},
+			"classification": "diagnostic_geometry_not_final_character_or_art",
+			"collision_offset": [
+				0.0,
+				0.560000002384186,
+				0.0
+			],
+			"collision_size": [
+				0.479999989271164,
+				1.12000000476837,
+				1.89999997615814
+			],
+			"dimensions": [
+				0.579999983310699,
+				1.10000002384186,
+				1.89999997615814
+			],
+			"metadata": {
+				"axle_axis": "X",
+				"crank_radius": 0.16,
+				"forward_axis": "+Z",
+				"origin": "wheel_contact_plane",
+				"pelvis_above_saddle_surface": 0.035,
+				"phase_units": "radians",
+				"purpose": "diagnostic_geometry_not_final_art",
+				"saddle_surface_above_origin": 0.965,
+				"wheel_radius": 0.3,
+				"wheelbase": 1.3
+			},
+			"transform": {
+				"basis_columns": [
+					[
+						1.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						1.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						1.0
+					]
+				],
+				"origin": [
+					14.8999996185303,
+					0.119999997317791,
+					-7.09999990463257
+				]
+			}
+		},
+		"doors": {
+			"右入口门": {
+				"classification": "diagnostic_geometry_not_final_character_or_art",
+				"fraction_open": 0.0,
+				"interaction_anchor": {
+					"in_front_of_camera": true,
+					"pixel": [
+						777.391296386719,
+						292.743103027344
+					],
+					"world": [
+						26.8999996185303,
+						0.360000014305115,
+						-9.0
+					]
+				},
+				"mechanism": "hinged_leaf",
+				"opening_width": 1.8,
+				"panel_height": 2.15,
+				"panel_thickness": 0.1,
+				"panels": [
+					{
+						"collision_size": [
+							1.79999995231628,
+							2.15000009536743,
+							0.100000001490116
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								26.0,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					}
+				],
+				"transform": {
+					"basis_columns": [
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"origin": [
+						26.0,
+						0.360000014305115,
+						-9.0
+					]
+				}
+			},
+			"左入口门": {
+				"classification": "diagnostic_geometry_not_final_character_or_art",
+				"fraction_open": 0.0,
+				"interaction_anchor": {
+					"in_front_of_camera": true,
+					"pixel": [
+						511.304382324219,
+						292.743103027344
+					],
+					"world": [
+						16.7000007629395,
+						0.360000014305115,
+						-9.0
+					]
+				},
+				"mechanism": "hinged_leaf",
+				"opening_width": 1.8,
+				"panel_height": 2.15,
+				"panel_thickness": 0.1,
+				"panels": [
+					{
+						"collision_size": [
+							1.79999995231628,
+							2.15000009536743,
+							0.100000001490116
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								15.8000001907349,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					}
+				],
+				"transform": {
+					"basis_columns": [
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"origin": [
+						15.8000001907349,
+						0.360000014305115,
+						-9.0
+					]
+				}
+			},
+			"电梯门": {
+				"classification": "diagnostic_geometry_not_final_character_or_art",
+				"fraction_open": 0.0,
+				"interaction_anchor": {
+					"in_front_of_camera": true,
+					"pixel": [
+						615.652221679688,
+						256.314575195313
+					],
+					"world": [
+						20.7000007629395,
+						0.360000014305115,
+						-11.1999998092651
+					]
+				},
+				"mechanism": "sliding_pair",
+				"opening_width": 1.6,
+				"panel_height": 2.15,
+				"panel_thickness": 0.1,
+				"panels": [
+					{
+						"collision_size": [
+							0.800000011920929,
+							2.15000009536743,
+							0.100000001490116
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								20.3000011444092,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						}
+					},
+					{
+						"collision_size": [
+							0.800000011920929,
+							2.15000009536743,
+							0.100000001490116
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								21.1000003814697,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						}
+					}
+				],
+				"transform": {
+					"basis_columns": [
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							1.0,
+							0.0
+						],
+						[
+							0.0,
+							0.0,
+							1.0
+						]
+					],
+					"origin": [
+						20.7000007629395,
+						0.360000014305115,
+						-11.1999998092651
+					]
+				}
+			}
+		},
+		"lift_button": {
+			"in_front_of_camera": true,
+			"pixel": [
+				640.434753417969,
+				233.175964355469
+			],
+			"world": [
+				21.6499996185303,
+				1.36000001430511,
+				-11.3800001144409
+			]
+		}
+	},
+	"schema_version": 1,
+	"shots": [
+		{
+			"actor_included": false,
+			"actor_reference_status": "diagnostic_articulated_stick_figure_not_approved_character_master",
+			"camera": {
+				"compatibility_note": "Only main-normal-v1 matches the ordinary layout camera. Inspection profiles have independent recorded orientations and orthographic sizes; do not compare raw pixel dimensions across profiles.",
+				"far": 4000.0,
+				"focus_world": [
+					15.5,
+					0.0,
+					-9.0
+				],
+				"keep_aspect_enum": 1,
+				"near": 0.0500000007450581,
+				"profile_id": "main-normal-v1",
+				"projected_world_unit_vectors_px": {
+					"x": [
+						26.0869445800781,
+						0.0
+					],
+					"y": [
+						0.0,
+						-20.1580810546875
+					],
+					"z": [
+						0.0,
+						16.5584106445313
+					]
+				},
+				"projection": "orthographic",
+				"projection_enum": 1,
+				"projection_matrix_columns": [
+					[
+						0.0543478280305862,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0869565233588219,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-0.000500006251968443,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-1.00002503395081,
+						1.0
+					]
+				],
+				"rotation_radians": [
+					-0.68767124414444,
+					0.0,
+					0.0
+				],
+				"size_world_units": 23.0,
+				"transform": {
+					"basis_columns": [
+						[
+							1.0,
+							0.0,
+							0.0
+						],
+						[
+							0.0,
+							0.772726237773895,
+							-0.634739398956299
+						],
+						[
+							0.0,
+							0.634739398956299,
+							0.772726237773895
+						]
+					],
+					"origin": [
+						15.5,
+						23.0,
+						19.0
+					]
+				},
+				"viewport_pixels": [
+					960,
+					600
+				]
+			},
+			"classification": "diagnostic_geometry_not_final_character_or_art",
+			"file": "exterior-normal.png",
+			"interaction_state": "walking",
+			"observed_diagnostic_joints": {},
+			"phase": 0.0,
+			"setup": "Explicit test-only scene/position setup; interaction pose reached by injected E, not a claim of human playtesting.",
+			"sha256": "714aa6821cee8c6bbc33b411f2319a837641d4461282b6bb4c82e4b874f9f21a",
+			"source_geometry": {
+				"bench": {
+					"anchors": {
+						"approach": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatApproach",
+							"pixel": [
+								206.086944580078,
+								377.752593994141
+							],
+							"world": [
+								5.0,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"foot_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.139999866485596,
+								0.0249999985098839,
+								0.449999809265137
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatedFootLeft",
+							"pixel": [
+								202.434799194336,
+								369.106231689453
+							],
+							"world": [
+								4.8600001335144,
+								0.144999995827675,
+								-4.65000009536743
+							]
+						},
+						"foot_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.139999866485596,
+								0.0249999985098839,
+								0.449999809265137
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatedFootRight",
+							"pixel": [
+								209.739105224609,
+								369.106231689453
+							],
+							"world": [
+								5.1399998664856,
+								0.144999995827675,
+								-4.65000009536743
+							]
+						},
+						"pelvis": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.589999973773956,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+							"pixel": [
+								206.086944580078,
+								350.265594482422
+							],
+							"world": [
+								5.0,
+								0.709999978542328,
+								-5.09999990463257
+							]
+						},
+						"seat": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.589999973773956,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+							"pixel": [
+								206.086944580078,
+								350.265594482422
+							],
+							"world": [
+								5.0,
+								0.709999978542328,
+								-5.09999990463257
+							]
+						},
+						"seat_surface": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.5,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatSurface",
+							"pixel": [
+								206.086944580078,
+								352.079833984375
+							],
+							"world": [
+								5.0,
+								0.620000004768372,
+								-5.09999990463257
+							]
+						},
+						"stand_exit": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExit",
+							"pixel": [
+								206.086944580078,
+								377.752593994141
+							],
+							"world": [
+								5.0,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"stand_exit_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.849999904632568,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExitLeft",
+							"pixel": [
+								183.913024902344,
+								377.752593994141
+							],
+							"world": [
+								4.15000009536743,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"stand_exit_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.849999904632568,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExitRight",
+							"pixel": [
+								228.260879516602,
+								377.752593994141
+							],
+							"world": [
+								5.84999990463257,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						}
+					},
+					"classification": "diagnostic_geometry_not_final_character_or_art",
+					"dimensions": [
+						3.40000009536743,
+						1.0900000333786,
+						0.584999978542328
+					],
+					"metadata": {
+						"bounds_max": [
+							1.70000004768372,
+							1.0900000333786,
+							0.275000005960464
+						],
+						"bounds_min": [
+							-1.70000004768372,
+							0.0,
+							-0.310000002384186
+						],
+						"forward_axis": "+Z",
+						"origin": "sidewalk_contact_point",
+						"pelvis_above_seat_surface": 0.09,
+						"purpose": "diagnostic_geometry_not_final_art",
+						"seat_surface_above_origin": 0.5,
+						"world_units_per_character_height": 1.6
+					},
+					"transform": {
+						"basis_columns": [
+							[
+								1.0,
+								0.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								0.0,
+								1.0
+							]
+						],
+						"origin": [
+							5.0,
+							0.119999997317791,
+							-5.09999990463257
+						]
+					}
+				},
+				"bicycle": {
+					"anchors": {
+						"approach": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeApproach",
+							"pixel": [
+								487.826080322266,
+								327.083801269531
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"exit_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitLeft",
+							"pixel": [
+								440.869567871094,
+								327.083801269531
+							],
+							"world": [
+								14.0,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"exit_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitRight",
+							"pixel": [
+								487.826080322266,
+								327.083801269531
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"grip_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.239999771118164,
+								1.05999994277954,
+								0.650000095367432
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripLeft",
+							"pixel": [
+								458.086944580078,
+								318.437438964844
+							],
+							"world": [
+								14.6599998474121,
+								1.17999994754791,
+								-6.44999980926514
+							]
+						},
+						"grip_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.239999771118164,
+								1.05999994277954,
+								0.650000095367432
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripRight",
+							"pixel": [
+								470.608673095703,
+								318.437438964844
+							],
+							"world": [
+								15.1399993896484,
+								1.17999994754791,
+								-6.44999980926514
+							]
+						},
+						"mount_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountLeft",
+							"pixel": [
+								440.869567871094,
+								327.083801269531
+							],
+							"world": [
+								14.0,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"mount_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountRight",
+							"pixel": [
+								487.826080322266,
+								327.083801269531
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"pedal_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.199999809265137,
+								0.270000010728836,
+								-0.0199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalLeft",
+							"pixel": [
+								459.130432128906,
+								323.268218994141
+							],
+							"world": [
+								14.6999998092651,
+								0.390000015497208,
+								-7.11999988555908
+							]
+						},
+						"pedal_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.199999809265137,
+								0.590000033378601,
+								-0.0199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalRight",
+							"pixel": [
+								469.565216064453,
+								316.817626953125
+							],
+							"world": [
+								15.0999994277954,
+								0.710000038146973,
+								-7.11999988555908
+							]
+						},
+						"saddle": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								1.0,
+								-0.199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddlePelvis",
+							"pixel": [
+								464.347808837891,
+								305.572265625
+							],
+							"world": [
+								14.8999996185303,
+								1.12000000476837,
+								-7.29999971389771
+							]
+						},
+						"saddle_surface": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.964999914169312,
+								-0.199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddleSurface",
+							"pixel": [
+								464.347808837891,
+								306.27783203125
+							],
+							"world": [
+								14.8999996185303,
+								1.08499991893768,
+								-7.29999971389771
+							]
+						}
+					},
+					"classification": "diagnostic_geometry_not_final_character_or_art",
+					"collision_offset": [
+						0.0,
+						0.560000002384186,
+						0.0
+					],
+					"collision_size": [
+						0.479999989271164,
+						1.12000000476837,
+						1.89999997615814
+					],
+					"dimensions": [
+						0.579999983310699,
+						1.10000002384186,
+						1.89999997615814
+					],
+					"metadata": {
+						"axle_axis": "X",
+						"crank_radius": 0.16,
+						"forward_axis": "+Z",
+						"origin": "wheel_contact_plane",
+						"pelvis_above_saddle_surface": 0.035,
+						"phase_units": "radians",
+						"purpose": "diagnostic_geometry_not_final_art",
+						"saddle_surface_above_origin": 0.965,
+						"wheel_radius": 0.3,
+						"wheelbase": 1.3
+					},
+					"transform": {
+						"basis_columns": [
+							[
+								1.0,
+								0.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								0.0,
+								1.0
+							]
+						],
+						"origin": [
+							14.8999996185303,
+							0.119999997317791,
+							-7.09999990463257
+						]
+					}
+				},
+				"doors": {
+					"右入口门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								777.391296386719,
+								292.743103027344
+							],
+							"world": [
+								26.8999996185303,
+								0.360000014305115,
+								-9.0
+							]
+						},
+						"mechanism": "hinged_leaf",
+						"opening_width": 1.8,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									1.79999995231628,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										26.0,
+										0.360000014305115,
+										-9.0
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								26.0,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					},
+					"左入口门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								511.304382324219,
+								292.743103027344
+							],
+							"world": [
+								16.7000007629395,
+								0.360000014305115,
+								-9.0
+							]
+						},
+						"mechanism": "hinged_leaf",
+						"opening_width": 1.8,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									1.79999995231628,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										15.8000001907349,
+										0.360000014305115,
+										-9.0
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								15.8000001907349,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					},
+					"电梯门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								615.652221679688,
+								256.314575195313
+							],
+							"world": [
+								20.7000007629395,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						},
+						"mechanism": "sliding_pair",
+						"opening_width": 1.6,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									0.800000011920929,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										20.3000011444092,
+										0.360000014305115,
+										-11.1999998092651
+									]
+								}
+							},
+							{
+								"collision_size": [
+									0.800000011920929,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										21.1000003814697,
+										0.360000014305115,
+										-11.1999998092651
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								20.7000007629395,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						}
+					}
+				},
+				"lift_button": {
+					"in_front_of_camera": true,
+					"pixel": [
+						640.434753417969,
+						233.175964355469
+					],
+					"world": [
+						21.6499996185303,
+						1.36000001430511,
+						-11.3800001144409
+					]
+				}
+			}
+		},
+		{
+			"actor_included": true,
+			"actor_reference_status": "diagnostic_articulated_stick_figure_not_approved_character_master",
+			"camera": {
+				"compatibility_note": "Only main-normal-v1 matches the ordinary layout camera. Inspection profiles have independent recorded orientations and orthographic sizes; do not compare raw pixel dimensions across profiles.",
+				"far": 4000.0,
+				"focus_world": [
+					5.0,
+					0.850000023841858,
+					-5.0
+				],
+				"keep_aspect_enum": 1,
+				"near": 0.0500000007450581,
+				"profile_id": "inspection-oblique-bench-v1",
+				"projected_world_unit_vectors_px": {
+					"x": [
+						91.016845703125,
+						40.4524230957031
+					],
+					"y": [
+						0.0,
+						-85.8583831787109
+					],
+					"z": [
+						-63.730712890625,
+						57.7720642089844
+					]
+				},
+				"projection": "orthographic",
+				"projection_enum": 1,
+				"projection_matrix_columns": [
+					[
+						0.231481477618217,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.370370358228683,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-0.000500006251968443,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-1.00002503395081,
+						1.0
+					]
+				],
+				"rotation_radians": [
+					-0.687671303749084,
+					0.610865235328674,
+					0.0
+				],
+				"size_world_units": 5.40000009536743,
+				"transform": {
+					"basis_columns": [
+						[
+							0.819152057170868,
+							0.0,
+							-0.5735764503479
+						],
+						[
+							-0.364071577787399,
+							0.77272629737854,
+							-0.519948124885559
+						],
+						[
+							0.443217605352402,
+							0.634739458560944,
+							0.632980346679688
+						]
+					],
+					"origin": [
+						11.2050457000732,
+						9.73635196685791,
+						3.86172389984131
+					]
+				},
+				"viewport_pixels": [
+					960,
+					600
+				]
+			},
+			"classification": "diagnostic_geometry_not_final_character_or_art",
+			"file": "bench-seated-inspection.png",
+			"interaction_state": "seated",
+			"observed_diagnostic_joints": {
+				"chest": {
+					"in_front_of_camera": true,
+					"pixel": [
+						485.608520507813,
+						272.608184814453
+					],
+					"world": [
+						5.0,
+						1.10982000827789,
+						-5.08800172805786
+					]
+				},
+				"elbow_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						465.613403320313,
+						289.195068359375
+					],
+					"world": [
+						4.76744794845581,
+						0.794700086116791,
+						-5.10637712478638
+					]
+				},
+				"elbow_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						507.945739746094,
+						308.009704589844
+					],
+					"world": [
+						5.23255205154419,
+						0.794700086116791,
+						-5.10637712478638
+					]
+				},
+				"foot_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						444.951995849609,
+						375.087127685547
+					],
+					"world": [
+						4.8600001335144,
+						0.144999980926514,
+						-4.65000009536743
+					]
+				},
+				"foot_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						470.436645507813,
+						386.413787841797
+					],
+					"world": [
+						5.1399998664856,
+						0.144999980926514,
+						-4.65000009536743
+					]
+				},
+				"hand_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						448.413238525391,
+						305.758911132813
+					],
+					"world": [
+						4.80000019073486,
+						0.829999983310699,
+						-4.78999996185303
+					]
+				},
+				"hand_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						484.819915771484,
+						321.939849853516
+					],
+					"world": [
+						5.19999980926514,
+						0.829999983310699,
+						-4.78999996185303
+					]
+				},
+				"head": {
+					"in_front_of_camera": true,
+					"pixel": [
+						485.608520507813,
+						254.577926635742
+					],
+					"world": [
+						5.0,
+						1.31982004642487,
+						-5.08800172805786
+					]
+				},
+				"hip_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						475.451019287109,
+						301.388702392578
+					],
+					"world": [
+						4.88000011444092,
+						0.709999978542328,
+						-5.09999990463257
+					]
+				},
+				"hip_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						497.295104980469,
+						311.097320556641
+					],
+					"world": [
+						5.11999988555908,
+						0.709999978542328,
+						-5.09999990463257
+					]
+				},
+				"knee_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						449.951690673828,
+						336.665161132813
+					],
+					"world": [
+						4.8747181892395,
+						0.560794353485107,
+						-4.70743179321289
+					]
+				},
+				"knee_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						472.757171630859,
+						346.801086425781
+					],
+					"world": [
+						5.1252818107605,
+						0.560794353485107,
+						-4.70743179321289
+					]
+				},
+				"pelvis": {
+					"in_front_of_camera": true,
+					"pixel": [
+						486.373077392578,
+						306.243011474609
+					],
+					"world": [
+						5.0,
+						0.709999978542328,
+						-5.09999990463257
+					]
+				},
+				"shoulder_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						469.225433349609,
+						265.326782226563
+					],
+					"world": [
+						4.82000017166138,
+						1.10982000827789,
+						-5.08800172805786
+					]
+				},
+				"shoulder_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						501.991516113281,
+						279.889617919922
+					],
+					"world": [
+						5.17999982833862,
+						1.10982000827789,
+						-5.08800172805786
+					]
+				}
+			},
+			"phase": 0.0,
+			"setup": "Explicit test-only scene/position setup; interaction pose reached by injected E, not a claim of human playtesting.",
+			"sha256": "9c6b70c97014b509dbc35131bed3062daf8edd58a10ab259c41f7c83c719e67f",
+			"source_geometry": {
+				"bench": {
+					"anchors": {
+						"approach": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatApproach",
+							"pixel": [
+								425.191650390625,
+								411.07275390625
+							],
+							"world": [
+								5.0,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"foot_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.139999866485596,
+								0.0249999985098839,
+								0.449999809265137
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatedFootLeft",
+							"pixel": [
+								444.951995849609,
+								375.087005615234
+							],
+							"world": [
+								4.8600001335144,
+								0.144999995827675,
+								-4.65000009536743
+							]
+						},
+						"foot_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.139999866485596,
+								0.0249999985098839,
+								0.449999809265137
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatedFootRight",
+							"pixel": [
+								470.436645507813,
+								386.413696289063
+							],
+							"world": [
+								5.1399998664856,
+								0.144999995827675,
+								-4.65000009536743
+							]
+						},
+						"pelvis": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.589999973773956,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+							"pixel": [
+								486.373077392578,
+								306.243011474609
+							],
+							"world": [
+								5.0,
+								0.709999978542328,
+								-5.09999990463257
+							]
+						},
+						"seat": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.589999973773956,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+							"pixel": [
+								486.373077392578,
+								306.243011474609
+							],
+							"world": [
+								5.0,
+								0.709999978542328,
+								-5.09999990463257
+							]
+						},
+						"seat_surface": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.5,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatSurface",
+							"pixel": [
+								486.373077392578,
+								313.970306396484
+							],
+							"world": [
+								5.0,
+								0.620000004768372,
+								-5.09999990463257
+							]
+						},
+						"stand_exit": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExit",
+							"pixel": [
+								425.191650390625,
+								411.07275390625
+							],
+							"world": [
+								5.0,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"stand_exit_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.849999904632568,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExitLeft",
+							"pixel": [
+								347.827270507813,
+								376.688232421875
+							],
+							"world": [
+								4.15000009536743,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"stand_exit_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.849999904632568,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExitRight",
+							"pixel": [
+								502.555999755859,
+								445.457244873047
+							],
+							"world": [
+								5.84999990463257,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						}
+					},
+					"classification": "diagnostic_geometry_not_final_character_or_art",
+					"dimensions": [
+						3.40000009536743,
+						1.0900000333786,
+						0.584999978542328
+					],
+					"metadata": {
+						"bounds_max": [
+							1.70000004768372,
+							1.0900000333786,
+							0.275000005960464
+						],
+						"bounds_min": [
+							-1.70000004768372,
+							0.0,
+							-0.310000002384186
+						],
+						"forward_axis": "+Z",
+						"origin": "sidewalk_contact_point",
+						"pelvis_above_seat_surface": 0.09,
+						"purpose": "diagnostic_geometry_not_final_art",
+						"seat_surface_above_origin": 0.5,
+						"world_units_per_character_height": 1.6
+					},
+					"transform": {
+						"basis_columns": [
+							[
+								1.0,
+								0.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								0.0,
+								1.0
+							]
+						],
+						"origin": [
+							5.0,
+							0.119999997317791,
+							-5.09999990463257
+						]
+					}
+				},
+				"bicycle": {
+					"anchors": {
+						"approach": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeApproach",
+							"pixel": [
+								1603.18994140625,
+								671.17626953125
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"exit_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitLeft",
+							"pixel": [
+								1439.35974121094,
+								598.361999511719
+							],
+							"world": [
+								14.0,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"exit_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitRight",
+							"pixel": [
+								1603.18994140625,
+								671.17626953125
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"grip_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.239999771118164,
+								1.05999994277954,
+								0.650000095367432
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripLeft",
+							"pixel": [
+								1451.63269042969,
+								578.667419433594
+							],
+							"world": [
+								14.6599998474121,
+								1.17999994754791,
+								-6.44999980926514
+							]
+						},
+						"grip_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.239999771118164,
+								1.05999994277954,
+								0.650000095367432
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripRight",
+							"pixel": [
+								1495.32080078125,
+								598.084594726563
+							],
+							"world": [
+								15.1399993896484,
+								1.17999994754791,
+								-6.44999980926514
+							]
+						},
+						"mount_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountLeft",
+							"pixel": [
+								1439.35974121094,
+								598.361999511719
+							],
+							"world": [
+								14.0,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"mount_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountRight",
+							"pixel": [
+								1603.18994140625,
+								671.17626953125
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"pedal_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.199999809265137,
+								0.270000010728836,
+								-0.0199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalLeft",
+							"pixel": [
+								1497.97290039063,
+								609.406494140625
+							],
+							"world": [
+								14.6999998092651,
+								0.390000015497208,
+								-7.11999988555908
+							]
+						},
+						"pedal_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.199999809265137,
+								0.590000033378601,
+								-0.0199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalRight",
+							"pixel": [
+								1534.37976074219,
+								598.112731933594
+							],
+							"world": [
+								15.0999994277954,
+								0.710000038146973,
+								-7.11999988555908
+							]
+						},
+						"saddle": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								1.0,
+								-0.199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddlePelvis",
+							"pixel": [
+								1527.64794921875,
+								544.421325683594
+							],
+							"world": [
+								14.8999996185303,
+								1.12000000476837,
+								-7.29999971389771
+							]
+						},
+						"saddle_surface": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.964999914169312,
+								-0.199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddleSurface",
+							"pixel": [
+								1527.64794921875,
+								547.426452636719
+							],
+							"world": [
+								14.8999996185303,
+								1.08499991893768,
+								-7.29999971389771
+							]
+						}
+					},
+					"classification": "diagnostic_geometry_not_final_character_or_art",
+					"collision_offset": [
+						0.0,
+						0.560000002384186,
+						0.0
+					],
+					"collision_size": [
+						0.479999989271164,
+						1.12000000476837,
+						1.89999997615814
+					],
+					"dimensions": [
+						0.579999983310699,
+						1.10000002384186,
+						1.89999997615814
+					],
+					"metadata": {
+						"axle_axis": "X",
+						"crank_radius": 0.16,
+						"forward_axis": "+Z",
+						"origin": "wheel_contact_plane",
+						"pelvis_above_saddle_surface": 0.035,
+						"phase_units": "radians",
+						"purpose": "diagnostic_geometry_not_final_art",
+						"saddle_surface_above_origin": 0.965,
+						"wheel_radius": 0.3,
+						"wheelbase": 1.3
+					},
+					"transform": {
+						"basis_columns": [
+							[
+								1.0,
+								0.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								0.0,
+								1.0
+							]
+						],
+						"origin": [
+							14.8999996185303,
+							0.119999997317791,
+							-7.09999990463257
+						]
+					}
+				},
+				"doors": {
+					"右入口门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								2728.19287109375,
+								996.890014648438
+							],
+							"world": [
+								26.8999996185303,
+								0.360000014305115,
+								-9.0
+							]
+						},
+						"mechanism": "hinged_leaf",
+						"opening_width": 1.8,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									1.79999995231628,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										26.0,
+										0.360000014305115,
+										-9.0
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								26.0,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					},
+					"左入口门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								1799.82055664063,
+								584.275695800781
+							],
+							"world": [
+								16.7000007629395,
+								0.360000014305115,
+								-9.0
+							]
+						},
+						"mechanism": "hinged_leaf",
+						"opening_width": 1.8,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									1.79999995231628,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										15.8000001907349,
+										0.360000014305115,
+										-9.0
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								15.8000001907349,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					},
+					"电梯门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								2304.095703125,
+								618.986999511719
+							],
+							"world": [
+								20.7000007629395,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						},
+						"mechanism": "sliding_pair",
+						"opening_width": 1.6,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									0.800000011920929,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										20.3000011444092,
+										0.360000014305115,
+										-11.1999998092651
+									]
+								}
+							},
+							{
+								"collision_size": [
+									0.800000011920929,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										21.1000003814697,
+										0.360000014305115,
+										-11.1999998092651
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								20.7000007629395,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						}
+					}
+				},
+				"lift_button": {
+					"in_front_of_camera": true,
+					"pixel": [
+						2402.03344726563,
+						561.159118652344
+					],
+					"world": [
+						21.6499996185303,
+						1.36000001430511,
+						-11.3800001144409
+					]
+				}
+			}
+		},
+		{
+			"actor_included": true,
+			"actor_reference_status": "diagnostic_articulated_stick_figure_not_approved_character_master",
+			"camera": {
+				"compatibility_note": "Only main-normal-v1 matches the ordinary layout camera. Inspection profiles have independent recorded orientations and orthographic sizes; do not compare raw pixel dimensions across profiles.",
+				"far": 4000.0,
+				"focus_world": [
+					14.8999996185303,
+					0.970000028610229,
+					-7.09999990463257
+				],
+				"keep_aspect_enum": 1,
+				"near": 0.0500000007450581,
+				"profile_id": "inspection-oblique-bike-v1",
+				"projected_world_unit_vectors_px": {
+					"x": [
+						66.6666870117188,
+						73.2933654785156
+					],
+					"y": [
+						0.0,
+						-103.030136108398
+					],
+					"z": [
+						-115.470062255859,
+						42.3159790039063
+					]
+				},
+				"projection": "orthographic",
+				"projection_enum": 1,
+				"projection_matrix_columns": [
+					[
+						0.277777761220932,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.444444447755814,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-0.000500006251968443,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-1.00002503395081,
+						1.0
+					]
+				],
+				"rotation_radians": [
+					-0.68767124414444,
+					1.04719758033752,
+					0.0
+				],
+				"size_world_units": 4.5,
+				"transform": {
+					"basis_columns": [
+						[
+							0.499999970197678,
+							0.0,
+							-0.866025447845459
+						],
+						[
+							-0.549700498580933,
+							0.772726237773895,
+							-0.317369669675827
+						],
+						[
+							0.669200599193573,
+							0.634739398956299,
+							0.386363089084625
+						]
+					],
+					"origin": [
+						24.2688083648682,
+						9.85635185241699,
+						-1.69091653823853
+					]
+				},
+				"viewport_pixels": [
+					960,
+					600
+				]
+			},
+			"classification": "diagnostic_geometry_not_final_character_or_art",
+			"file": "bike-mounted-inspection.png",
+			"interaction_state": "riding",
+			"observed_diagnostic_joints": {
+				"chest": {
+					"in_front_of_camera": true,
+					"pixel": [
+						465.52392578125,
+						265.878021240234
+					],
+					"world": [
+						14.8999996185303,
+						1.35267329216003,
+						-6.97463369369507
+					]
+				},
+				"elbow_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						425.220001220703,
+						281.244354248047
+					],
+					"world": [
+						14.6599683761597,
+						1.11921489238739,
+						-6.76417350769043
+					]
+				},
+				"elbow_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						457.224151611328,
+						316.429779052734
+					],
+					"world": [
+						15.1400308609009,
+						1.11921489238739,
+						-6.76417350769043
+					]
+				},
+				"foot_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						468.976104736328,
+						344.252380371094
+					],
+					"world": [
+						14.6999998092651,
+						0.389999985694885,
+						-7.11999988555908
+					]
+				},
+				"foot_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						495.642730712891,
+						340.600128173828
+					],
+					"world": [
+						15.0999994277954,
+						0.710000038146973,
+						-7.11999988555908
+					]
+				},
+				"hand_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						388.944458007813,
+						288.278533935547
+					],
+					"world": [
+						14.6599998474121,
+						1.17999994754791,
+						-6.44999980926514
+					]
+				},
+				"hand_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						420.944427490234,
+						323.459320068359
+					],
+					"world": [
+						15.1399993896484,
+						1.17999994754791,
+						-6.44999980926514
+					]
+				},
+				"head": {
+					"in_front_of_camera": true,
+					"pixel": [
+						465.52392578125,
+						244.241683959961
+					],
+					"world": [
+						14.8999996185303,
+						1.56267333030701,
+						-6.97463369369507
+					]
+				},
+				"hip_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						495.093994140625,
+						267.286987304688
+					],
+					"world": [
+						14.7799997329712,
+						1.12000000476837,
+						-7.29999971389771
+					]
+				},
+				"hip_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						511.093963623047,
+						284.877380371094
+					],
+					"world": [
+						15.0199995040894,
+						1.12000000476837,
+						-7.29999971389771
+					]
+				},
+				"knee_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						461.832183837891,
+						309.176208496094
+					],
+					"world": [
+						14.7447443008423,
+						0.798296809196472,
+						-7.03229856491089
+					]
+				},
+				"knee_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						464.140899658203,
+						310.369598388672
+					],
+					"world": [
+						15.0332403182983,
+						1.0521411895752,
+						-6.88572978973389
+					]
+				},
+				"pelvis": {
+					"in_front_of_camera": true,
+					"pixel": [
+						503.093994140625,
+						276.082214355469
+					],
+					"world": [
+						14.8999996185303,
+						1.12000000476837,
+						-7.29999971389771
+					]
+				},
+				"shoulder_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						453.523895263672,
+						252.685134887695
+					],
+					"world": [
+						14.7199993133545,
+						1.35267329216003,
+						-6.97463369369507
+					]
+				},
+				"shoulder_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						477.523956298828,
+						279.070831298828
+					],
+					"world": [
+						15.0799999237061,
+						1.35267329216003,
+						-6.97463369369507
+					]
+				}
+			},
+			"phase": 0.0,
+			"setup": "Explicit test-only scene/position setup; interaction pose reached by injected E, not a claim of human playtesting.",
+			"sha256": "b4a3db3aa6fa1c7cefaef6d0a592c0ddb5408e82b353fa5bc109ad2c78c71c19",
+			"source_geometry": {
+				"bench": {
+					"anchors": {
+						"approach": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatApproach",
+							"pixel": [
+								-521.791198730469,
+								-214.3193359375
+							],
+							"world": [
+								5.0,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"foot_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.139999866485596,
+								0.0249999985098839,
+								0.449999809265137
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatedFootLeft",
+							"pixel": [
+								-472.234771728516,
+								-247.191741943359
+							],
+							"world": [
+								4.8600001335144,
+								0.144999995827675,
+								-4.65000009536743
+							]
+						},
+						"foot_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.139999866485596,
+								0.0249999985098839,
+								0.449999809265137
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatedFootRight",
+							"pixel": [
+								-453.568206787109,
+								-226.669723510742
+							],
+							"world": [
+								5.1399998664856,
+								0.144999995827675,
+								-4.65000009536743
+							]
+						},
+						"pelvis": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.589999973773956,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+							"pixel": [
+								-410.940002441406,
+								-314.184936523438
+							],
+							"world": [
+								5.0,
+								0.709999978542328,
+								-5.09999990463257
+							]
+						},
+						"seat": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.589999973773956,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+							"pixel": [
+								-410.940002441406,
+								-314.184936523438
+							],
+							"world": [
+								5.0,
+								0.709999978542328,
+								-5.09999990463257
+							]
+						},
+						"seat_surface": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.5,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatSurface",
+							"pixel": [
+								-410.940002441406,
+								-304.912231445313
+							],
+							"world": [
+								5.0,
+								0.620000004768372,
+								-5.09999990463257
+							]
+						},
+						"stand_exit": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExit",
+							"pixel": [
+								-521.791198730469,
+								-214.3193359375
+							],
+							"world": [
+								5.0,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"stand_exit_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.849999904632568,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExitLeft",
+							"pixel": [
+								-578.457885742188,
+								-276.618743896484
+							],
+							"world": [
+								4.15000009536743,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"stand_exit_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.849999904632568,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExitRight",
+							"pixel": [
+								-465.12451171875,
+								-152.019989013672
+							],
+							"world": [
+								5.84999990463257,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						}
+					},
+					"classification": "diagnostic_geometry_not_final_character_or_art",
+					"dimensions": [
+						3.40000009536743,
+						1.0900000333786,
+						0.584999978542328
+					],
+					"metadata": {
+						"bounds_max": [
+							1.70000004768372,
+							1.0900000333786,
+							0.275000005960464
+						],
+						"bounds_min": [
+							-1.70000004768372,
+							0.0,
+							-0.310000002384186
+						],
+						"forward_axis": "+Z",
+						"origin": "sidewalk_contact_point",
+						"pelvis_above_seat_surface": 0.09,
+						"purpose": "diagnostic_geometry_not_final_art",
+						"seat_surface_above_origin": 0.5,
+						"world_units_per_character_height": 1.6
+					},
+					"transform": {
+						"basis_columns": [
+							[
+								1.0,
+								0.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								0.0,
+								1.0
+							]
+						],
+						"origin": [
+							5.0,
+							0.119999997317791,
+							-5.09999990463257
+						]
+					}
+				},
+				"bicycle": {
+					"anchors": {
+						"approach": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeApproach",
+							"pixel": [
+								551.546936035156,
+								447.762481689453
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"exit_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitLeft",
+							"pixel": [
+								431.546997070313,
+								315.834411621094
+							],
+							"world": [
+								14.0,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"exit_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitRight",
+							"pixel": [
+								551.546936035156,
+								447.762481689453
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"grip_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.239999771118164,
+								1.05999994277954,
+								0.650000095367432
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripLeft",
+							"pixel": [
+								388.944458007813,
+								288.278533935547
+							],
+							"world": [
+								14.6599998474121,
+								1.17999994754791,
+								-6.44999980926514
+							]
+						},
+						"grip_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.239999771118164,
+								1.05999994277954,
+								0.650000095367432
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripRight",
+							"pixel": [
+								420.944427490234,
+								323.459320068359
+							],
+							"world": [
+								15.1399993896484,
+								1.17999994754791,
+								-6.44999980926514
+							]
+						},
+						"mount_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountLeft",
+							"pixel": [
+								431.546997070313,
+								315.834411621094
+							],
+							"world": [
+								14.0,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"mount_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountRight",
+							"pixel": [
+								551.546936035156,
+								447.762481689453
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"pedal_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.199999809265137,
+								0.270000010728836,
+								-0.0199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalLeft",
+							"pixel": [
+								468.976104736328,
+								344.252380371094
+							],
+							"world": [
+								14.6999998092651,
+								0.390000015497208,
+								-7.11999988555908
+							]
+						},
+						"pedal_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.199999809265137,
+								0.590000033378601,
+								-0.0199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalRight",
+							"pixel": [
+								495.642730712891,
+								340.600128173828
+							],
+							"world": [
+								15.0999994277954,
+								0.710000038146973,
+								-7.11999988555908
+							]
+						},
+						"saddle": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								1.0,
+								-0.199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddlePelvis",
+							"pixel": [
+								503.093994140625,
+								276.082214355469
+							],
+							"world": [
+								14.8999996185303,
+								1.12000000476837,
+								-7.29999971389771
+							]
+						},
+						"saddle_surface": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.964999914169312,
+								-0.199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddleSurface",
+							"pixel": [
+								503.093994140625,
+								279.688232421875
+							],
+							"world": [
+								14.8999996185303,
+								1.08499991893768,
+								-7.29999971389771
+							]
+						}
+					},
+					"classification": "diagnostic_geometry_not_final_character_or_art",
+					"collision_offset": [
+						0.0,
+						0.560000002384186,
+						0.0
+					],
+					"collision_size": [
+						0.479999989271164,
+						1.12000000476837,
+						1.89999997615814
+					],
+					"dimensions": [
+						0.579999983310699,
+						1.10000002384186,
+						1.89999997615814
+					],
+					"metadata": {
+						"axle_axis": "X",
+						"crank_radius": 0.16,
+						"forward_axis": "+Z",
+						"origin": "wheel_contact_plane",
+						"pelvis_above_saddle_surface": 0.035,
+						"phase_units": "radians",
+						"purpose": "diagnostic_geometry_not_final_art",
+						"saddle_surface_above_origin": 0.965,
+						"wheel_radius": 0.3,
+						"wheelbase": 1.3
+					},
+					"transform": {
+						"basis_columns": [
+							[
+								1.0,
+								0.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								0.0,
+								1.0
+							]
+						],
+						"origin": [
+							14.8999996185303,
+							0.119999997317791,
+							-7.09999990463257
+						]
+					}
+				},
+				"doors": {
+					"右入口门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								1499.39306640625,
+								1161.96887207031
+							],
+							"world": [
+								26.8999996185303,
+								0.360000014305115,
+								-9.0
+							]
+						},
+						"mechanism": "hinged_leaf",
+						"opening_width": 1.8,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									1.79999995231628,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										26.0,
+										0.360000014305115,
+										-9.0
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								26.0,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					},
+					"左入口门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								819.393127441406,
+								414.376220703125
+							],
+							"world": [
+								16.7000007629395,
+								0.360000014305115,
+								-9.0
+							]
+						},
+						"mechanism": "hinged_leaf",
+						"opening_width": 1.8,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									1.79999995231628,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										15.8000001907349,
+										0.360000014305115,
+										-9.0
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								15.8000001907349,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					},
+					"电梯门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								1340.09375,
+								614.454772949219
+							],
+							"world": [
+								20.7000007629395,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						},
+						"mechanism": "sliding_pair",
+						"opening_width": 1.6,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									0.800000011920929,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										20.3000011444092,
+										0.360000014305115,
+										-11.1999998092651
+									]
+								}
+							},
+							{
+								"collision_size": [
+									0.800000011920929,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										21.1000003814697,
+										0.360000014305115,
+										-11.1999998092651
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								20.7000007629395,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						}
+					}
+				},
+				"lift_button": {
+					"in_front_of_camera": true,
+					"pixel": [
+						1424.21166992188,
+						573.436401367188
+					],
+					"world": [
+						21.6499996185303,
+						1.36000001430511,
+						-11.3800001144409
+					]
+				}
+			}
+		},
+		{
+			"actor_included": true,
+			"actor_reference_status": "diagnostic_articulated_stick_figure_not_approved_character_master",
+			"camera": {
+				"compatibility_note": "Only main-normal-v1 matches the ordinary layout camera. Inspection profiles have independent recorded orientations and orthographic sizes; do not compare raw pixel dimensions across profiles.",
+				"far": 4000.0,
+				"focus_world": [
+					20.8999996185303,
+					1.0,
+					-11.25
+				],
+				"keep_aspect_enum": 1,
+				"near": 0.0500000007450581,
+				"profile_id": "inspection-oblique-lift-v1",
+				"projected_world_unit_vectors_px": {
+					"x": [
+						106.845886230469,
+						47.4876403808594
+					],
+					"y": [
+						0.0,
+						-100.79035949707
+					],
+					"z": [
+						-74.8143310546875,
+						67.8193664550781
+					]
+				},
+				"projection": "orthographic",
+				"projection_enum": 1,
+				"projection_matrix_columns": [
+					[
+						0.27173912525177,
+						0.0,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.43478262424469,
+						0.0,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-0.000500006251968443,
+						0.0
+					],
+					[
+						0.0,
+						0.0,
+						-1.00002503395081,
+						1.0
+					]
+				],
+				"rotation_radians": [
+					-0.687671303749084,
+					0.610865235328674,
+					0.0
+				],
+				"size_world_units": 4.59999990463257,
+				"transform": {
+					"basis_columns": [
+						[
+							0.819152057170868,
+							0.0,
+							-0.5735764503479
+						],
+						[
+							-0.364071577787399,
+							0.77272629737854,
+							-0.519948124885559
+						],
+						[
+							0.443217605352402,
+							0.634739458560944,
+							0.632980346679688
+						]
+					],
+					"origin": [
+						27.1050453186035,
+						9.88635158538818,
+						-2.38827610015869
+					]
+				},
+				"viewport_pixels": [
+					960,
+					600
+				]
+			},
+			"classification": "diagnostic_geometry_not_final_character_or_art",
+			"file": "lift-button-inspection.png",
+			"interaction_state": "button_press",
+			"observed_diagnostic_joints": {
+				"chest": {
+					"in_front_of_camera": true,
+					"pixel": [
+						609.733764648438,
+						232.493286132813
+					],
+					"world": [
+						21.6499996185303,
+						1.57704472541809,
+						-11.9129657745361
+					]
+				},
+				"elbow_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						593.6875,
+						215.597518920898
+					],
+					"world": [
+						21.3281650543213,
+						1.42809224128723,
+						-12.1581115722656
+					]
+				},
+				"elbow_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						603.881896972656,
+						274.306701660156
+					],
+					"world": [
+						21.7567615509033,
+						1.36771559715271,
+						-11.6822757720947
+					]
+				},
+				"foot_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						605.027587890625,
+						336.572082519531
+					],
+					"world": [
+						21.5100002288818,
+						0.386250019073486,
+						-12.0500001907349
+					]
+				},
+				"foot_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						634.944274902344,
+						349.868560791016
+					],
+					"world": [
+						21.7899990081787,
+						0.386250019073486,
+						-12.0500001907349
+					]
+				},
+				"hand_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						595.411437988281,
+						256.201538085938
+					],
+					"world": [
+						21.4200000762939,
+						1.14125001430511,
+						-12.0500001907349
+					]
+				},
+				"hand_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						569.931457519531,
+						290.502777099609
+					],
+					"world": [
+						21.650218963623,
+						1.35979175567627,
+						-11.3806381225586
+					]
+				},
+				"head": {
+					"in_front_of_camera": true,
+					"pixel": [
+						609.733764648438,
+						211.32731628418
+					],
+					"world": [
+						21.6499996185303,
+						1.78704476356506,
+						-11.9129657745361
+					]
+				},
+				"hip_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						607.164367675781,
+						255.377624511719
+					],
+					"world": [
+						21.5299987792969,
+						1.20124995708466,
+						-12.0500001907349
+					]
+				},
+				"hip_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						632.807556152344,
+						266.774749755859
+					],
+					"world": [
+						21.7700004577637,
+						1.20124995708466,
+						-12.0500001907349
+					]
+				},
+				"knee_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						598.524047851563,
+						302.839019775391
+					],
+					"world": [
+						21.5200004577637,
+						0.793749988079071,
+						-11.9487886428833
+					]
+				},
+				"knee_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						626.303771972656,
+						315.185760498047
+					],
+					"world": [
+						21.7799987792969,
+						0.793749988079071,
+						-11.9487886428833
+					]
+				},
+				"pelvis": {
+					"in_front_of_camera": true,
+					"pixel": [
+						619.985961914063,
+						261.076141357422
+					],
+					"world": [
+						21.6499996185303,
+						1.20124995708466,
+						-12.0500001907349
+					]
+				},
+				"shoulder_left": {
+					"in_front_of_camera": true,
+					"pixel": [
+						590.50146484375,
+						223.945495605469
+					],
+					"world": [
+						21.4699993133545,
+						1.57704472541809,
+						-11.9129657745361
+					]
+				},
+				"shoulder_right": {
+					"in_front_of_camera": true,
+					"pixel": [
+						628.966064453125,
+						241.041091918945
+					],
+					"world": [
+						21.8299999237061,
+						1.57704472541809,
+						-11.9129657745361
+					]
+				}
+			},
+			"phase": 0.0,
+			"setup": "Explicit test-only scene/position setup; interaction pose reached by injected E, not a claim of human playtesting.",
+			"sha256": "16c8268368b326a912626427e3fb96c6bc1fc27e3a7e15f6e0cca4cfbe3eaee3",
+			"source_geometry": {
+				"bench": {
+					"anchors": {
+						"approach": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatApproach",
+							"pixel": [
+								-1750.77990722656,
+								114.326225280762
+							],
+							"world": [
+								5.0,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"foot_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.139999866485596,
+								0.0249999985098839,
+								0.449999809265137
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatedFootLeft",
+							"pixel": [
+								-1727.58288574219,
+								72.0822601318359
+							],
+							"world": [
+								4.8600001335144,
+								0.144999995827675,
+								-4.65000009536743
+							]
+						},
+						"foot_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.139999866485596,
+								0.0249999985098839,
+								0.449999809265137
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatedFootRight",
+							"pixel": [
+								-1697.666015625,
+								85.3786849975586
+							],
+							"world": [
+								5.1399998664856,
+								0.144999995827675,
+								-4.65000009536743
+							]
+						},
+						"pelvis": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.589999973773956,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+							"pixel": [
+								-1678.95788574219,
+								-8.73477458953857
+							],
+							"world": [
+								5.0,
+								0.709999978542328,
+								-5.09999990463257
+							]
+						},
+						"seat": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.589999973773956,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatPelvis",
+							"pixel": [
+								-1678.95788574219,
+								-8.73477458953857
+							],
+							"world": [
+								5.0,
+								0.709999978542328,
+								-5.09999990463257
+							]
+						},
+						"seat_surface": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.5,
+								0.0
+							],
+							"node_path": "/root/LabSample/InteractiveBench/SeatSurface",
+							"pixel": [
+								-1678.95788574219,
+								0.336349010467529
+							],
+							"world": [
+								5.0,
+								0.620000004768372,
+								-5.09999990463257
+							]
+						},
+						"stand_exit": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExit",
+							"pixel": [
+								-1750.77990722656,
+								114.326225280762
+							],
+							"world": [
+								5.0,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"stand_exit_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.849999904632568,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExitLeft",
+							"pixel": [
+								-1841.59887695313,
+								73.9617919921875
+							],
+							"world": [
+								4.15000009536743,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						},
+						"stand_exit_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.849999904632568,
+								0.0149999931454659,
+								0.960000038146973
+							],
+							"node_path": "/root/LabSample/InteractiveBench/StandExitRight",
+							"pixel": [
+								-1659.96069335938,
+								154.690780639648
+							],
+							"world": [
+								5.84999990463257,
+								0.134999990463257,
+								-4.1399998664856
+							]
+						}
+					},
+					"classification": "diagnostic_geometry_not_final_character_or_art",
+					"dimensions": [
+						3.40000009536743,
+						1.0900000333786,
+						0.584999978542328
+					],
+					"metadata": {
+						"bounds_max": [
+							1.70000004768372,
+							1.0900000333786,
+							0.275000005960464
+						],
+						"bounds_min": [
+							-1.70000004768372,
+							0.0,
+							-0.310000002384186
+						],
+						"forward_axis": "+Z",
+						"origin": "sidewalk_contact_point",
+						"pelvis_above_seat_surface": 0.09,
+						"purpose": "diagnostic_geometry_not_final_art",
+						"seat_surface_above_origin": 0.5,
+						"world_units_per_character_height": 1.6
+					},
+					"transform": {
+						"basis_columns": [
+							[
+								1.0,
+								0.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								0.0,
+								1.0
+							]
+						],
+						"origin": [
+							5.0,
+							0.119999997317791,
+							-5.09999990463257
+						]
+					}
+				},
+				"bicycle": {
+					"anchors": {
+						"approach": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeApproach",
+							"pixel": [
+								-367.912170410156,
+								419.665161132813
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"exit_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitLeft",
+							"pixel": [
+								-560.234741210938,
+								334.187530517578
+							],
+							"world": [
+								14.0,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"exit_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/BikeExitRight",
+							"pixel": [
+								-367.912170410156,
+								419.665161132813
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"grip_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.239999771118164,
+								1.05999994277954,
+								0.650000095367432
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripLeft",
+							"pixel": [
+								-545.827209472656,
+								311.067932128906
+							],
+							"world": [
+								14.6599998474121,
+								1.17999994754791,
+								-6.44999980926514
+							]
+						},
+						"grip_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.239999771118164,
+								1.05999994277954,
+								0.650000095367432
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Handlebar/GripRight",
+							"pixel": [
+								-494.541320800781,
+								333.861938476563
+							],
+							"world": [
+								15.1399993896484,
+								1.17999994754791,
+								-6.44999980926514
+							]
+						},
+						"mount_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountLeft",
+							"pixel": [
+								-560.234741210938,
+								334.187530517578
+							],
+							"world": [
+								14.0,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"mount_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.899999618530273,
+								0.0149999931454659,
+								-0.0999999046325684
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/MountRight",
+							"pixel": [
+								-367.912170410156,
+								419.665161132813
+							],
+							"world": [
+								15.7999992370605,
+								0.134999990463257,
+								-7.19999980926514
+							]
+						},
+						"pedal_left": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								-0.199999809265137,
+								0.270000010728836,
+								-0.0199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalLeft",
+							"pixel": [
+								-491.427734375,
+								347.15283203125
+							],
+							"world": [
+								14.6999998092651,
+								0.390000015497208,
+								-7.11999988555908
+							]
+						},
+						"pedal_right": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.199999809265137,
+								0.590000033378601,
+								-0.0199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/Crank/PedalRight",
+							"pixel": [
+								-448.689422607422,
+								333.894989013672
+							],
+							"world": [
+								15.0999994277954,
+								0.710000038146973,
+								-7.11999988555908
+							]
+						},
+						"saddle": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								1.0,
+								-0.199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddlePelvis",
+							"pixel": [
+								-456.592041015625,
+								270.865966796875
+							],
+							"world": [
+								14.8999996185303,
+								1.12000000476837,
+								-7.29999971389771
+							]
+						},
+						"saddle_surface": {
+							"in_front_of_camera": true,
+							"local_to_prop_root": [
+								0.0,
+								0.964999914169312,
+								-0.199999809265137
+							],
+							"node_path": "/root/LabSample/BicycleMotor/RideableBicycle/SaddleSurface",
+							"pixel": [
+								-456.592041015625,
+								274.393585205078
+							],
+							"world": [
+								14.8999996185303,
+								1.08499991893768,
+								-7.29999971389771
+							]
+						}
+					},
+					"classification": "diagnostic_geometry_not_final_character_or_art",
+					"collision_offset": [
+						0.0,
+						0.560000002384186,
+						0.0
+					],
+					"collision_size": [
+						0.479999989271164,
+						1.12000000476837,
+						1.89999997615814
+					],
+					"dimensions": [
+						0.579999983310699,
+						1.10000002384186,
+						1.89999997615814
+					],
+					"metadata": {
+						"axle_axis": "X",
+						"crank_radius": 0.16,
+						"forward_axis": "+Z",
+						"origin": "wheel_contact_plane",
+						"pelvis_above_saddle_surface": 0.035,
+						"phase_units": "radians",
+						"purpose": "diagnostic_geometry_not_final_art",
+						"saddle_surface_above_origin": 0.965,
+						"wheel_radius": 0.3,
+						"wheelbase": 1.3
+					},
+					"transform": {
+						"basis_columns": [
+							[
+								1.0,
+								0.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								0.0,
+								1.0
+							]
+						],
+						"origin": [
+							14.8999996185303,
+							0.119999997317791,
+							-7.09999990463257
+						]
+					}
+				},
+				"doors": {
+					"右入口门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								952.743347167969,
+								802.024963378906
+							],
+							"world": [
+								26.8999996185303,
+								0.360000014305115,
+								-9.0
+							]
+						},
+						"mechanism": "hinged_leaf",
+						"opening_width": 1.8,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									1.79999995231628,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										26.0,
+										0.360000014305115,
+										-9.0
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								26.0,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					},
+					"左入口门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								-137.084945678711,
+								317.651519775391
+							],
+							"world": [
+								16.7000007629395,
+								0.360000014305115,
+								-9.0
+							]
+						},
+						"mechanism": "hinged_leaf",
+						"opening_width": 1.8,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									1.79999995231628,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										15.8000001907349,
+										0.360000014305115,
+										-9.0
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								15.8000001907349,
+								0.360000014305115,
+								-9.0
+							]
+						}
+					},
+					"电梯门": {
+						"classification": "diagnostic_geometry_not_final_character_or_art",
+						"fraction_open": 0.0,
+						"interaction_anchor": {
+							"in_front_of_camera": true,
+							"pixel": [
+								454.890228271484,
+								358.399444580078
+							],
+							"world": [
+								20.7000007629395,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						},
+						"mechanism": "sliding_pair",
+						"opening_width": 1.6,
+						"panel_height": 2.15,
+						"panel_thickness": 0.1,
+						"panels": [
+							{
+								"collision_size": [
+									0.800000011920929,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										20.3000011444092,
+										0.360000014305115,
+										-11.1999998092651
+									]
+								}
+							},
+							{
+								"collision_size": [
+									0.800000011920929,
+									2.15000009536743,
+									0.100000001490116
+								],
+								"transform": {
+									"basis_columns": [
+										[
+											1.0,
+											0.0,
+											0.0
+										],
+										[
+											0.0,
+											1.0,
+											0.0
+										],
+										[
+											0.0,
+											0.0,
+											1.0
+										]
+									],
+									"origin": [
+										21.1000003814697,
+										0.360000014305115,
+										-11.1999998092651
+									]
+								}
+							}
+						],
+						"transform": {
+							"basis_columns": [
+								[
+									1.0,
+									0.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									0.0,
+									1.0
+								]
+							],
+							"origin": [
+								20.7000007629395,
+								0.360000014305115,
+								-11.1999998092651
+							]
+						}
+					}
+				},
+				"lift_button": {
+					"in_front_of_camera": true,
+					"pixel": [
+						569.860290527344,
+						290.5146484375
+					],
+					"world": [
+						21.6499996185303,
+						1.36000001430511,
+						-11.3800001144409
+					]
+				}
+			}
+		}
+	],
+	"source_sha256": {
+		"res://main.tscn": "c482ec43b7a490eabbf6de9dafcbaf84e30db3ab64078a338cc8e3348d128b7e",
+		"res://scripts/interaction_actor.gd": "4568e118548419c984e3e383d15d8f5502607541816798bd4383d8f985149aa8",
+		"res://scripts/interaction_controller.gd": "351e61f6763dddad7088bcfb2e695d61f15da9b9e3eac38ebc3b137a5bbb75e1",
+		"res://scripts/lab_sample.gd": "e20c80508149f73ab85b17937119a872da7d7bb9a0d13524aca3902350e38b9d",
+		"res://scripts/prop_layout.gd": "22e51976f5f4e7ef9942d122cc8f9bb0d229509cb6253402c811d5027c201f86",
+		"res://tests/export_asset_reference.gd": "9b5e4e10c83c57a953cc27cc3de7c081edc9e3435311dbc92cf9a64c78b1d712"
+	}
+}
