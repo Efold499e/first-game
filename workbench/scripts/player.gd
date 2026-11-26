@@ -19,6 +19,7 @@ var locomotion_locked: bool = false
 var gravity_enabled: bool = true
 var scripted_velocity: Vector3 = Vector3.ZERO
 var ride_source: CharacterBody3D
+var walk_driver: Node3D
 
 func _ready() -> void:
 	floor_snap_length = 0.3
@@ -39,6 +40,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(ride_source):
+		if is_instance_valid(walk_driver):
+			walk_driver.reset_motion()
 		global_position = ride_source.global_position
 		velocity = Vector3.ZERO
 		actual_speed = ride_source.actual_speed
@@ -56,8 +59,11 @@ func _physics_process(delta: float) -> void:
 		facing = Vector2(direction.x, direction.z).normalized()
 	var running: bool = Input.is_action_pressed("run")
 	var speed: float = run_speed if running else walk_speed
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
+	var horizontal: Vector3 = direction * speed
+	if is_instance_valid(walk_driver):
+		horizontal = walk_driver.plan_horizontal_velocity(direction, horizontal, running, delta)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 	if not scripted_velocity.is_zero_approx() and control_enabled and not input_suspended:
 		velocity = scripted_velocity
 	elif not gravity_enabled:
@@ -69,6 +75,8 @@ func _physics_process(delta: float) -> void:
 	var movement := Vector2(global_position.x - previous.x, global_position.z - previous.z)
 	actual_speed = movement.length() / delta
 	travelled += movement.length()
+	if is_instance_valid(walk_driver):
+		walk_driver.record_motion(movement.x, delta)
 	motion_state = ("run" if running else "walk") if actual_speed > 0.05 else "idle"
 	if motion_state != "idle":
 		cycle_phase = fposmod(cycle_phase + movement.length() / (2.52 if running else 1.92), 1.0)
@@ -77,6 +85,8 @@ func _physics_process(delta: float) -> void:
 	avatar.gait_strength = minf(1,actual_speed/2.4) if not locomotion_locked else 0
 
 func reset_at(point: Vector3) -> void:
+	if is_instance_valid(walk_driver):
+		walk_driver.reset_motion()
 	global_position = point
 	velocity = Vector3.ZERO
 	actual_speed = 0.0

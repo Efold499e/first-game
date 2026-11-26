@@ -17,7 +17,6 @@ from mathutils.bvhtree import BVHTree
 
 
 OUT = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
-GEOMETRY = json.loads((OUT / "bicycle-geometry.json").read_text(encoding="utf-8"))
 SOURCE = bpy.data.filepath
 SCENE = bpy.context.scene
 RIG = bpy.data.objects["Armature"]
@@ -78,7 +77,7 @@ def remap(v):
     return Vector((x, v.y * (1.37 - .24 * head_weight), z))
 
 
-def adapt_bind():
+def adapt_bind(transform=remap):
     RIG.animation_data.action = None
     reset()
     for action in bpy.data.actions:
@@ -130,7 +129,7 @@ def adapt_bind():
                     front = min(1., max(0., (co.y - .035)/.09))
                     band = math.exp(-((co.z - .86)/.10)**4)
                     co.y -= .036*side*front*band
-                vert.co = remap(co)
+                vert.co = transform(co)
         if keys:
             for key in keys.key_blocks:
                 key.value = 0
@@ -140,8 +139,8 @@ def adapt_bind():
     bpy.ops.object.mode_set(mode="EDIT")
     for bone in RIG.data.edit_bones:
         old_direction = bone.tail - bone.head
-        head = remap(bone.head)
-        length = (remap(bone.tail) - head).length
+        head = transform(bone.head)
+        length = (transform(bone.tail) - head).length
         bone.head = head
         # Imported tails are display axes. Preserve them and their roll;
         # segment lengths will be computed from actual child heads.
@@ -266,7 +265,7 @@ def ride_pose(data):
     return actual, expected
 
 
-def key_action(name, count, make_pose):
+def key_action(name, count, make_pose, extra_joints=()):
     RIG.animation_data.action = None
     joints = [RIG.pose.bones["Root"], *(
         center_bone(n) for n in ("Hips", "Spine", "Head")
@@ -274,6 +273,7 @@ def key_action(name, count, make_pose):
     joints += [
         bone for bone in RIG.pose.bones if bone.name.startswith(("J_Bip_L_", "J_Bip_R_"))
     ]
+    joints.extend(extra_joints)
     previous = {}
     for i in range(count):
         frame = i + 1
@@ -381,10 +381,10 @@ def setup_camera():
     return cam
 
 
-def set_view(cam, turn=0.0):
+def set_view(cam, camera_basis, turn=0.0):
     # Godot's E view uses camera-right +X in world and model-forward +Y
     # in Blender. This inverse, cyclic axis permutation preserves handedness.
-    axes = [Vector((z, x, y)) for x, y, z in GEOMETRY["camera_basis_godot"]]
+    axes = [Vector((z, x, y)) for x, y, z in camera_basis]
     rotation = Matrix.Rotation(turn, 3, "Z")
     right, up, back = [rotation @ axis for axis in axes]
     position = back*10 + up*CAMERA_RISE
@@ -485,10 +485,11 @@ def mesh_contacts(targets, feet):
 
 def run():
     global BIKES
+    geometry = json.loads((OUT / "bicycle-geometry.json").read_text(encoding="utf-8"))
     adapt_bind()
     stand = key_action(STAND, 1, lambda _: walking())
     walk = key_action(WALK, FPS + 1, lambda i: walking(i/FPS))
-    phase_a, phase_b = GEOMETRY["phases"]
+    phase_a, phase_b = geometry["phases"]
     riders = []
     for name, data in ((RIDE, phase_a), (REVERSE, phase_b)):
         pose = []
@@ -499,21 +500,21 @@ def run():
     metrics = verify_walk(walk, feet)
     print("WALK_TEST", metrics, flush=True)
     camera = setup_camera()
-    set_view(camera)
+    set_view(camera, geometry["camera_basis_godot"])
     BIKES = [build_bike(data) for data in (phase_a, phase_b)]
     config = {
         "scope": "G01-based 3D pose and motion controls for 2D production",
         "source_v14_sha256": sha(SOURCE),
         "bicycle_geometry_sha256": sha(OUT / "bicycle-geometry.json"),
-        "prop_source_sha256": GEOMETRY["prop_source_sha256"],
+        "prop_source_sha256": geometry["prop_source_sha256"],
         "camera": {
             "profile": "main-normal-v1 orientation, recentered 512px control canvas",
             "canvas": [SIZE, SIZE],
             "vertical_span_world": ORTHO_SIZE,
             "pixels_per_world_unit": SIZE/ORTHO_SIZE,
             "ground_root_pixel": pixel(camera, Vector()),
-            "godot_normal_projection_world_span": GEOMETRY["camera_size"],
-            "godot_normal_pixels_per_unit_at_960x600": 600/GEOMETRY["camera_size"],
+            "godot_normal_projection_world_span": geometry["camera_size"],
+            "godot_normal_pixels_per_unit_at_960x600": 600/geometry["camera_size"],
             "blender_to_godot_E": "B(x,y,z) -> G(y,z,x); add actor or bicycle global origin",
         },
         "walk": {
@@ -526,7 +527,7 @@ def run():
         "riding": [],
     }
     for i, (action, (actual, expected)) in enumerate(riders):
-        data = GEOMETRY["phases"][i]
+        data = geometry["phases"][i]
         display_action(action)
         surfaces = mesh_contacts(expected, feet)
         contacts = {
@@ -575,10 +576,10 @@ def run():
         "rest_brim_right_avg_height": sum(brim_right)/len(brim_right),
     }
     for direction, angle in (("E", 0.), ("front", math.pi/2), ("front-oblique", math.pi/3), ("W", math.pi)):
-        set_view(camera, angle)
+        set_view(camera, geometry["camera_basis_godot"], angle)
         file = f"controls/stand-{direction}.png"
         config["stand"][direction] = {"file": file, "sha256": render(file)}
-    set_view(camera)
+    set_view(camera, geometry["camera_basis_godot"])
     for i in (range(0, FPS, 6) if "--quick" in sys.argv else range(FPS)):
         display_action(walk, 1+i)
         file = f"controls/walk-E/{i:02}.png"

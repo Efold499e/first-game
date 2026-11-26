@@ -1,0 +1,201 @@
+extends "res://scripts/g01_preview.gd"
+## E-facing painted sprite and authored root curves for the optional art review.
+
+const BUNDLE := "res://../output/asset-production/g01-painted-walk-E"
+const DEPTH_OFFSET := .16
+const STEP_EPSILON := .00002
+enum Clip { STAND, START, WALK, STOP }
+
+var clip: Clip = Clip.STAND
+var frame_index: int = 0
+var active_stop_index: int = 0
+var clip_time: float = 0.
+var clip_travel: float = 0.
+var expected_step: float = 0.
+var stride: float
+var speed: float
+var transition_time: float
+var fps: float
+var distance_per_frame: float
+var baseline_basis: Basis
+var stand_frame: Dictionary
+var start_clip: Dictionary
+var walk_frames: Array
+var stop_clips: Array
+var textures: Dictionary[String, Texture2D] = {}
+var sprite: MeshInstance3D
+var sprite_material: StandardMaterial3D
+var review_hud: PanelContainer
+var bundle_valid: bool = false
+
+
+func _ready() -> void:
+	super._ready()
+	baseline_basis = scene.camera.global_basis
+	var root: String = ProjectSettings.globalize_path(BUNDLE)
+	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(root.path_join("manifest.json")))
+	if not manifest is Dictionary or manifest.get("version") != 1:
+		push_error("The painted walk asset bundle is missing or incompatible.")
+		return
+	stand_frame = manifest["stand"]
+	start_clip = manifest["start"]
+	walk_frames = manifest["walk"]
+	stop_clips = manifest["stops"]
+	stride = manifest["stride_world"]
+	transition_time = manifest["transition_seconds"]
+	speed = stride / float(manifest["cycle_seconds"])
+	fps = manifest["fps"]
+	if walk_frames.size() != 12 or stop_clips.size() != walk_frames.size() or start_clip["frames"].size() != 4:
+		push_error("The painted walk bundle has an incomplete animation.")
+		return
+	distance_per_frame = stride / float(walk_frames.size())
+	var frames: Array = [stand_frame]
+	frames.append_array(start_clip["frames"])
+	frames.append_array(walk_frames)
+	for stop: Dictionary in stop_clips:
+		if stop["frames"].size() != 4:
+			push_error("A painted stop animation is incomplete.")
+			return
+		frames.append_array(stop["frames"])
+	for frame: Dictionary in frames:
+		var file: String = frame["file"]
+		if textures.has(file):
+			continue
+		var png := Image.load_from_file(root.path_join(file))
+		if png == null or png.is_empty():
+			push_error("Unable to load painted frame " + file)
+			return
+		png.fix_alpha_edges()
+		png.generate_mipmaps()
+		textures[file] = ImageTexture.create_from_image(png)
+	_configure_sprite(manifest["camera"])
+	scene.player.walk_driver = self
+	review_hud = controls.get_parent().get_parent()
+	controls.text = "G01 三渲二 · D 起步和行走，松键收步 · F9 比较诊断人物 · F10 近景 · F5 复位"
+	bundle_valid = true
+
+
+func _configure_sprite(camera_data: Dictionary) -> void:
+	var canvas := Vector2(float(camera_data["canvas"][0]), float(camera_data["canvas"][1]))
+	var root := Vector2(float(camera_data["ground_root_pixel"][0]), float(camera_data["ground_root_pixel"][1]))
+	var world_per_pixel: float = camera_data["vertical_span_world"] / canvas.y
+	var card := QuadMesh.new()
+	card.size = canvas * world_per_pixel
+	card.center_offset = Vector3(canvas.x*.5-root.x, root.y-canvas.y*.5, 0.) * world_per_pixel
+	sprite_material = StandardMaterial3D.new()
+	sprite_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sprite_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sprite_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	sprite = MeshInstance3D.new()
+	sprite.mesh = card
+	sprite.material_override = sprite_material
+	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sprite.hide()
+	add_child(sprite)
+
+
+func reset_motion() -> void:
+	_enter(Clip.STAND)
+	active_stop_index = 0
+	expected_step = 0.
+
+
+func _enter(next: Clip) -> void:
+	clip = next
+	clip_time = 0.
+	clip_travel = 0.
+	frame_index = 0
+
+
+func _in_review_lane() -> bool:
+	var actor: CharacterBody3D = scene.player
+	return (actor.facing.x > .995 and scene.interactions.state == "walking"
+		and scene.camera.global_basis.is_equal_approx(baseline_basis))
+
+
+func plan_horizontal_velocity(direction: Vector3, fallback: Vector3, running: bool, delta: float) -> Vector3:
+	expected_step = 0.
+	var actor: CharacterBody3D = scene.player
+	if (running or not _in_review_lane() or actor.locomotion_locked or not actor.is_on_floor()
+		or not actor.control_enabled or actor.input_suspended):
+		reset_motion()
+		return fallback
+	var east_requested: bool = direction.x > .995
+	match clip:
+		Clip.STAND:
+			if not east_requested:
+				return Vector3.ZERO
+			_enter(Clip.START)
+		Clip.WALK:
+			if east_requested:
+				expected_step = speed*delta
+				return Vector3.RIGHT*speed
+			var next_step: int = ceili((clip_travel-STEP_EPSILON)/distance_per_frame)
+			var remaining: float = next_step*distance_per_frame - clip_travel
+			if remaining > STEP_EPSILON:
+				expected_step = minf(speed*delta, remaining)
+				return Vector3.RIGHT*(expected_step/delta)
+			active_stop_index = posmod(next_step, walk_frames.size())
+			_enter(Clip.STOP)
+	var end_distance: float = _transition_distance(minf(clip_time+delta, transition_time))
+	expected_step = maxf(0., end_distance-clip_travel)
+	return Vector3.RIGHT*(expected_step/delta)
+
+
+func _transition_distance(at_time: float) -> float:
+	var t: float = at_time/transition_time
+	var ease: float = t*t*(3.-2.*t)
+	if clip == Clip.START:
+		return start_clip["distance"]*ease - speed*transition_time*t*t*(1.-t)
+	var travel: float = stop_clips[active_stop_index]["distance"]
+	return travel*(1.-pow(1.-t, speed*transition_time/travel))
+
+
+func record_motion(moved: float, delta: float) -> void:
+	if clip == Clip.STAND:
+		return
+	if expected_step > .0004 and moved < expected_step*.45:
+		reset_motion()
+		return
+	clip_travel += maxf(0., moved)
+	if clip == Clip.WALK:
+		clip_travel = fposmod(clip_travel, stride)
+		return
+	clip_time += delta
+	if clip_time >= transition_time-STEP_EPSILON:
+		_enter(Clip.WALK if clip == Clip.START else Clip.STAND)
+
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if not bundle_valid:
+		return
+	review_hud.visible = not close_view
+	var actor: CharacterBody3D = scene.player
+	sprite.visible = (enabled and _in_review_lane() and actor.is_on_floor()
+		and (clip != Clip.STAND or actor.actual_speed < .025))
+	if not sprite.visible:
+		return
+	var frame: Dictionary = stand_frame
+	frame_index = 0
+	match clip:
+		Clip.START, Clip.STOP:
+			var frames: Array = start_clip["frames"] if clip == Clip.START else stop_clips[active_stop_index]["frames"]
+			frame_index = mini(floori(clip_time*fps+STEP_EPSILON), frames.size()-1)
+			frame = frames[frame_index]
+		Clip.WALK:
+			frame_index = mini(floori((clip_travel+STEP_EPSILON)/distance_per_frame), walk_frames.size()-1)
+			frame = walk_frames[frame_index]
+	var camera: Camera3D = scene.camera
+	var anchor: Vector3 = actor.get_global_transform_interpolated().origin
+	# Snap the sprite to the sampled root while physics continues smoothly.
+	# The support foot therefore stays fixed during a held 12 fps drawing.
+	if clip != Clip.STAND:
+		anchor.x = actor.global_position.x - clip_travel + float(frame["root_world_x"])
+	sprite_material.albedo_texture = textures[frame["file"]]
+	sprite.global_transform = Transform3D(camera.global_basis, anchor+camera.global_basis.z*DEPTH_OFFSET)
+	art.hide()
+	actor.avatar.hide()
+	if close_view and camera.global_transform.is_equal_approx(view_camera_at_close):
+		camera.global_position = anchor + Vector3.UP*.78 + camera.global_basis.z*18.
+		view_camera_at_close = camera.global_transform
