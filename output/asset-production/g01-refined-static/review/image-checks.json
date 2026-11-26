@@ -1,0 +1,42 @@
+{
+  "head_only_source_change": [
+    163,
+    116,
+    236,
+    198
+  ],
+  "hair_and_cloth_source_change": [
+    163,
+    138,
+    242,
+    337
+  ],
+  "normal_camera_change_bounds": [
+    [
+      398,
+      316,
+      409,
+      331
+    ],
+    [
+      396,
+      316,
+      409,
+      356
+    ]
+  ],
+  "close_camera_change_bounds": [
+    [
+      446,
+      200,
+      503,
+      269
+    ],
+    [
+      443,
+      200,
+      507,
+      385
+    ]
+  ]
+}
