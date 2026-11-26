@@ -369,7 +369,7 @@ def secondary_motion(phase, amount, secondary):
         if "Skirt" in name:
             side = 0. if "_L_" in name else .5
             sway = math.sin(math.tau*(phase+side-1.25/FPS))
-            flare = math.sin(math.tau*(2*phase-1.6/FPS))
+            flare = math.sin(2*math.tau*(phase-1.6/FPS))
             if name.endswith("_end"):
                 bone.rotation_quaternion = Matrix.Rotation(.038*flare*amount, 3, "X").to_quaternion()
                 continue
@@ -381,7 +381,7 @@ def secondary_motion(phase, amount, secondary):
             rig.set_rotation(bone, orient, hips.head + rest_delta)
         else:
             delay = 1.7/FPS if name.endswith("Tip") or bone.parent.name.startswith("HairJoint") else 1.1/FPS
-            wave = math.sin(math.tau*(2*phase-delay))
+            wave = math.sin(2*math.tau*(phase-delay))
             amplitude = .018 if "Beret" in name else .073 if "Ponytail" in name else .040
             axis_local = bone.bone.matrix_local.to_3x3().inverted() @ Vector((1, 0, 0))
             bone.rotation_quaternion = Matrix.Rotation(amount*amplitude*wave, 3, axis_local).to_quaternion()

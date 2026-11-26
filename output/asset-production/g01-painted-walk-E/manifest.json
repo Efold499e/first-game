@@ -34,7 +34,7 @@
   },
   "stand": {
     "file": "stand.png",
-    "sha256": "cba229c667cbfd245aae7a6e588f0f4ea867c5e238477609397c1589a10766fa",
+    "sha256": "b19df6ca8967ca0046fccdf9c48eaaf28ef752290682a5fe3bd3724a3ef6eddc",
     "root_world_x": 0.0,
     "duration_seconds": 0.08333333333333333,
     "feet": {
@@ -69,7 +69,7 @@
     "frames": [
       {
         "file": "stand.png",
-        "sha256": "cba229c667cbfd245aae7a6e588f0f4ea867c5e238477609397c1589a10766fa",
+        "sha256": "b19df6ca8967ca0046fccdf9c48eaaf28ef752290682a5fe3bd3724a3ef6eddc",
         "root_world_x": 0.0,
         "duration_seconds": 0.08333333333333333,
         "feet": {
@@ -101,7 +101,7 @@
       },
       {
         "file": "start/01.png",
-        "sha256": "b50c861dcd2ce8dd0fa2c3a0e688562233e6e5edcfd1f048a858ba6d1724b696",
+        "sha256": "ddc2e2068fb3240547905b678e54d873cdf19668fb65d1b44096a2439e0e80b9",
         "root_world_x": 0.015000000000000001,
         "duration_seconds": 0.08333333333333333,
         "feet": {
@@ -133,7 +133,7 @@
       },
       {
         "file": "start/02.png",
-        "sha256": "9d1bd0c2b8322bd8ed3a3cff13c852f70df7f4c08b951c6e28711620accc60f5",
+        "sha256": "2501901b8e2a04101106b87da278281844d5f7889903c89ed2e94f455bd144f8",
         "root_world_x": 0.05600000000000001,
         "duration_seconds": 0.08333333333333333,
         "feet": {
@@ -165,7 +165,7 @@
       },
       {
         "file": "start/03.png",
-        "sha256": "3a57c3fcc279febc1e8bc68937b59545b2d7babefe4b9f353c4e577f9361ab87",
+        "sha256": "95c8f09c4a85d42538d4cef14bda9512b57ce8a010c8093275c7c117a3fc3f60",
         "root_world_x": 0.11700000000000002,
         "duration_seconds": 0.08333333333333333,
         "feet": {
@@ -200,7 +200,7 @@
   "walk": [
     {
       "file": "walk/00.png",
-      "sha256": "974e48cfeec9ded33187a2f9fe9af60772dc1563f82bdbdc4a18eb228f0c9345",
+      "sha256": "a256fb15f9922409217ec53348e22ae604ce00bac7c06ec82f13294999daedcb",
       "root_world_x": 0.0,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -232,7 +232,7 @@
     },
     {
       "file": "walk/01.png",
-      "sha256": "77c0599f768695694ad09b41208314bad48f43931bd9c4cc1cd1b3f7a5b8fa8f",
+      "sha256": "7beecd6b1215db8c67b04273c302d614bd759d61e9fc3929c19d455e6d5db883",
       "root_world_x": 0.07999999999999999,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -264,7 +264,7 @@
     },
     {
       "file": "walk/02.png",
-      "sha256": "344dd769d16d8628c6a54c9c3a39b429c7c722abad347fb20226bc3e0baf7892",
+      "sha256": "457f722962759047d3434b8e5d58035f66f3a3e5d4068b788045e40361c11c10",
       "root_world_x": 0.15999999999999998,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -296,7 +296,7 @@
     },
     {
       "file": "walk/03.png",
-      "sha256": "45bc0dbb802aa48c8a690751059c3f2d59543dabc1d3faa79dffcad185a2d74f",
+      "sha256": "49876581fb6164a54287cfc927a352e73989f8f546dc906f4b3c0111f8651119",
       "root_world_x": 0.24,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -328,7 +328,7 @@
     },
     {
       "file": "walk/04.png",
-      "sha256": "2d875e5f85a8f6d8a3f95f409ec133c0767ea0c356357ca94f74bf88d7bab5d9",
+      "sha256": "76bdc0b5a7c6bc57f61606df9164fc0aaa35abc2469a2e2f17ee6c03ba75daf7",
       "root_world_x": 0.31999999999999995,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -360,7 +360,7 @@
     },
     {
       "file": "walk/05.png",
-      "sha256": "ff960103ebf31544c388971007c9b2a5f0fc29d2019b5e874a16ef896c088f09",
+      "sha256": "682b31f4905bed86324c54f5fb49a0f1c8e88cbdfdb36e0c288b62229ee64683",
       "root_world_x": 0.4,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -392,7 +392,7 @@
     },
     {
       "file": "walk/06.png",
-      "sha256": "1fcf57ebdb12b1617e927ea669526e1219cc49c0e70bf4a45c0cea80cb8f8cc2",
+      "sha256": "3f3b50d4d28c44658390cfe71c8d5be84ab85251df8a60cf16e0ec7db7fe86a3",
       "root_world_x": 0.48,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -424,7 +424,7 @@
     },
     {
       "file": "walk/07.png",
-      "sha256": "ecd19426aba8fc7f10f7bb9701e344b5f204d947aea64a50ce212252f20acb57",
+      "sha256": "5fc94afd58e041ff3214279ab27d3830fde31e484f4216cb25798094070616f9",
       "root_world_x": 0.56,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -456,7 +456,7 @@
     },
     {
       "file": "walk/08.png",
-      "sha256": "82c9e5da22612e5a4602f7382ee93f4f6674420f473fad1f3098f4063fce057f",
+      "sha256": "b84d280084f3656703da325a044b2f76b5d84fbd1104f99c574a974c952633ab",
       "root_world_x": 0.6399999999999999,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -488,7 +488,7 @@
     },
     {
       "file": "walk/09.png",
-      "sha256": "2c3ef5efd817816d2c1dcdba18bd03fd6196012d57c4e579ddf25f727003ad7d",
+      "sha256": "2faefcdec645e2d8d9cb6334c5990024975dcd2eeb4f7c0914b6ae8c78140f02",
       "root_world_x": 0.72,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -520,7 +520,7 @@
     },
     {
       "file": "walk/10.png",
-      "sha256": "e78075efe0010bb5675eff5e3c00fc13ea68b26b25513404d0c33dd8b0e3e402",
+      "sha256": "6e9468b2b82a4d63df62844e21ea48fab97c18dcdcde428176a114b40d51654c",
       "root_world_x": 0.8,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -552,7 +552,7 @@
     },
     {
       "file": "walk/11.png",
-      "sha256": "3bca10a4bbf85d840e665d5ec393e0462810cc56dcfde0184ea48636e5d95a74",
+      "sha256": "972a1f21f3c4e863673069b7cd2eb993f4cb523849a75e7de66daef3d47bb4b7",
       "root_world_x": 0.8799999999999999,
       "duration_seconds": 0.08333333333333333,
       "feet": {
@@ -590,7 +590,7 @@
       "frames": [
         {
           "file": "walk/00.png",
-          "sha256": "974e48cfeec9ded33187a2f9fe9af60772dc1563f82bdbdc4a18eb228f0c9345",
+          "sha256": "a256fb15f9922409217ec53348e22ae604ce00bac7c06ec82f13294999daedcb",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -622,7 +622,7 @@
         },
         {
           "file": "stops/00/01.png",
-          "sha256": "855e69b44482d131b1a6a557a7e5de7678d2964559e063cd3be1e608e835e1ff",
+          "sha256": "544c8bc8a3603583112479048cef4cfb4698dee7d931d2e4b4a6023477c221de",
           "root_world_x": 0.07879518818221182,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -654,7 +654,7 @@
         },
         {
           "file": "stops/00/02.png",
-          "sha256": "ccbeddfe362d55a462d7a7e611bc8ea6d80578afe3f4b6174f20e4c8a856db6f",
+          "sha256": "7391be087348e38829e73b1bf5580cad35b1ea9f1ce95b32032e3483609a7edb",
           "root_world_x": 0.15467404143063015,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -686,7 +686,7 @@
         },
         {
           "file": "stops/00/03.png",
-          "sha256": "9281354bb13b22c2d985ad6d8a63c53b282c5d47ac6fb1148d275382cf3af598",
+          "sha256": "b42cd2a8077c2aa96b5d495e6e6de3a50d43c9bceeb5deb05b7c1fc0d4aa44f6",
           "root_world_x": 0.22627843323457872,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -724,7 +724,7 @@
       "frames": [
         {
           "file": "walk/01.png",
-          "sha256": "77c0599f768695694ad09b41208314bad48f43931bd9c4cc1cd1b3f7a5b8fa8f",
+          "sha256": "7beecd6b1215db8c67b04273c302d614bd759d61e9fc3929c19d455e6d5db883",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -756,7 +756,7 @@
         },
         {
           "file": "stops/01/01.png",
-          "sha256": "f1e160dc4a20f2f0824ae1c94401cbb9588d0b910079d4d62a5b896a801d56ca",
+          "sha256": "d03aa26cf2b84001b488715507c3ce4e99c6f52274ebc2787b46f28e0a39f029",
           "root_world_x": 0.07438663735091888,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -788,7 +788,7 @@
         },
         {
           "file": "stops/01/02.png",
-          "sha256": "9bd1a753f0230323c551e9e0e6ff3222d3ed0a00905ab1f2f376e87ada63cea6",
+          "sha256": "aa1390228351cfe79c9378689687676a2c13005e91a167a113b86b4da7f4730f",
           "root_world_x": 0.13639550853789797,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -820,7 +820,7 @@
         },
         {
           "file": "stops/01/03.png",
-          "sha256": "ea8ad9bad4f3368b7014c6af7bf21e8ce7ab7f9fc9c9c7e75d9861d5c444ffa1",
+          "sha256": "203e51a4a84edd295c182f50ba1257c4a87cbe5b355dfc340f0b8ef66aecd4e1",
           "root_world_x": 0.18334998462718152,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -858,7 +858,7 @@
       "frames": [
         {
           "file": "walk/02.png",
-          "sha256": "344dd769d16d8628c6a54c9c3a39b429c7c722abad347fb20226bc3e0baf7892",
+          "sha256": "457f722962759047d3434b8e5d58035f66f3a3e5d4068b788045e40361c11c10",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -890,7 +890,7 @@
         },
         {
           "file": "stops/02/01.png",
-          "sha256": "78c8d3a8e19552c31a92d1138d05da027bef3ddc9c96a7249675b37927740fd7",
+          "sha256": "08a9b8e75c8466e43412b3e11e5f93bef2e42d70d9cc7df7883bea56a9efe325",
           "root_world_x": 0.06564617092752041,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -922,7 +922,7 @@
         },
         {
           "file": "stops/02/02.png",
-          "sha256": "7fb6a4f79d4334ac3edc7c170b33c6b9524aa3a00a1dd19b94fa63addcbd06d0",
+          "sha256": "ca3d476c7bebd7cb3d3809fc40613fa16ce393926c37f7c6722792e251236b6a",
           "root_world_x": 0.10537258300203046,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -954,7 +954,7 @@
         },
         {
           "file": "stops/02/03.png",
-          "sha256": "400a0e9a2076fbb7feb916acfb1cbbd5868a938a3ccf96572ce9d50dcc906e19",
+          "sha256": "034f50d96a6f8a07272e548f738073a901edb3276cc430bf1c15c30a209de9be",
           "root_world_x": 0.124,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -992,7 +992,7 @@
       "frames": [
         {
           "file": "walk/03.png",
-          "sha256": "45bc0dbb802aa48c8a690751059c3f2d59543dabc1d3faa79dffcad185a2d74f",
+          "sha256": "49876581fb6164a54287cfc927a352e73989f8f546dc906f4b3c0111f8651119",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1024,7 +1024,7 @@
         },
         {
           "file": "stops/03/01.png",
-          "sha256": "4c2b59a4620137a20f6dc314bcf927d898424f02614a0e8955b1405acaea7a3c",
+          "sha256": "44d154dbecdeb9d1009add3fb8b4e3ebeeef38df58a228e53faf6ab996f01cc6",
           "root_world_x": 0.0704463045123425,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1056,7 +1056,7 @@
         },
         {
           "file": "stops/03/02.png",
-          "sha256": "cd1bf2b509860ab71ddf68c0235d5fe5443fcbe1251f7208f41d43b981c87022",
+          "sha256": "ad15be0149e0db7901335035a5dc9364c4f29bb3afad87fef6a2308d0de06e39",
           "root_world_x": 0.12159000251041328,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1088,7 +1088,7 @@
         },
         {
           "file": "stops/03/03.png",
-          "sha256": "a2886bb9f031e14bfc8b6606ce18fded8148bdc8134d79f50fcdfe44839599da",
+          "sha256": "d15fdea8cb7c110395d83e8fe820e057a54b9332209fc76cff62795d9e182ef3",
           "root_world_x": 0.15303287873739785,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1126,7 +1126,7 @@
       "frames": [
         {
           "file": "walk/04.png",
-          "sha256": "2d875e5f85a8f6d8a3f95f409ec133c0767ea0c356357ca94f74bf88d7bab5d9",
+          "sha256": "76bdc0b5a7c6bc57f61606df9164fc0aaa35abc2469a2e2f17ee6c03ba75daf7",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1158,7 +1158,7 @@
         },
         {
           "file": "stops/04/01.png",
-          "sha256": "b55bac520f4b72cb327923e4bdb3e264c01a7d887ff2f4187eff1a5d0fb4a5c9",
+          "sha256": "8e325b889d954357d778a006f089f81a08e0fed45e712a626408a7d553f1653d",
           "root_world_x": 0.0704463045123425,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1190,7 +1190,7 @@
         },
         {
           "file": "stops/04/02.png",
-          "sha256": "9bdfe52b20a1f6afed820f8fe1ee73cb3caf0a98a8fc1921ef7fedc7232effe6",
+          "sha256": "36b4bb8822834fae4237176215ef6546c9707dca4763a1795670ab87047e0847",
           "root_world_x": 0.12159000251041328,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1222,7 +1222,7 @@
         },
         {
           "file": "stops/04/03.png",
-          "sha256": "5e6299c9b0fa9614ca8aac3c639026c380f1eb54b63d918588e142e2c5156b45",
+          "sha256": "8ee105064e406b0b9354e2b076082dd75d13fcb490d0b38eca8a1bb33d244519",
           "root_world_x": 0.15303287873739785,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1260,7 +1260,7 @@
       "frames": [
         {
           "file": "walk/05.png",
-          "sha256": "ff960103ebf31544c388971007c9b2a5f0fc29d2019b5e874a16ef896c088f09",
+          "sha256": "682b31f4905bed86324c54f5fb49a0f1c8e88cbdfdb36e0c288b62229ee64683",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1292,7 +1292,7 @@
         },
         {
           "file": "stops/05/01.png",
-          "sha256": "7f55132cb897582b432cdf27311b8229dc4eed08841b27598b13c4c9526abf74",
+          "sha256": "fd3f627ab04f8f5589daaca3a19b2adf3251144e03955d62b68fde8917c0ca2a",
           "root_world_x": 0.0704463045123425,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1324,7 +1324,7 @@
         },
         {
           "file": "stops/05/02.png",
-          "sha256": "651b22a4819fc6b119f44b5e5dc9afea9bf6e850cb9ae1a1cfc000e7110c9d94",
+          "sha256": "bdd4c67b07405bccb35609a1d746778f19e40fdc754e49b4c4c6632c3d2a7573",
           "root_world_x": 0.12159000251041328,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1356,7 +1356,7 @@
         },
         {
           "file": "stops/05/03.png",
-          "sha256": "432aa1e9a157261e9ef42ea70e7ab3e3853d513c88195bd479646e8175d3d3f8",
+          "sha256": "0e4831f054910f968fa56d5a19874b5c3f52a1709830965aa07e403279563994",
           "root_world_x": 0.15303287873739785,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1394,7 +1394,7 @@
       "frames": [
         {
           "file": "walk/06.png",
-          "sha256": "1fcf57ebdb12b1617e927ea669526e1219cc49c0e70bf4a45c0cea80cb8f8cc2",
+          "sha256": "3f3b50d4d28c44658390cfe71c8d5be84ab85251df8a60cf16e0ec7db7fe86a3",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1426,7 +1426,7 @@
         },
         {
           "file": "stops/06/01.png",
-          "sha256": "2ca077e5669499cc7e2df3ca72aa8b49c88d176764b448e9cc31fa3d559f4c94",
+          "sha256": "5b8ddd022cffcfb3a4e5492ea2093498041ab9c754107ee873fef21dab6c6024",
           "root_world_x": 0.07879518818221182,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1458,7 +1458,7 @@
         },
         {
           "file": "stops/06/02.png",
-          "sha256": "3ef651d4a54bc8d9b7de35fd9d95dd5c8902d6f535a47779bddbf84d3a514267",
+          "sha256": "af14a9a38748ff25049023901f61a5e3146a2c7e6c206461ef72de5dc86fd12d",
           "root_world_x": 0.15467404143063015,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1490,7 +1490,7 @@
         },
         {
           "file": "stops/06/03.png",
-          "sha256": "41482cb2ceaa3534cb176b5464387b1b9d04f8f683a727d846c6af6668042f81",
+          "sha256": "ea45f15956e32ffa5aebec2b4ec012ac941a0e6b669cf7f5a8912b1e4a55b562",
           "root_world_x": 0.22627843323457872,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1528,7 +1528,7 @@
       "frames": [
         {
           "file": "walk/07.png",
-          "sha256": "ecd19426aba8fc7f10f7bb9701e344b5f204d947aea64a50ce212252f20acb57",
+          "sha256": "5fc94afd58e041ff3214279ab27d3830fde31e484f4216cb25798094070616f9",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1560,7 +1560,7 @@
         },
         {
           "file": "stops/07/01.png",
-          "sha256": "db7e827f4a0e1a984410748e5494b799b5861cba653ee8f363322c8c0b2891dd",
+          "sha256": "589f172981cf81657edcbe1aeca370aef9389dd6515b588b50a63a90e556bd06",
           "root_world_x": 0.07438663735091885,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1592,7 +1592,7 @@
         },
         {
           "file": "stops/07/02.png",
-          "sha256": "1717802e22f03e633d37508d2180c53ebb6a531c657a91a89550ab2307fbb4a2",
+          "sha256": "a17e179b122b83b6f4b14abb4d1d9c31f5f6b89f6ae24f0bac0b790e41b5b0b8",
           "root_world_x": 0.13639550853789792,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1624,7 +1624,7 @@
         },
         {
           "file": "stops/07/03.png",
-          "sha256": "faccdf91e5b582eae85c2cf90e6dd2fbb41dfcb8161552ad65acf6631c337ae1",
+          "sha256": "370a2e004efb46fb7fd1bcc5dc2b133692d0e46ec0aaf7c9aba4f45e07793e93",
           "root_world_x": 0.18334998462718144,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1662,7 +1662,7 @@
       "frames": [
         {
           "file": "walk/08.png",
-          "sha256": "82c9e5da22612e5a4602f7382ee93f4f6674420f473fad1f3098f4063fce057f",
+          "sha256": "b84d280084f3656703da325a044b2f76b5d84fbd1104f99c574a974c952633ab",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1694,7 +1694,7 @@
         },
         {
           "file": "stops/08/01.png",
-          "sha256": "a7c5b0d92f4269ea74f1af492a5f8e18de883655163ba4d5fa4b3b9169e464fa",
+          "sha256": "22db803d88b795040b1340b3f84919dcd9ff9ef8ad98172e90bfb8a21786eb70",
           "root_world_x": 0.06564617092752043,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1726,7 +1726,7 @@
         },
         {
           "file": "stops/08/02.png",
-          "sha256": "e73a9842a1459c0bf5edaa4977386e8162263284cf7eb68a0c1367a6af7a654e",
+          "sha256": "2ff0d1a0725484451669736f072df0711d5ae60f47a170b17d55021da6b7d3aa",
           "root_world_x": 0.10537258300203053,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1758,7 +1758,7 @@
         },
         {
           "file": "stops/08/03.png",
-          "sha256": "d10d91ee36925832af49249c44dd1366f1a10a729724ca970cf5212cb64d9daf",
+          "sha256": "85f5b04eb84f4131781a4d6fe8c85f0480bfe6b3f2403a3683fb96b155a80e97",
           "root_world_x": 0.1240000000000001,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1796,7 +1796,7 @@
       "frames": [
         {
           "file": "walk/09.png",
-          "sha256": "2c3ef5efd817816d2c1dcdba18bd03fd6196012d57c4e579ddf25f727003ad7d",
+          "sha256": "2faefcdec645e2d8d9cb6334c5990024975dcd2eeb4f7c0914b6ae8c78140f02",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1828,7 +1828,7 @@
         },
         {
           "file": "stops/09/01.png",
-          "sha256": "e64f42f5da9a9e1ae32cc00605e2a8771046a73a00ed2f982a0bab0aa2256f38",
+          "sha256": "566cc9373b3322e4c1f19e7fd388a6d1794eac5fa27da0fad3e6550cd50272cf",
           "root_world_x": 0.0704463045123425,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1860,7 +1860,7 @@
         },
         {
           "file": "stops/09/02.png",
-          "sha256": "d483d582689032665540da698868dd23b17f4c2a599835439254f3749fa99a62",
+          "sha256": "4401fc394db2f844dd0e02fef8f8d8ec76c4b2ea95e8a580de2e8f7e0f1dd0ad",
           "root_world_x": 0.12159000251041328,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1892,7 +1892,7 @@
         },
         {
           "file": "stops/09/03.png",
-          "sha256": "868ad08c030ce481235fee59864ae61b29729b649c37fec5f15aaf06a2d84694",
+          "sha256": "47d862a65251585b8e1e68128b0a0f167f125f2b8d3129181532e42c0421506d",
           "root_world_x": 0.15303287873739785,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1930,7 +1930,7 @@
       "frames": [
         {
           "file": "walk/10.png",
-          "sha256": "e78075efe0010bb5675eff5e3c00fc13ea68b26b25513404d0c33dd8b0e3e402",
+          "sha256": "6e9468b2b82a4d63df62844e21ea48fab97c18dcdcde428176a114b40d51654c",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1962,7 +1962,7 @@
         },
         {
           "file": "stops/10/01.png",
-          "sha256": "8ffd254a8c92e9416f2828d6d5c2abc466ba35a93dd667565caf99d7e9e57459",
+          "sha256": "1e1ccab55a1b6198e194739adaf52febe133e317e05bcf475d8bd23daca75207",
           "root_world_x": 0.0704463045123425,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -1994,7 +1994,7 @@
         },
         {
           "file": "stops/10/02.png",
-          "sha256": "2ae30be30a8a0fe1249ab963640a0ee6e01320a693f51b88f40ea8f8112c0473",
+          "sha256": "b47c707f2c656dae1748fb21cc4f7e3ac0516bf8b75389702c571370a2efb3b2",
           "root_world_x": 0.12159000251041328,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -2026,7 +2026,7 @@
         },
         {
           "file": "stops/10/03.png",
-          "sha256": "dd8566a6062e468a7350a112e019db5034cb7ab7a3e996d71fd28c21674abd8f",
+          "sha256": "320b9d7d34c20bf613de49d7f1e03e105306740c558c2d4748805af854f41bf9",
           "root_world_x": 0.15303287873739785,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -2064,7 +2064,7 @@
       "frames": [
         {
           "file": "walk/11.png",
-          "sha256": "3bca10a4bbf85d840e665d5ec393e0462810cc56dcfde0184ea48636e5d95a74",
+          "sha256": "972a1f21f3c4e863673069b7cd2eb993f4cb523849a75e7de66daef3d47bb4b7",
           "root_world_x": 0.0,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -2096,7 +2096,7 @@
         },
         {
           "file": "stops/11/01.png",
-          "sha256": "7c4f0be1e59999a9cf1cd2ca013600bc59d00a86ba54c73eb31606b6d01549e8",
+          "sha256": "2b188ee62a5b3b5af14ac16e0897697578d9cc2fc2c21a2139d5fe5508558fb4",
           "root_world_x": 0.0704463045123425,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -2128,7 +2128,7 @@
         },
         {
           "file": "stops/11/02.png",
-          "sha256": "09cc516d2d914940084293e6b373aa0b07519c07cc8a6b8aee58e091d1325c24",
+          "sha256": "7d0f43827cb1d1f2f506726fe3671374bf1ca8d8cd72283283d645de6bd5680b",
           "root_world_x": 0.12159000251041328,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -2160,7 +2160,7 @@
         },
         {
           "file": "stops/11/03.png",
-          "sha256": "a6af37a1eedf4658da34b373551e23531067dc6f79ab5277ba7abeb537ff0e2d",
+          "sha256": "8e49af041f73975f7b82ea6a0cf4523d7f14ecf726e6f2251fb0699983b9f544",
           "root_world_x": 0.15303287873739785,
           "duration_seconds": 0.08333333333333333,
           "feet": {
@@ -2281,5 +2281,5 @@
       }
     ]
   },
-  "blend_sha256": "95fd3233a861cf28254d12f89f6552e9df19301722f8fc2b12b55e5c32b9bc18"
+  "blend_sha256": "f2cffc48a4fe32feb19f35c68fa99d21ec2e623b727c3648b1682100bed1686b"
 }
