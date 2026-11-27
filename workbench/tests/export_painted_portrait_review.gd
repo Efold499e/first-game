@@ -38,6 +38,7 @@ func _run() -> void:
 		push_error("Run the portrait review with --painted-preview.")
 		quit(1)
 		return
+	preview.idle_overlay.clear()
 	preview.review_hud.hide()
 	preview.review_hud.modulate = Color(1, 1, 1, 0)
 	world.player.reset_at(world.p(12.61, 5.60, .15))

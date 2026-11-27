@@ -26,6 +26,11 @@ var stop_clips: Array
 var textures: Dictionary[String, Texture2D] = {}
 var baseline_textures: Dictionary[String, Texture2D]
 var refined_textures: Dictionary[String, Texture2D]
+var idle_overlay: Dictionary
+var idle_textures: Dictionary[String, Texture2D]
+var idle_time: float = 0.
+var idle_index: int = 0
+var start_idle_index: int = 0
 var showing_refined: bool = false
 var sprite: MeshInstance3D
 var sprite_material: StandardMaterial3D
@@ -73,6 +78,7 @@ func _ready() -> void:
 			if not refined_textures.is_empty():
 				showing_refined = true
 				textures = refined_textures
+				_load_refined_idle(refined_root.path_join("idle-integration"))
 		else:
 			push_error("The refined appearance is missing or uses different walk settings.")
 	_configure_sprite(manifest["camera"])
@@ -105,6 +111,30 @@ func _load_textures(root: String, frames: Array) -> Dictionary[String, Texture2D
 		png.generate_mipmaps()
 		loaded[file] = ImageTexture.create_from_image(png)
 	return loaded
+
+
+func _load_refined_idle(path: String) -> void:
+	var manifest_path: String = path.path_join("manifest.json")
+	if not FileAccess.file_exists(manifest_path):
+		return
+	var candidate: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+	if (not candidate is Dictionary or candidate.get("version") != 1
+		or candidate.get("fps") != fps or candidate["idle"].size() != 30
+		or candidate["start"].size() != start_clip["frames"].size()
+		or candidate["stops"].size() != stop_clips.size()):
+		push_error("The refined idle assets do not match the walk clips.")
+		return
+	var frames: Array = candidate["idle"].duplicate()
+	frames.append_array(candidate["start"].slice(1))
+	for i: int in range(stop_clips.size()):
+		var stop: Array = candidate["stops"][i]
+		if stop.size() != stop_clips[i]["frames"].size():
+			push_error("A refined idle exit clip is incomplete.")
+			return
+		frames.append_array(stop.slice(1))
+	idle_textures = _load_textures(path, frames)
+	if not idle_textures.is_empty():
+		idle_overlay = candidate
 
 
 func _update_controls() -> void:
@@ -151,6 +181,11 @@ func reset_motion() -> void:
 
 
 func _enter(next: Clip) -> void:
+	if next == Clip.START:
+		start_idle_index = idle_index
+	elif next == Clip.STAND:
+		idle_time = 0.
+		idle_index = 0
 	clip = next
 	clip_time = 0.
 	clip_travel = 0.
@@ -216,6 +251,26 @@ func record_motion(moved: float, delta: float) -> void:
 		_enter(Clip.WALK if clip == Clip.START else Clip.STAND)
 
 
+func _refined_idle_texture(delta: float) -> Texture2D:
+	if not showing_refined or idle_overlay.is_empty():
+		return null
+	var frame: Dictionary = {}
+	match clip:
+		Clip.STAND:
+			var frames: Array = idle_overlay["idle"]
+			idle_index = mini(floori(idle_time*fps), frames.size()-1)
+			frame = frames[idle_index]
+			idle_time = fposmod(idle_time+delta, frames.size()/fps)
+		Clip.START:
+			frame = (idle_overlay["idle"][start_idle_index] if frame_index == 0
+				else idle_overlay["start"][frame_index])
+		Clip.STOP:
+			frame = idle_overlay["stops"][active_stop_index][frame_index]
+	if frame.is_empty():
+		return null
+	return idle_textures[frame["file"]]
+
+
 func _process(delta: float) -> void:
 	super._process(delta)
 	if not bundle_valid:
@@ -242,7 +297,8 @@ func _process(delta: float) -> void:
 	# The support foot therefore stays fixed during a held 12 fps drawing.
 	if clip != Clip.STAND:
 		anchor.x = actor.global_position.x - clip_travel + float(frame["root_world_x"])
-	sprite_material.albedo_texture = textures[frame["file"]]
+	var refined_idle: Texture2D = _refined_idle_texture(delta)
+	sprite_material.albedo_texture = refined_idle if refined_idle else textures[frame["file"]]
 	sprite.global_transform = Transform3D(camera.global_basis, anchor+camera.global_basis.z*DEPTH_OFFSET)
 	art.hide()
 	actor.avatar.hide()

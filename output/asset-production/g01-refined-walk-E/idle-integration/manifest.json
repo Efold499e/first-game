@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "fps": 12,
+  "motion_manifest_sha256": "80e4eaabdd673520e0f5ea595fab2478460271336f06c5268f7966ff58d42703",
+  "idle": [
+    {
+      "file": "loop/00.png",
+      "sha256": "935b5f9306db1fe5e2d4041bd2461f43e4ac077c75b44ac8d12864b921a75e28"
+    },
+    {
+      "file": "loop/01.png",
+      "sha256": "b06ce2206450c2ef19d017debd24840df72656c56403b3b879d6c13d4011327d"
+    },
+    {
+      "file": "loop/02.png",
+      "sha256": "37b27443a1a6f4bc725985e284b894acafcfc9379eb71de6e5a17b45acc22261"
+    },
+    {
+      "file": "loop/03.png",
+      "sha256": "9943a1aa8686732a8a9de1737b2369b3a75f466c222514b8441f335ad74c5119"
+    },
+    {
+      "file": "loop/04.png",
+      "sha256": "ac7e2aab308003ae6fb4f24980648d49c831e8f56b3ddc88f45f16a3be173194"
+    },
+    {
+      "file": "loop/05.png",
+      "sha256": "b785b670663ddd92d9a4657651704b0bb0183b0748ae55a288e51e66becbd737"
+    },
+    {
+      "file": "loop/06.png",
+      "sha256": "510b491562bd354238181b763ba4e4bc779cdeb6a800f86bdbdda2b76e8f239e"
+    },
+    {
+      "file": "loop/07.png",
+      "sha256": "c0ccc8cbd7e85231eca4f60ca7f03ff02e2f3a1d049b902f57256e0dd221c296"
+    },
+    {
+      "file": "loop/08.png",
+      "sha256": "77a0491118f921956b0f22e9f7151b2d8d27dbd12144bfee29f977ca152386b9"
+    },
+    {
+      "file": "loop/09.png",
+      "sha256": "a48718693042bb8c69946149d662280c5b17f2300f18099ba4c392327c2047e9"
+    },
+    {
+      "file": "loop/10.png",
+      "sha256": "64afad5b37de33bf06bd85b4f31a9c8b1d84a8284ff6d47446d4d902c556b95c"
+    },
+    {
+      "file": "loop/11.png",
+      "sha256": "34dcd4afb4ffb56bc8137661bbfec3010b3de8a8af03e1e3a5d070f724681878"
+    },
+    {
+      "file": "loop/12.png",
+      "sha256": "172e96d039ded4823ba5471f4cd62f038c051193b47b374653ca80fc50c82631"
+    },
+    {
+      "file": "loop/13.png",
+      "sha256": "9241914820e5a640d8a81a4fee42e155371e5d4d3e1cf1ba80a34feb8b02a6fb"
+    },
+    {
+      "file": "loop/14.png",
+      "sha256": "f48addec70a0a638688ee77ae457ae0aa9e562d6f9d925805033169a31541da2"
+    },
+    {
+      "file": "loop/15.png",
+      "sha256": "c5359ba63cf817d333eb2df941b38ec962f290dca1caf5eee88d6644a94ac0a3"
+    },
+    {
+      "file": "loop/16.png",
+      "sha256": "26592582caf68516323e56195f60d8bdac09f9996f5009f6d4e8fcb030deb52f"
+    },
+    {
+      "file": "loop/17.png",
+      "sha256": "81fc260822103e2efc56cb0c98b218f3f01c3b175b17cf532ed834c80b19bd58"
+    },
+    {
+      "file": "loop/18.png",
+      "sha256": "dbf714e99ca61d9447f1bcecbb5490a0ec00eb665b85a6c610067c0fbc94e71e"
+    },
+    {
+      "file": "loop/19.png",
+      "sha256": "7c562fb98ed90f98d5859c3ec8003198a7b8238dae8ffbb84092cd621cc5a0c4"
+    },
+    {
+      "file": "loop/20.png",
+      "sha256": "332883b4b1772bd82e12e90bd2481ebc5aab5e096f9c8bfc819d48547a3f9768"
+    },
+    {
+      "file": "loop/21.png",
+      "sha256": "88b880e166ee1f0496c5edfc991d48cd8fa4501911a79697f7997fc28307575f"
+    },
+    {
+      "file": "loop/22.png",
+      "sha256": "0d58fa6b07221f74538bc13cef8a13cbcb712cf5738f63e86d5d2161b3bb4211"
+    },
+    {
+      "file": "loop/23.png",
+      "sha256": "3a2ca700cab15edea0b9e3ef0bc44ab7a2710fd19eb1d0c8c86143e07ae1ac5f"
+    },
+    {
+      "file": "loop/24.png",
+      "sha256": "ae94978c223a2312655ed0c93198ef082ad77d5c49e1d3a5fbdbddd57bc33b6e"
+    },
+    {
+      "file": "loop/25.png",
+      "sha256": "473c901d6c230e0c9f30bca3825ad07a6c3b500de5223f182646857566dd642d"
+    },
+    {
+      "file": "loop/26.png",
+      "sha256": "f7ad74a66f94d6927624918b40f816c72f16507b446149524c4136c6e99697d9"
+    },
+    {
+      "file": "loop/27.png",
+      "sha256": "fac5a9fe1a67a322110acae95d6bd9c5ea215a9e55ae27ca10cdffe46d1a7bbe"
+    },
+    {
+      "file": "loop/28.png",
+      "sha256": "6875e85465fb442e4849800545ed7031f8ea4694b933179ca9c05c648058a306"
+    },
+    {
+      "file": "loop/29.png",
+      "sha256": "01ce03912f1c4cf0092b8e253ae96676eac59a89aee22b64fcba697fed766fef"
+    }
+  ],
+  "start": [
+    {},
+    {
+      "file": "start/01.png",
+      "sha256": "05f5e7bd6a0d08ba6bd022c0dbbb5592c61e44639c7ddb84f7d725d4cd455e2d"
+    },
+    {
+      "file": "start/02.png",
+      "sha256": "72da753d5be0c61dc470d6595dde9b8e56e12b4916ac0cb2ab7d05c203975d13"
+    },
+    {
+      "file": "start/03.png",
+      "sha256": "f583e6a8ee3f326bf519aca37720284fde1491cfbf31ef15cc7ef6a1349f452f"
+    }
+  ],
+  "stops": [
+    [
+      {},
+      {
+        "file": "stops/00/01.png",
+        "sha256": "c8f52dcff6c37b13f6659fce911de566483b6e7e8c6721178ae64ee004effaf1"
+      },
+      {
+        "file": "stops/00/02.png",
+        "sha256": "c87a17b5628a05fe4b3d1444075e07d9bd4b645878b743e7f3c18b282f6242b7"
+      },
+      {
+        "file": "stops/00/03.png",
+        "sha256": "3b07b7d4a4331f7babb661e2208c500208d42c584d83947ea4b5d1cc1d269918"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/01/01.png",
+        "sha256": "e1212994c98d7b4d37bc501abada744db2a9cd004add75ee151b02755efc2c03"
+      },
+      {
+        "file": "stops/01/02.png",
+        "sha256": "d57ec7820f8dd9c2f2c506b0ffb6970febdeeca273a060dc124c3bd34af8749b"
+      },
+      {
+        "file": "stops/01/03.png",
+        "sha256": "e9b1ba038c1e99d5006824d379650b44b05495df69fd1d41c19618883950093d"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/02/01.png",
+        "sha256": "bbed2345aa0c583c09b510104e15db728669d51a2373c0dc5990ff9a190b025a"
+      },
+      {
+        "file": "stops/02/02.png",
+        "sha256": "b76ffc891fd4c8232ad847e7d4a06d14e520ad4114f1367e6905eee2a5b7b7fd"
+      },
+      {
+        "file": "stops/02/03.png",
+        "sha256": "23a6195a8dd17873daa4bcab09f2ec783580b8341994fdff6f4fd15eb66049a6"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/03/01.png",
+        "sha256": "7b74c85eccce73c4abb159ea0877d8df8d6a8b85a4c7cd444f3863a542e9717d"
+      },
+      {
+        "file": "stops/03/02.png",
+        "sha256": "eaae556b6e7a455a486d5f3532c14a3b75ec9edfafd2d9172870296bc20724de"
+      },
+      {
+        "file": "stops/03/03.png",
+        "sha256": "9fb78114e71d22044bccdb7dc248419f78ce8cdce975edb89c054c84896c48ed"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/04/01.png",
+        "sha256": "493c16f2023647ada53d205a3a7b6b2feed2c334d001c26253e002f2bd9aefb3"
+      },
+      {
+        "file": "stops/04/02.png",
+        "sha256": "8287d42ac999b9a41b8f933f8d567adbaa807eea6555a80558a7468e86996f6d"
+      },
+      {
+        "file": "stops/04/03.png",
+        "sha256": "1a19bdb4c543f2479f777efa0c688be41571e30ef2fc220ce58e73ef175c7873"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/05/01.png",
+        "sha256": "d5562510f103b52acdef48453a262d9e2b497157caf3a398f60fc402bab103c1"
+      },
+      {
+        "file": "stops/05/02.png",
+        "sha256": "65803b81915bf34010fef6bcc568146e3a4cd868f2b192b7cb93dbf43abfe220"
+      },
+      {
+        "file": "stops/05/03.png",
+        "sha256": "92ea74b3c0b6345f6787576f8b37d34a58135a27f8e5185a082708f166be1f07"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/06/01.png",
+        "sha256": "6299f2e8aa9513a25fedca490415a57523bc5cefb69602d225e2674c42394d6a"
+      },
+      {
+        "file": "stops/06/02.png",
+        "sha256": "3665227d43042acc06d89733fe3b1008b6c850a32a8799cce7ea696b96187eac"
+      },
+      {
+        "file": "stops/06/03.png",
+        "sha256": "10deeb4b6243531b6db812cdb4c34e70dbb05dac4a2aad1044e6d958fbb3375d"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/07/01.png",
+        "sha256": "50e8cb82485d29466e90c34656814041b0e1f868d789283e49cb0ab62de053b3"
+      },
+      {
+        "file": "stops/07/02.png",
+        "sha256": "261ae5b195ffe43b70e0a2dec5667b21033392545354c4dc8cee1bfa094b9643"
+      },
+      {
+        "file": "stops/07/03.png",
+        "sha256": "8af1fe85ba6d211ee01c01805981ec5553633cada2a5ed2b1a10504dae309eac"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/08/01.png",
+        "sha256": "4a2140580fe9e0f510b52ff3fac4c327dc5c4cb90ad092a29f8e16f66a993d58"
+      },
+      {
+        "file": "stops/08/02.png",
+        "sha256": "f261cce24c71a1e2f68594a87898919785ef65fa9434ada762683a780d2ff8ed"
+      },
+      {
+        "file": "stops/08/03.png",
+        "sha256": "e85191d64c2cb96d8b0cd7fbca7435a5e629b44a17884dda41b15aeb44cdc646"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/09/01.png",
+        "sha256": "4066788e035ec41d4fbb4c6f5d31d64f39ecf4ba99c79f61d01817b6b0360fb1"
+      },
+      {
+        "file": "stops/09/02.png",
+        "sha256": "3b0d2ff70b2395b355d999a33ab7c2853c31ec0377cfc1504d475948094ed196"
+      },
+      {
+        "file": "stops/09/03.png",
+        "sha256": "2c59404ac0d40c2a4f2266069c22f49210309bafc4c472abb4ebf06a08f32d4c"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/10/01.png",
+        "sha256": "2dc16ccf01ae280ccae97cee4145704c417584af26ffda07a51859993bedce7a"
+      },
+      {
+        "file": "stops/10/02.png",
+        "sha256": "2ac02091ef261503d133013afbee2590100d8927af13359684d4e06b27e6bbd5"
+      },
+      {
+        "file": "stops/10/03.png",
+        "sha256": "378784e99eac6c29bbf4e7020ed7e6cf7cf8725d03d00c6103cdb131c41ccbde"
+      }
+    ],
+    [
+      {},
+      {
+        "file": "stops/11/01.png",
+        "sha256": "6c00dc747d9c551d03b5ee3df584b074b8fd1cff81687175b4ca0bd8ae215ae9"
+      },
+      {
+        "file": "stops/11/02.png",
+        "sha256": "03ee449a5b9db556e0851c589041f595119aa72a0f60283118b9373340d40af6"
+      },
+      {
+        "file": "stops/11/03.png",
+        "sha256": "2632f6c919913f73fb413ba90ab32ee582a3e74ff046680a62aa5e94505c0b4c"
+      }
+    ]
+  ],
+  "checks": {
+    "start": {
+      "minimum_sole_world": 0.0004913687007501721,
+      "max_interior_ankle_change_world": 0.026210874632368396
+    },
+    "stops/00": {
+      "minimum_sole_world": -3.323861164972186e-05,
+      "max_interior_ankle_change_world": 0.026210783485661606
+    },
+    "stops/01": {
+      "minimum_sole_world": 0.0005503147258423269,
+      "max_interior_ankle_change_world": 0.02621073333710604
+    },
+    "stops/02": {
+      "minimum_sole_world": 0.0007767432252876461,
+      "max_interior_ankle_change_world": 0.02621069568026561
+    },
+    "stops/03": {
+      "minimum_sole_world": 0.0006340807885862887,
+      "max_interior_ankle_change_world": 0.026210854587340845
+    },
+    "stops/04": {
+      "minimum_sole_world": 0.0004337130521889776,
+      "max_interior_ankle_change_world": 0.026210818798688345
+    },
+    "stops/05": {
+      "minimum_sole_world": 4.1646035242592916e-07,
+      "max_interior_ankle_change_world": 0.026210845245097973
+    },
+    "stops/06": {
+      "minimum_sole_world": -0.00017376351752318442,
+      "max_interior_ankle_change_world": 0.026210767251639875
+    },
+    "stops/07": {
+      "minimum_sole_world": 0.0002800435177050531,
+      "max_interior_ankle_change_world": 0.026210683247331664
+    },
+    "stops/08": {
+      "minimum_sole_world": 0.0006310442113317549,
+      "max_interior_ankle_change_world": 0.026210718429760967
+    },
+    "stops/09": {
+      "minimum_sole_world": 0.0004699067503679544,
+      "max_interior_ankle_change_world": 0.02621075000343294
+    },
+    "stops/10": {
+      "minimum_sole_world": 0.00022582791280001402,
+      "max_interior_ankle_change_world": 0.026210746346638045
+    },
+    "stops/11": {
+      "minimum_sole_world": -0.0015263853128999472,
+      "max_interior_ankle_change_world": 0.026210838411731652
+    }
+  },
+  "blend_sha256": "812d1ccab6adf3b1f3b2a0008058b7e7109951445735e20f42d81e2421794f54"
+}

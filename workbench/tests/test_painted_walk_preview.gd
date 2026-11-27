@@ -93,6 +93,16 @@ func _probe_appearance_switch() -> void:
 		and preview.sprite_material.albedo_texture == preview.refined_textures[file])
 
 
+func _probe_idle_loop() -> void:
+	var origin: Vector3 = world.player.global_position
+	var seen: Dictionary = {}
+	for tick: int in range(roundi(Engine.physics_ticks_per_second*2.6)):
+		await _tick()
+		seen[preview.idle_index] = true
+	_check("C plays all 30 idle frames at a fixed ground position",
+		seen.size() == 30 and world.player.global_position.distance_to(origin) < .001)
+
+
 func _run() -> void:
 	create_timer(25).timeout.connect(func() -> void: quit(2))
 	root.content_scale_size = Vector2i(960, 600)
@@ -114,6 +124,12 @@ func _run() -> void:
 		if not report["C starts with a complete and distinct frame set"]:
 			quit(1)
 			return
+		_check("C loads the accepted idle and twelve exit overlays",
+			not preview.idle_overlay.is_empty() and preview.idle_overlay["stops"].size() == 12)
+		if not report["C loads the accepted idle and twelve exit overlays"]:
+			quit(1)
+			return
+		await _probe_idle_loop()
 	var baseline_basis: Basis = world.camera.global_basis
 	var baseline_size: float = world.camera.size
 	var anchor: Vector3 = world.player.position
@@ -127,11 +143,15 @@ func _run() -> void:
 	var held_root_drift: float = 0.
 	var speed_error: float = 0.
 	var captured_step := false
+	var matched_idle_entry := false
 	_key(KEY_D, true)
 	for index: int in range(roundi(Engine.physics_ticks_per_second * 3.3)):
 		await _tick()
 		if preview.clip == preview.Clip.START:
 			starts[preview.frame_index] = true
+			if refined_mode and preview.frame_index == 0:
+				var entry: String = preview.idle_overlay["idle"][preview.start_idle_index]["file"]
+				matched_idle_entry = matched_idle_entry or preview.sprite_material.albedo_texture == preview.idle_textures[entry]
 		if preview.clip == preview.Clip.WALK:
 			var frame: int = preview.frame_index
 			var file: String = preview.walk_frames[frame]["file"]
@@ -153,6 +173,8 @@ func _run() -> void:
 				if refined_mode:
 					await _probe_appearance_switch()
 	_check("all four start poses used", starts.size() == 4)
+	if refined_mode:
+		_check("start keeps the displayed idle frame before the new transition", matched_idle_entry)
 	_check("all twelve walk poses and at least two seams used", walking.size() == 12 and cycles >= 2)
 	_check("walk speed follows asset stride", speed_error < .002, "max_error=%.6f" % speed_error)
 	_check("held pose keeps its visual root", held_root_drift < .001, "max_world=%.6f" % held_root_drift)
@@ -162,12 +184,16 @@ func _run() -> void:
 	var stop_frames: Dictionary = {}
 	var entered_stop_at: int = -1
 	var final_tick: int = -1
+	var matched_stop_overlay := false
 	for index: int in range(roundi(Engine.physics_ticks_per_second * .65)):
 		await _tick()
 		if preview.clip == preview.Clip.STOP:
 			if entered_stop_at < 0:
 				entered_stop_at = index
 			stop_frames[preview.frame_index] = true
+			if refined_mode and preview.frame_index > 0:
+				var ending: String = preview.idle_overlay["stops"][preview.active_stop_index][preview.frame_index]["file"]
+				matched_stop_overlay = matched_stop_overlay or preview.sprite_material.albedo_texture == preview.idle_textures[ending]
 		if preview.clip == preview.Clip.STAND:
 			final_tick = index
 			break
@@ -178,6 +204,10 @@ func _run() -> void:
 	for index: int in range(8):
 		await _tick()
 	_check("movement settles at the new position", stopped.distance_to(world.player.position) < .001)
+	if refined_mode:
+		var restored: String = preview.idle_overlay["idle"][preview.idle_index]["file"]
+		_check("phase-matched ending uses the new poses and returns to C idle",
+			matched_stop_overlay and preview.sprite_material.albedo_texture == preview.idle_textures[restored])
 
 	_key(KEY_F10, true)
 	await _tick()
