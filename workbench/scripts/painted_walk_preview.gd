@@ -13,6 +13,7 @@ var active_stop_index: int = 0
 var clip_time: float = 0.
 var clip_travel: float = 0.
 var expected_step: float = 0.
+var finished_stop_this_tick: bool = false
 var stride: float
 var speed: float
 var transition_time: float
@@ -126,6 +127,16 @@ func _load_refined_idle(path: String) -> void:
 		return
 	var frames: Array = candidate["idle"].duplicate()
 	frames.append_array(candidate["start"].slice(1))
+	var walk_override: Array = candidate.get("walk", [])
+	if not walk_override.is_empty():
+		if walk_override.size() != walk_frames.size():
+			push_error("The refined arm pass is missing walk poses.")
+			return
+		for i: int in range(walk_frames.size()):
+			if walk_override[i]["file"] != walk_frames[i]["file"]:
+				push_error("The refined arm pass does not match the walk phases.")
+				return
+		frames.append_array(walk_override)
 	for i: int in range(stop_clips.size()):
 		var stop: Array = candidate["stops"][i]
 		if stop.size() != stop_clips[i]["frames"].size():
@@ -135,6 +146,9 @@ func _load_refined_idle(path: String) -> void:
 	idle_textures = _load_textures(path, frames)
 	if not idle_textures.is_empty():
 		idle_overlay = candidate
+		for frame: Dictionary in walk_override:
+			var file: String = frame["file"]
+			refined_textures[file] = idle_textures[file]
 
 
 func _update_controls() -> void:
@@ -178,6 +192,7 @@ func reset_motion() -> void:
 	_enter(Clip.STAND)
 	active_stop_index = 0
 	expected_step = 0.
+	finished_stop_this_tick = false
 
 
 func _enter(next: Clip) -> void:
@@ -200,6 +215,7 @@ func _in_review_lane() -> bool:
 
 func plan_horizontal_velocity(direction: Vector3, fallback: Vector3, running: bool, delta: float) -> Vector3:
 	expected_step = 0.
+	finished_stop_this_tick = false
 	var actor: CharacterBody3D = scene.player
 	if (running or not _in_review_lane() or actor.locomotion_locked or not actor.is_on_floor()
 		or not actor.control_enabled or actor.input_suspended):
@@ -248,6 +264,7 @@ func record_motion(moved: float, delta: float) -> void:
 		return
 	clip_time += delta
 	if clip_time >= transition_time-STEP_EPSILON:
+		finished_stop_this_tick = clip == Clip.STOP
 		_enter(Clip.WALK if clip == Clip.START else Clip.STAND)
 
 
@@ -277,8 +294,9 @@ func _process(delta: float) -> void:
 		return
 	review_hud.visible = not close_view
 	var actor: CharacterBody3D = scene.player
+	# On the terminal stop tick, actual_speed still includes the final bit of travel.
 	sprite.visible = (enabled and _in_review_lane() and actor.is_on_floor()
-		and (clip != Clip.STAND or actor.actual_speed < .025))
+		and (clip != Clip.STAND or finished_stop_this_tick or actor.actual_speed < .025))
 	if not sprite.visible:
 		return
 	var frame: Dictionary = stand_frame

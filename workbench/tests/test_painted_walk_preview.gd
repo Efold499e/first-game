@@ -62,11 +62,33 @@ func _probe_stop_entries() -> void:
 		for tick: int in range(ceili(Engine.physics_ticks_per_second/preview.fps)+3):
 			await _tick()
 			if preview.clip == preview.Clip.STOP:
-				if preview.active_stop_index == phase:
+				var file: String = preview.walk_frames[phase]["file"]
+				if (preview.active_stop_index == phase and preview.frame_index == 0
+					and preview.sprite_material.albedo_texture == preview.textures[file]):
 					exercised[phase] = true
 				break
-	_check("phase-aware stop selects all twelve entry clips", exercised.size() == 12,
+	_check("all twelve stop entries share their contact frame with the walk", exercised.size() == 12,
 		"%d/12 %s" % [exercised.size(), exercised.keys()])
+
+
+func _probe_short_release() -> void:
+	var flashes: Array[String] = []
+	for hold: float in [.05, .14, .23, .34, .40, .49, .58, .66, .75, .84]:
+		world.player.reset_at(world.p(9.25, 5.6, .15))
+		world.player.facing = Vector2.RIGHT
+		for index: int in range(8):
+			await _tick()
+		_key(KEY_D, true)
+		for index: int in range(roundi(Engine.physics_ticks_per_second * hold)):
+			await _tick()
+		_key(KEY_D, false)
+		for index: int in range(ceili(Engine.physics_ticks_per_second * .84)):
+			await _tick()
+			if not preview.sprite.visible or world.player.avatar.visible or preview.art.visible:
+				flashes.append("hold=%.2f tick=%d clip=%d speed=%.4f" %
+					[hold, index, preview.clip, world.player.actual_speed])
+	_check("short presses stay on the painted character through release",
+		flashes.is_empty(), str(flashes))
 
 
 func _probe_appearance_switch() -> void:
@@ -104,7 +126,7 @@ func _probe_idle_loop() -> void:
 
 
 func _run() -> void:
-	create_timer(25).timeout.connect(func() -> void: quit(2))
+	create_timer(60).timeout.connect(func() -> void: quit(2))
 	root.content_scale_size = Vector2i(960, 600)
 	world = load("res://main.tscn").instantiate()
 	root.add_child(world)
@@ -129,6 +151,11 @@ func _run() -> void:
 		if not report["C loads the accepted idle and twelve exit overlays"]:
 			quit(1)
 			return
+		_check("C uses the fitted arm motion on all twelve walk poses",
+			preview.idle_overlay.get("walk", []).size() == 12
+			and preview.walk_frames.all(func(frame: Dictionary) -> bool:
+				var file: String = frame["file"]
+				return preview.refined_textures[file] == preview.idle_textures.get(file)))
 		await _probe_idle_loop()
 	var baseline_basis: Basis = world.camera.global_basis
 	var baseline_size: float = world.camera.size
@@ -247,6 +274,7 @@ func _run() -> void:
 	_check("unsupported direction restores the normal character", not preview.sprite.visible and world.player.avatar.visible,
 		"facing=%s, suspended=%s" % [world.player.facing, world.player.input_suspended])
 	await _probe_stop_entries()
+	await _probe_short_release()
 
 	if not capture_root.is_empty():
 		var output := FileAccess.open(capture_root.path_join("engine-checks.json"), FileAccess.WRITE)

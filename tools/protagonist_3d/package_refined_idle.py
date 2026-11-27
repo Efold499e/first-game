@@ -21,7 +21,10 @@ def main():
     assert manifest["blend_sha256"] == sha(BUNDLE/"g01-idle-transitions.blend")
     assert len(manifest["idle"]) == 30
     assert len(manifest["start"]) == 4 and len(manifest["stops"]) == 12
-    entries = manifest["idle"] + manifest["start"][1:]
+    assert len(manifest["walk"]) == 12
+    startup = manifest["start_wrist_offsets"]
+    assert all(abs(startup[1][side][1] - startup[0][side][1]) > .004 for side in ("L", "R"))
+    entries = manifest["idle"] + manifest["walk"] + manifest["start"][1:]
     for stop in manifest["stops"]:
         assert len(stop) == 4
         entries.extend(stop[1:])
