@@ -65,7 +65,32 @@ func _probe_stop_entries() -> void:
 				if preview.active_stop_index == phase:
 					exercised[phase] = true
 				break
-	_check("phase-aware stop selects all twelve entry clips", exercised.size() == 12, "%d/12" % exercised.size())
+	_check("phase-aware stop selects all twelve entry clips", exercised.size() == 12,
+		"%d/12 %s" % [exercised.size(), exercised.keys()])
+
+
+func _probe_appearance_switch() -> void:
+	var prior_x: float = world.player.position.x
+	var prior_progress: float = preview.clip_travel
+	_key(KEY_F11, true)
+	await _tick()
+	_key(KEY_F11, false)
+	await _tick()
+	await _tick()
+	var file: String = preview.walk_frames[preview.frame_index]["file"]
+	_check("F11 switches to A while the walk continues",
+		not preview.showing_refined and preview.clip == preview.Clip.WALK
+		and world.player.position.x > prior_x and preview.clip_travel > prior_progress
+		and preview.sprite_material.albedo_texture == preview.baseline_textures[file])
+	_key(KEY_F11, true)
+	await _tick()
+	_key(KEY_F11, false)
+	await _tick()
+	await _tick()
+	file = preview.walk_frames[preview.frame_index]["file"]
+	_check("F11 restores the C animation",
+		preview.showing_refined and preview.clip == preview.Clip.WALK
+		and preview.sprite_material.albedo_texture == preview.refined_textures[file])
 
 
 func _run() -> void:
@@ -81,6 +106,14 @@ func _run() -> void:
 	for index: int in range(12):
 		await _tick()
 	_check("painted standing pose owns the visual", preview.sprite.visible and not world.player.avatar.visible)
+	var refined_mode := "--refined-walk" in OS.get_cmdline_user_args()
+	if refined_mode:
+		_check("C starts with a complete and distinct frame set", preview.showing_refined
+			and preview.baseline_textures.size() == preview.refined_textures.size()
+			and preview.baseline_textures["stand.png"] != preview.refined_textures["stand.png"])
+		if not report["C starts with a complete and distinct frame set"]:
+			quit(1)
+			return
 	var baseline_basis: Basis = world.camera.global_basis
 	var baseline_size: float = world.camera.size
 	var anchor: Vector3 = world.player.position
@@ -117,6 +150,8 @@ func _run() -> void:
 			if not captured_step and frame == 4:
 				await _capture("normal-walk")
 				captured_step = true
+				if refined_mode:
+					await _probe_appearance_switch()
 	_check("all four start poses used", starts.size() == 4)
 	_check("all twelve walk poses and at least two seams used", walking.size() == 12 and cycles >= 2)
 	_check("walk speed follows asset stride", speed_error < .002, "max_error=%.6f" % speed_error)
@@ -167,7 +202,8 @@ func _run() -> void:
 			await _capture("play-%03d" % images)
 			last_key = key
 	_check("close camera follows without changing travel direction",
-		world.camera.global_basis.is_equal_approx(baseline_basis) and world.player.position.x > stopped.x)
+		world.camera.global_basis.is_equal_approx(baseline_basis) and world.player.position.x > stopped.x,
+		"x=%.3f, close_start=%.3f, suspended=%s" % [world.player.position.x, stopped.x, world.player.input_suspended])
 	_key(KEY_F5, true)
 	await _tick()
 	_key(KEY_F5, false)
@@ -178,7 +214,8 @@ func _run() -> void:
 	for index: int in range(16):
 		await _tick()
 	_key(KEY_A, false)
-	_check("unsupported direction restores the normal character", not preview.sprite.visible and world.player.avatar.visible)
+	_check("unsupported direction restores the normal character", not preview.sprite.visible and world.player.avatar.visible,
+		"facing=%s, suspended=%s" % [world.player.facing, world.player.input_suspended])
 	await _probe_stop_entries()
 
 	if not capture_root.is_empty():

@@ -2,6 +2,7 @@ extends "res://scripts/g01_preview.gd"
 ## E-facing painted sprite and authored root curves for the optional art review.
 
 const BUNDLE := "res://../output/asset-production/g01-painted-walk-E"
+const REFINED_BUNDLE := "res://../output/asset-production/g01-refined-walk-E"
 const DEPTH_OFFSET := .16
 const STEP_EPSILON := .00002
 enum Clip { STAND, START, WALK, STOP }
@@ -23,6 +24,9 @@ var start_clip: Dictionary
 var walk_frames: Array
 var stop_clips: Array
 var textures: Dictionary[String, Texture2D] = {}
+var baseline_textures: Dictionary[String, Texture2D]
+var refined_textures: Dictionary[String, Texture2D]
+var showing_refined: bool = false
 var sprite: MeshInstance3D
 var sprite_material: StandardMaterial3D
 var review_hud: PanelContainer
@@ -57,22 +61,68 @@ func _ready() -> void:
 			push_error("A painted stop animation is incomplete.")
 			return
 		frames.append_array(stop["frames"])
+	baseline_textures = _load_textures(root, frames)
+	if baseline_textures.is_empty():
+		return
+	textures = baseline_textures
+	if "--refined-walk" in OS.get_cmdline_user_args():
+		var refined_root: String = ProjectSettings.globalize_path(REFINED_BUNDLE)
+		var candidate: Variant = JSON.parse_string(FileAccess.get_file_as_string(refined_root.path_join("manifest.json")))
+		if _compatible_appearance(manifest, candidate):
+			refined_textures = _load_textures(refined_root, frames)
+			if not refined_textures.is_empty():
+				showing_refined = true
+				textures = refined_textures
+		else:
+			push_error("The refined appearance is missing or uses different walk settings.")
+	_configure_sprite(manifest["camera"])
+	scene.player.walk_driver = self
+	review_hud = controls.get_parent().get_parent()
+	_update_controls()
+	bundle_valid = true
+
+
+func _compatible_appearance(baseline: Dictionary, candidate: Variant) -> bool:
+	if not candidate is Dictionary:
+		return false
+	for key: String in ["version", "fps", "cycle_seconds", "stride_world", "transition_seconds", "camera"]:
+		if baseline[key] != candidate.get(key):
+			return false
+	return true
+
+
+func _load_textures(root: String, frames: Array) -> Dictionary[String, Texture2D]:
+	var loaded: Dictionary[String, Texture2D] = {}
 	for frame: Dictionary in frames:
 		var file: String = frame["file"]
-		if textures.has(file):
+		if loaded.has(file):
 			continue
 		var png := Image.load_from_file(root.path_join(file))
 		if png == null or png.is_empty():
 			push_error("Unable to load painted frame " + file)
-			return
+			return {}
 		png.fix_alpha_edges()
 		png.generate_mipmaps()
-		textures[file] = ImageTexture.create_from_image(png)
-	_configure_sprite(manifest["camera"])
-	scene.player.walk_driver = self
-	review_hud = controls.get_parent().get_parent()
+		loaded[file] = ImageTexture.create_from_image(png)
+	return loaded
+
+
+func _update_controls() -> void:
 	controls.text = "G01 三渲二 · D 起步和行走，松键收步 · F9 比较诊断人物 · F10 近景 · F5 复位"
-	bundle_valid = true
+	if not refined_textures.is_empty():
+		var version: String = "C 版精修" if showing_refined else "A 版原模型"
+		controls.text = "G01 %s · D 起步和行走，松键收步 · F10 近景 · F11 切换外观 · F5 复位" % version
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if (event is InputEventKey and event.pressed and not event.echo
+		and event.physical_keycode == KEY_F11 and not refined_textures.is_empty()):
+		showing_refined = not showing_refined
+		textures = refined_textures if showing_refined else baseline_textures
+		_update_controls()
+		get_viewport().set_input_as_handled()
+		return
+	super._unhandled_key_input(event)
 
 
 func _configure_sprite(camera_data: Dictionary) -> void:

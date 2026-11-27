@@ -1,0 +1,501 @@
+{
+  "checked_unique_rgba_frames": 52,
+  "visible_layer_pixels": {
+    "R": 2529,
+    "G": 711,
+    "B": 332
+  },
+  "asset_bounding_boxes": {
+    "stand.png": {
+      "alpha_bbox": [
+        165,
+        116,
+        242,
+        339
+      ],
+      "sha256": "8071d01b1993e59d66ae0a320e6f6002866d0acb3bfc41662635bbef6c7d2990"
+    },
+    "start/01.png": {
+      "alpha_bbox": [
+        165,
+        118,
+        242,
+        339
+      ],
+      "sha256": "0a8b6653d7a3e39dfbd986767fa423d9f95098e1b194eae38867e62be549a796"
+    },
+    "start/02.png": {
+      "alpha_bbox": [
+        166,
+        120,
+        259,
+        339
+      ],
+      "sha256": "f3ed4d70bd186fc0e84b0c919fcf4270e96d1862fafad6bbded1f8d12edc6a2d"
+    },
+    "start/03.png": {
+      "alpha_bbox": [
+        167,
+        123,
+        274,
+        339
+      ],
+      "sha256": "e999cc09835f6219fbf49d9a0d64063205b940a02835342af1b5c9120aa923c1"
+    },
+    "walk/00.png": {
+      "alpha_bbox": [
+        165,
+        125,
+        274,
+        339
+      ],
+      "sha256": "13354b4fea2bc93d15e3b558c89daf1f9dfce19a3a6053ccd742326e42f877ac"
+    },
+    "walk/01.png": {
+      "alpha_bbox": [
+        153,
+        123,
+        262,
+        339
+      ],
+      "sha256": "4d335da281c17084a99df3c1bd107f48e8d1938943d5deb5b6bd5c1a1b9dc024"
+    },
+    "walk/02.png": {
+      "alpha_bbox": [
+        151,
+        121,
+        251,
+        337
+      ],
+      "sha256": "2b5f662ce52a1e98bb117bd88d4b9f147b56b66ee8969a4c1637e97891fa98c5"
+    },
+    "walk/03.png": {
+      "alpha_bbox": [
+        169,
+        120,
+        240,
+        331
+      ],
+      "sha256": "02eed9674b14cc293fee210e2b9e1dbe52d80aab0f9a205d7bb4b91a096e778f"
+    },
+    "walk/04.png": {
+      "alpha_bbox": [
+        168,
+        121,
+        252,
+        328
+      ],
+      "sha256": "d4123e01a4dfdf8c034859062b4067e5224207801657eb416625b974e60537e9"
+    },
+    "walk/05.png": {
+      "alpha_bbox": [
+        167,
+        124,
+        271,
+        334
+      ],
+      "sha256": "c2d65142db06e86fd7e72fca1d056fa6f8c986532ab24a4a9d87c9fc6040e59e"
+    },
+    "walk/06.png": {
+      "alpha_bbox": [
+        165,
+        125,
+        274,
+        339
+      ],
+      "sha256": "9dfd9e120fd25d11d21a22a5a253b93dcd94d2c80d6fd6457e908c811691379c"
+    },
+    "walk/07.png": {
+      "alpha_bbox": [
+        153,
+        123,
+        263,
+        339
+      ],
+      "sha256": "9ea816692d0fdcf838f811098aca0430d9c0546fe599356bd3b88bf36f0c87f4"
+    },
+    "walk/08.png": {
+      "alpha_bbox": [
+        151,
+        121,
+        251,
+        339
+      ],
+      "sha256": "b2330a47d7349356dde77999e363903ec178a56846b2a18adb958d93425d4efc"
+    },
+    "walk/09.png": {
+      "alpha_bbox": [
+        169,
+        120,
+        241,
+        339
+      ],
+      "sha256": "3e7d59aa45f549dc4e9dfeaba4e1c56ec82195219762e567a063f9c967723645"
+    },
+    "walk/10.png": {
+      "alpha_bbox": [
+        168,
+        121,
+        252,
+        339
+      ],
+      "sha256": "b3e0a531ecbf694db04e6e3c37ae2ff315220173713b682032b779bc7daea39c"
+    },
+    "walk/11.png": {
+      "alpha_bbox": [
+        167,
+        124,
+        271,
+        339
+      ],
+      "sha256": "73b5270f2c33525ee2faa67bf4cd87450deca431cc075e45126b8e0d82f01eda"
+    },
+    "stops/00/01.png": {
+      "alpha_bbox": [
+        157,
+        123,
+        263,
+        337
+      ],
+      "sha256": "5371a32ac3c09c7c54cd8b9583e4f6d214f680152d82f2b1c2dd539d194b8a72"
+    },
+    "stops/00/02.png": {
+      "alpha_bbox": [
+        166,
+        120,
+        251,
+        332
+      ],
+      "sha256": "10d752f5f7cd87e84104584bb6b69db5136baf110bb4c343f5b773655cc83424"
+    },
+    "stops/00/03.png": {
+      "alpha_bbox": [
+        165,
+        118,
+        242,
+        335
+      ],
+      "sha256": "f8d1afa0d9bcab1203bbd8731f6793c9c5f40c195d054b8cfb5f58090779e156"
+    },
+    "stops/01/01.png": {
+      "alpha_bbox": [
+        146,
+        122,
+        251,
+        337
+      ],
+      "sha256": "eb3f83aa4d395f400552f4d2f1ee9e572a2b1413b8835420e52903b3fc246b79"
+    },
+    "stops/01/02.png": {
+      "alpha_bbox": [
+        161,
+        120,
+        242,
+        332
+      ],
+      "sha256": "a869830abc8b371c2f4e50c02728670bd292e2c6321a4a3c5dd3a0dee62c9766"
+    },
+    "stops/01/03.png": {
+      "alpha_bbox": [
+        165,
+        117,
+        242,
+        335
+      ],
+      "sha256": "f07e83ed5a9ed0b36f2a0b7d420737f9b0986d55f50c97ffd27d87b140c38526"
+    },
+    "stops/02/01.png": {
+      "alpha_bbox": [
+        151,
+        121,
+        241,
+        334
+      ],
+      "sha256": "474860a3cd656cfd05c28537cf6dde4315045223d0ba2d05cc2fa3b7d47d34e9"
+    },
+    "stops/02/02.png": {
+      "alpha_bbox": [
+        166,
+        119,
+        241,
+        331
+      ],
+      "sha256": "66758a96ec877e2710176641da263069a803d1cbb61ff5a4791e12afd6cf6920"
+    },
+    "stops/02/03.png": {
+      "alpha_bbox": [
+        166,
+        117,
+        242,
+        335
+      ],
+      "sha256": "158bbe693087d35ae4a67729d68c710b695390afb39e97914180bb1363326bca"
+    },
+    "stops/03/01.png": {
+      "alpha_bbox": [
+        168,
+        120,
+        242,
+        331
+      ],
+      "sha256": "7a9a9655c9a371c02308d7659932f1d0cd8ff27afff722362ebb37ecd86f46bb"
+    },
+    "stops/03/02.png": {
+      "alpha_bbox": [
+        167,
+        118,
+        241,
+        339
+      ],
+      "sha256": "45dbccf6376a50b1324d736006ff38294f481b66c211f47da9940d8ae11d9ff1"
+    },
+    "stops/03/03.png": {
+      "alpha_bbox": [
+        166,
+        117,
+        242,
+        339
+      ],
+      "sha256": "211111e9321a93197340009ca588ab5c29674021326350f982be9a9a9283e45f"
+    },
+    "stops/04/01.png": {
+      "alpha_bbox": [
+        168,
+        121,
+        249,
+        330
+      ],
+      "sha256": "de5c06cd597fc9d1e52ec75f5c7a1e6a0541e7e2589f9012aff8c9b154f93176"
+    },
+    "stops/04/02.png": {
+      "alpha_bbox": [
+        167,
+        119,
+        241,
+        339
+      ],
+      "sha256": "916805e6c2d90c535d6b0781fd22cb06f0f3ac9f2f3d03b9f22b07442d682306"
+    },
+    "stops/04/03.png": {
+      "alpha_bbox": [
+        166,
+        117,
+        242,
+        339
+      ],
+      "sha256": "e485d1d6c34b561e459644503b4577d609f4d93f3e200544a1d3f219b9492e61"
+    },
+    "stops/05/01.png": {
+      "alpha_bbox": [
+        166,
+        122,
+        253,
+        332
+      ],
+      "sha256": "82ebdcb5d237a28c00e5cf6fa050aff1c5329ff9600f471596a9605c2cdf7d5b"
+    },
+    "stops/05/02.png": {
+      "alpha_bbox": [
+        159,
+        120,
+        241,
+        339
+      ],
+      "sha256": "d4f15aaae92119a1f6e979176dcf949e432d839be34041046f41b2b37cfbe1f7"
+    },
+    "stops/05/03.png": {
+      "alpha_bbox": [
+        165,
+        117,
+        242,
+        339
+      ],
+      "sha256": "d6bd984e39281bafb63782c4dc997511c8e9aa3b880a056b0d5bcca8af45ec66"
+    },
+    "stops/06/01.png": {
+      "alpha_bbox": [
+        157,
+        123,
+        263,
+        339
+      ],
+      "sha256": "a577bf1fdb017962a1e37237c6ec731faa0abc8f97f7a3ad437f6319d05d1206"
+    },
+    "stops/06/02.png": {
+      "alpha_bbox": [
+        166,
+        120,
+        251,
+        339
+      ],
+      "sha256": "3defb48d9302f06d145b798ebb810868b4ccb44de2c8d8641ba0c17e441769c0"
+    },
+    "stops/06/03.png": {
+      "alpha_bbox": [
+        165,
+        118,
+        242,
+        339
+      ],
+      "sha256": "112cdf6f85e6d48df82ceb611fdf8467f761fb46af8a84616a88db18fda36f53"
+    },
+    "stops/07/01.png": {
+      "alpha_bbox": [
+        146,
+        122,
+        251,
+        339
+      ],
+      "sha256": "6ceb5c58e28e622eb67fc74344da6b39455c6ff1da454fd4ea20b5b041b909ef"
+    },
+    "stops/07/02.png": {
+      "alpha_bbox": [
+        161,
+        120,
+        242,
+        339
+      ],
+      "sha256": "695920eed2a6afe744e2aecb9063f5941ae1df212c802479dd79edb463cfa2e5"
+    },
+    "stops/07/03.png": {
+      "alpha_bbox": [
+        165,
+        117,
+        242,
+        339
+      ],
+      "sha256": "1a39d8af00b4753b001ffd6ac2ad7d21f67677809f71d6a6bf6f6e13276d7713"
+    },
+    "stops/08/01.png": {
+      "alpha_bbox": [
+        151,
+        121,
+        241,
+        339
+      ],
+      "sha256": "2889673a667c6a25eabff46d74aa805b077b2122567803383718ebcd67949565"
+    },
+    "stops/08/02.png": {
+      "alpha_bbox": [
+        166,
+        119,
+        241,
+        339
+      ],
+      "sha256": "40ec9ef0e9d7091182b87ef35a9af8d15c3958f9d0e7bed892050d4227a3ce2c"
+    },
+    "stops/08/03.png": {
+      "alpha_bbox": [
+        166,
+        117,
+        242,
+        339
+      ],
+      "sha256": "d906c238dd7d4c325c381c399075c5c66af0f0498790fa587570a4f8a99a4203"
+    },
+    "stops/09/01.png": {
+      "alpha_bbox": [
+        168,
+        120,
+        242,
+        339
+      ],
+      "sha256": "2a22a9b863eeb4038e9e7b37dca8201d392bac0a9bea0332917afd4f060aea5d"
+    },
+    "stops/09/02.png": {
+      "alpha_bbox": [
+        167,
+        118,
+        241,
+        338
+      ],
+      "sha256": "766519b876e11758c008eb932b6ba934fc2053f6abe5200803b02c67bc5ed8a9"
+    },
+    "stops/09/03.png": {
+      "alpha_bbox": [
+        166,
+        117,
+        242,
+        332
+      ],
+      "sha256": "123a91d7b217e414a3631499b9f47abc55a504de316de86af3fc69a4fa61be15"
+    },
+    "stops/10/01.png": {
+      "alpha_bbox": [
+        168,
+        121,
+        249,
+        339
+      ],
+      "sha256": "69b938ce2507cde1c3d3d30e2e19a72d40a2b1df3a59332e540d8ce978b6315d"
+    },
+    "stops/10/02.png": {
+      "alpha_bbox": [
+        167,
+        119,
+        241,
+        339
+      ],
+      "sha256": "a7f90f864e1040bcc0cacc7bd33e1cd47e68066f21e6393b297b8657fe3ccb8a"
+    },
+    "stops/10/03.png": {
+      "alpha_bbox": [
+        166,
+        117,
+        242,
+        332
+      ],
+      "sha256": "53d47a647ad0a83e1628299305213b55d4190e7ad17f48dbc869c2b52f9b99f1"
+    },
+    "stops/11/01.png": {
+      "alpha_bbox": [
+        166,
+        122,
+        253,
+        339
+      ],
+      "sha256": "44f6d9ca20fb26f49b8542da4cbb991e2fc42da7bbe6a8331b4bd17edf4b735d"
+    },
+    "stops/11/02.png": {
+      "alpha_bbox": [
+        159,
+        120,
+        241,
+        339
+      ],
+      "sha256": "3be2aabfc20ed0c55e347aba586457b14b1eba7c9e8c353ebebdb94df974a789"
+    },
+    "stops/11/03.png": {
+      "alpha_bbox": [
+        165,
+        117,
+        242,
+        332
+      ],
+      "sha256": "e79ece58f864671c20fe909707337228f34b7b446c10d5dc312def82b7197018"
+    }
+  },
+  "engine": {
+    "checks": {
+      "C starts with a complete and distinct frame set": true,
+      "F11 restores the C animation": true,
+      "F11 switches to A while the walk continues": true,
+      "actual body moved at the normal camera": true,
+      "all four start poses used": true,
+      "all four stop poses used and ends standing": true,
+      "all twelve walk poses and at least two seams used": true,
+      "close camera follows without changing travel direction": true,
+      "close camera keeps the same projection direction": true,
+      "held pose keeps its visual root": true,
+      "movement settles at the new position": true,
+      "painted standing pose owns the visual": true,
+      "phase-aware stop selects all twelve entry clips": true,
+      "preview bundle loaded": true,
+      "release starts a phase-matched stop within one sample": true,
+      "reset clears transition and restores overview": true,
+      "unsupported direction restores the normal character": true,
+      "walk speed follows asset stride": true
+    },
+    "close_capture_frames": 25
+  }
+}

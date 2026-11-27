@@ -19,7 +19,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def audit_bundle(manifest):
+def audit_bundle(manifest, output):
     frames = [manifest["stand"], *manifest["start"]["frames"], *manifest["walk"]]
     assert len(manifest["walk"]) == 12
     assert len(manifest["start"]["frames"]) == 4
@@ -37,7 +37,7 @@ def audit_bundle(manifest):
     checked = {}
     for frame in frames:
         filename = frame["file"]
-        path = OUTPUT / filename
+        path = output / filename
         assert sha(path) == frame["sha256"], filename
         if filename in checked:
             continue
@@ -49,8 +49,8 @@ def audit_bundle(manifest):
             assert box and box[0] > 0 and box[1] > 0 and box[2] < canvas[0] and box[3] < canvas[1], filename
             checked[filename] = {"alpha_bbox": box, "sha256": frame["sha256"]}
     assert len({frame["sha256"] for frame in manifest["walk"]}) == 12
-    assert sha(OUTPUT / "g01-painted-walk-E.blend") == manifest["blend_sha256"]
-    layer_path = OUTPUT / manifest["layer_review"]["file"]
+    assert sha(output / manifest.get("blend_file", "g01-painted-walk-E.blend")) == manifest["blend_sha256"]
+    layer_path = output / manifest["layer_review"]["file"]
     with Image.open(layer_path) as layers:
         assert layers.mode == "RGBA" and layers.size == canvas
         layer_pixels = {channel: sum(layers.getchannel(channel).histogram()[224:]) for channel in ("R", "G", "B")}
@@ -91,7 +91,7 @@ def proportion_board():
     canvas.convert("RGB").save(REVIEW / "proportion-comparison.png")
 
 
-def contact_sheet(manifest):
+def contact_sheet(manifest, output):
     canvas = Image.new("RGBA", (1060, 718), "#eee9e4")
     draw = ImageDraw.Draw(canvas)
     title = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 26)
@@ -101,7 +101,7 @@ def contact_sheet(manifest):
         x = 20 + (index % 6) * 174
         y = 58 + (index // 6) * 235
         draw.rounded_rectangle((x, y, x+156, y+204), 5, fill=("#c9c5c2" if index < 6 else "#846e6c"))
-        with Image.open(OUTPUT / frame["file"]) as image:
+        with Image.open(output / frame["file"]) as image:
             resized = image.resize((242, 242), Image.Resampling.LANCZOS)
             canvas.alpha_composite(resized, (x-43, y-41))
         supported = " / ".join(side for side in ("L", "R") if frame["feet"][side]["supported"])
@@ -111,18 +111,18 @@ def contact_sheet(manifest):
         x = 23 + index * 130
         y = 595
         draw.rounded_rectangle((x, y, x+107, y+108), 5, fill="#c9c5c2")
-        with Image.open(OUTPUT / frame["file"]) as image:
+        with Image.open(output / frame["file"]) as image:
             resized = image.resize((129, 129), Image.Resampling.LANCZOS)
             canvas.alpha_composite(resized, (x-10, y-16))
-    canvas.convert("RGB").save(REVIEW / "contact-sheet.png")
+    canvas.convert("RGB").save(output / "review/contact-sheet.png")
 
 
-def package_engine_capture(path):
+def package_engine_capture(path, review):
     report = json.loads((path / "engine-checks.json").read_text(encoding="utf-8"))
     assert all(report["checks"].values()), report["checks"]
     for name in ("normal-stand", "normal-walk", "close-stand"):
         with Image.open(path / (name + ".png")) as image:
-            image.save(REVIEW / (name + ".png"))
+            image.save(review / (name + ".png"))
     frames = []
     for filename in sorted(path.glob("play-*.png")):
         with Image.open(filename) as screenshot:
@@ -131,7 +131,7 @@ def package_engine_capture(path):
     durations = [round((i+1)*100/12)*10 - round(i*100/12)*10 for i in range(len(frames))]
     durations[0] += 230
     durations[-1] += 330
-    frames[0].save(REVIEW / "walk-in-godot.gif", save_all=True, append_images=frames[1:],
+    frames[0].save(review / "walk-in-godot.gif", save_all=True, append_images=frames[1:],
                    duration=durations, loop=0, disposal=2)
     return {"checks": report["checks"], "close_capture_frames": len(frames)}
 
@@ -139,14 +139,18 @@ def package_engine_capture(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--capture", type=Path)
+    parser.add_argument("--bundle", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    manifest = json.loads((OUTPUT / "manifest.json").read_text(encoding="utf-8"))
-    report = audit_bundle(manifest)
-    proportion_board()
-    contact_sheet(manifest)
+    output = args.bundle.resolve()
+    review = output / "review"
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    report = audit_bundle(manifest, output)
+    if output == OUTPUT:
+        proportion_board()
+    contact_sheet(manifest, output)
     if args.capture:
-        report["engine"] = package_engine_capture(args.capture)
-    (REVIEW / "checks.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        report["engine"] = package_engine_capture(args.capture, review)
+    (review / "checks.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"Verified {report['checked_unique_rgba_frames']} RGBA frames and three visible layer masks.")
 
 
