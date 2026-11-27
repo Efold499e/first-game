@@ -1,0 +1,177 @@
+{
+  "source_model_sha256": "da6f5d1083828986c77d363f83a79329ab8ae4cce39ba50c9626a5c7a1db6c55",
+  "raw": {
+    "Idle_relaxed": {
+      "source": "assets\\references\\motion\\kinemiq\\Idle_relaxed.fbx",
+      "sha256": "4e6581cf8173167ed64a6c69e66394d9299ea00addd3118dfd3760bc1e7f8925",
+      "source_fps": 30,
+      "source_bake_range": [
+        1.0,
+        76.0
+      ],
+      "source_rig": "UE4_MANNEQUIN",
+      "target_rig": "VROID",
+      "retarget_report": "'Stock_Idle_relaxed' - 76 frames in 0.1s\nCharacters face different directions; motion rotated by -180 degrees (Auto Facing).",
+      "baked_frame_range": [
+        1.0,
+        31.0
+      ],
+      "contact": {
+        "L": {
+          "sole_min_world": -0.000539674365427345,
+          "sole_max_world": -0.00018978837761096656,
+          "ankle_range_world": [
+            0.0028430521488189697,
+            0.0008475184440612793,
+            0.00017431378364562988
+          ],
+          "first_ankle_world": [
+            -0.2276117503643036,
+            0.10984212905168533,
+            0.07900282740592957
+          ]
+        },
+        "R": {
+          "sole_min_world": 0.0004474418528843671,
+          "sole_max_world": 0.000770209648180753,
+          "ankle_range_world": [
+            0.0028498321771621704,
+            0.0008573532104492188,
+            0.0002930760383605957
+          ],
+          "first_ankle_world": [
+            0.1990758329629898,
+            -0.17818883061408997,
+            0.07956725358963013
+          ]
+        }
+      }
+    },
+    "Walk_forwards": {
+      "source": "assets\\references\\motion\\walk_forwards_kinemiq_cc0.fbx",
+      "sha256": "1b266cd12c96ebcb3df1f374962621434ed7bebba6e157d475ed13984cd86374",
+      "source_fps": 30,
+      "source_bake_range": [
+        1.0,
+        40.0
+      ],
+      "source_rig": "UE4_MANNEQUIN",
+      "target_rig": "VROID",
+      "retarget_report": "'Stock_Walk_forwards' - 40 frames in 0.1s\nCharacters face different directions; motion rotated by 180 degrees (Auto Facing).",
+      "baked_frame_range": [
+        1.0,
+        16.600000381469727
+      ],
+      "contact": {
+        "L": {
+          "sole_min_world": -0.0014725553337484598,
+          "sole_max_world": 0.19478754699230194,
+          "ankle_range_world": [
+            0.05786348134279251,
+            0.6391789019107819,
+            0.2054702639579773
+          ],
+          "first_ankle_world": [
+            -0.09579330682754517,
+            0.2574087977409363,
+            0.07900291681289673
+          ]
+        },
+        "R": {
+          "sole_min_world": -0.014928391203284264,
+          "sole_max_world": 0.23069368302822113,
+          "ankle_range_world": [
+            0.07050814479589462,
+            0.6303393840789795,
+            0.2676514685153961
+          ],
+          "first_ankle_world": [
+            0.06940659880638123,
+            -0.3426213264465332,
+            0.09183105826377869
+          ]
+        }
+      }
+    },
+    "Walk_formal": {
+      "source": "assets\\references\\motion\\kinemiq\\Walk_formal.fbx",
+      "sha256": "f6cadc1bd06e1d6ae8d41caf300be21de51ac0ac9449413a34fd0f539f0a5b41",
+      "source_fps": 30,
+      "source_bake_range": [
+        1.0,
+        40.0
+      ],
+      "source_rig": "UE4_MANNEQUIN",
+      "target_rig": "VROID",
+      "retarget_report": "'Stock_Walk_formal' - 40 frames in 0.1s\nCharacters face different directions; motion rotated by 180 degrees (Auto Facing).",
+      "baked_frame_range": [
+        1.0,
+        16.600000381469727
+      ],
+      "contact": {
+        "L": {
+          "sole_min_world": -0.00146774563472718,
+          "sole_max_world": 0.19592121243476868,
+          "ankle_range_world": [
+            0.02878948301076889,
+            0.6307311952114105,
+            0.20585325360298157
+          ],
+          "first_ankle_world": [
+            -0.08916281163692474,
+            0.25715070962905884,
+            0.07900291681289673
+          ]
+        },
+        "R": {
+          "sole_min_world": -0.014561178162693977,
+          "sole_max_world": 0.2306651473045349,
+          "ankle_range_world": [
+            0.043497756123542786,
+            0.6216812133789062,
+            0.2671814262866974
+          ],
+          "first_ankle_world": [
+            0.07602808624505997,
+            -0.34271031618118286,
+            0.09223076701164246
+          ]
+        }
+      }
+    }
+  },
+  "candidate_fps": 12,
+  "candidate_frames": 30,
+  "adapted_contacts": {
+    "L": {
+      "sole_min_world": 0.0015146828955039382,
+      "sole_max_world": 0.0015183455543592572,
+      "ankle_range_world": [
+        1.30385160446167e-07,
+        1.7764978110790253e-07,
+        3.1366944313049316e-06
+      ],
+      "first_ankle_world": [
+        -0.06164954975247383,
+        -0.0016500336350873113,
+        0.08059599250555038
+      ]
+    },
+    "R": {
+      "sole_min_world": 0.001513572409749031,
+      "sole_max_world": 0.001518821227364242,
+      "ankle_range_world": [
+        1.564621925354004e-07,
+        2.5331974029541016e-07,
+        3.427267074584961e-06
+      ],
+      "first_ankle_world": [
+        0.06224074214696884,
+        -0.045650117099285126,
+        0.08059629797935486
+      ]
+    }
+  },
+  "calibration": "KinemIQ Idle_relaxed upper-body timing, phase seam corrected; retargeted pose tightened and both feet locked by G01 IK",
+  "blend_sha256": "9038eb738aa876ec13da84ffd020be35870a1b2607a9105f7ed22658286669d9"
+}
