@@ -8,6 +8,7 @@ const SIDEWALK: float = 0.12
 const INTERIOR: float = 0.36
 var player: CharacterBody3D
 var camera: Camera3D
+var gameplay_camera_basis: Basis
 var left_door: Node3D
 var right_door: Node3D
 var lift_door: Node3D
@@ -148,6 +149,7 @@ func _setup_camera() -> void:
 	camera.position = p(15.5, -19.0, 23.0)
 	add_child(camera)
 	camera.look_at(p(15.5,9.0,0.0))
+	gameplay_camera_basis = camera.global_basis
 	camera.current = true
 	var environment_node := WorldEnvironment.new()
 	var environment := Environment.new()
@@ -387,7 +389,9 @@ func select_sample(sample: String) -> void:
 		"bike":
 			point = interactions.bike_data["anchors"]["approach"].global_position
 			player.facing = Vector2.LEFT.rotated(-interactions.bike.rotation.y)
-			focus_inspection(interactions.bike.position+Vector3.UP*.8)
+			var preview: Node = get_node_or_null("G01Preview")
+			if preview == null or not preview.has_method("focus_bicycle_sample") or not preview.focus_bicycle_sample():
+				focus_inspection(interactions.bike.position+Vector3.UP*.8)
 		"lift":
 			point = interactions.button_approach
 			player.facing = Vector2.DOWN

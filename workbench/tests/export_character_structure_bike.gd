@@ -31,17 +31,27 @@ func run() -> void:
 	var bike: Dictionary = scene.interactions.bike_data
 	var origin: Node3D = bike["root"]
 	var phases: Array[Dictionary] = []
-	for phase: float in [0.0, PI]:
-		scene.interactions.factory.set_bicycle_phase(bike, phase, 0.0)
+	var phase_count := 2
+	var output: String = ProjectSettings.globalize_path(OUTPUT)
+	for option: String in OS.get_cmdline_user_args():
+		if option.begins_with("--bike-output="):
+			output = option.trim_prefix("--bike-output=")
+		elif option.begins_with("--bike-phases="):
+			phase_count = maxi(2, option.trim_prefix("--bike-phases=").to_int())
+	for index: int in range(phase_count):
+		var phase: float = index * TAU / phase_count
+		scene.interactions.factory.set_bicycle_phase(bike, phase, phase*2. if phase_count > 2 else 0.)
 		var meshes: Array[Dictionary] = []
 		collect_meshes(origin, origin, meshes)
 		var anchors: Dictionary = {}
-		for key: String in ["saddle", "saddle_surface", "grip_left", "grip_right", "pedal_left", "pedal_right"]:
+		var marker_names := ["saddle", "saddle_surface", "grip_left", "grip_right", "pedal_left", "pedal_right"]
+		if phase_count > 2:
+			marker_names.append_array(["mount_left", "mount_right", "exit_left", "exit_right"])
+		for key: String in marker_names:
 			anchors[key] = vector(origin.to_local(bike["anchors"][key].global_position))
 		phases.append({"phase_radians": phase, "anchors": anchors, "meshes": meshes})
 	var camera: Camera3D = scene.camera
 	var basis: Basis = camera.global_basis
-	var output: String = ProjectSettings.globalize_path(OUTPUT)
 	DirAccess.make_dir_recursive_absolute(output)
 	var file := FileAccess.open(output.path_join("bicycle-geometry.json"), FileAccess.WRITE)
 	if file == null:

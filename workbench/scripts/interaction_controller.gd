@@ -22,6 +22,9 @@ var recorded_states: Array[String] = ["walking"]
 var transition_count: int = 0
 var swing_foot: String = "foot_left"
 var transition_start_angle: float = 0.0
+var bicycle_side: String = "right"
+var bicycle_mount_from: float = 0.
+var pending_dismount: bool = false
 
 func _ready() -> void:
 	process_physics_priority = -20
@@ -141,6 +144,7 @@ func _lock_player(locked: bool) -> void:
 	world.player.velocity = Vector3.ZERO
 
 func _restore_walk() -> void:
+	pending_dismount = false
 	world.player.ride_source = null
 	world.player.collision_layer = 1
 	world.player.collision_mask = 1
@@ -160,6 +164,8 @@ func reset_sample(reset_vehicle: bool = false) -> void:
 		bike.reset_physics_interpolation()
 
 func _start_transition(next: String, target: Vector3) -> void:
+	if next == "mount":
+		bicycle_mount_from = 1.-state_progress if state == "dismount" else 0.
 	transition_start = world.player.global_position
 	transition_target = target
 	initial_pose = _snapshot()
@@ -183,9 +189,17 @@ func handle_interact() -> bool:
 		if bike.actual_speed>.18 or bike.speed>.18:
 			notice = "先按 S 刹停，再按 E 下车"
 			return true
+		if bike.painted_motion and not bike.crank_at_rest():
+			pending_dismount = true
+			return true
+		pending_dismount = false
 		for key: String in ["exit_right","exit_left"]:
 			var exit: Vector3 = _anchor(bike_data,key)
 			if is_clear(exit) and _clear_path(bike.global_position,exit):
+				bicycle_side = key.trim_prefix("exit_")
+				if bike.painted_motion:
+					world.player.facing = Vector2(sin(bike.rotation.y), cos(bike.rotation.y))
+					swing_foot = "foot_left" if bicycle_side == "right" else "foot_right"
 				bike.stop()
 				world.player.ride_source = null
 				_start_transition("dismount",exit)
@@ -207,6 +221,7 @@ func handle_interact() -> bool:
 		var right: Vector3 = _anchor(bike_data,"mount_right")
 		var target: Vector3 = left if world.player.position.distance_to(left)<world.player.position.distance_to(right) else right
 		if is_clear(target) and _clear_path(world.player.position,target) and _clear_path(target,bike.position):
+			bicycle_side = "left" if target == left else "right"
 			_start_transition("align_bike",target)
 		else:
 			notice = "自行车接近位置被挡住"
@@ -253,6 +268,11 @@ func _physics_process(delta: float) -> void:
 	if paused:
 		world.player.scripted_velocity = Vector3.ZERO
 		return
+	if pending_dismount and state == "riding":
+		if Input.is_action_pressed("move_up"):
+			pending_dismount = false
+		elif bike.crank_at_rest():
+			handle_interact()
 	state_elapsed += delta
 	match state:
 		"walking":
@@ -299,6 +319,15 @@ func _physics_process(delta: float) -> void:
 					notice = "上车路径被挡住，已取消"
 					_restore_walk()
 					return
+				if bike.painted_motion:
+					if not aligned:
+						aligned = true
+						state_elapsed = 0.
+					var turn: float = smoothstep(0., 1., clampf(state_elapsed/.20, 0., 1.))
+					var yaw: float = lerp_angle(transition_start_angle, bike.rotation.y, turn)
+					world.player.facing = Vector2(sin(yaw), cos(yaw))
+					if turn < 1.:
+						return
 				world.player.collision_layer = 0
 				world.player.collision_mask = 0
 				swing_foot = "foot_left" if bike.to_local(world.player.position).x>0 else "foot_right"

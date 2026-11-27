@@ -12,6 +12,7 @@ var factory: RefCounted
 var rider_shape: CapsuleShape3D
 var rider_collision: CollisionShape3D
 var rider_profile_active: bool = false
+var painted_motion: bool = false
 
 func _ready() -> void:
 	process_physics_priority = -10
@@ -39,6 +40,10 @@ func rider_space_clear(player_rid: RID) -> bool:
 	query.transform = Transform3D(global_basis,global_position+Vector3.UP)
 	query.exclude = [get_rid(),player_rid]
 	return get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
+
+
+func crank_at_rest() -> bool:
+	return absf(wrapf(pedal_angle, -PI, PI)) < .015
 
 func _physics_process(delta: float) -> void:
 	if rider_collision and rider_profile_active!=rider_active:
@@ -68,6 +73,13 @@ func _physics_process(delta: float) -> void:
 	wheel_angle += horizontal.dot(global_basis.z)/data["wheel_radius"]
 	if throttle and actual_speed>.05:
 		pedal_angle += horizontal.length()/data["wheel_radius"]*.5
+	elif painted_motion and actual_speed < .18 and speed < .18:
+		pedal_angle = move_toward(pedal_angle, snappedf(pedal_angle, TAU), 19.*delta)
+		if rider_active:
+			var idle_yaw: float = snappedf(rotation.y, PI/4.)
+			var next_yaw: float = move_toward(rotation.y, idle_yaw, 3.6*delta)
+			if absf(next_yaw-rotation.y) > .00001 and _can_rotate(next_yaw):
+				rotation.y = next_yaw
 	if factory and not data.is_empty():
 		factory.set_bicycle_phase(data,pedal_angle,wheel_angle)
 		data["steering"].rotation.y = -steer*.2

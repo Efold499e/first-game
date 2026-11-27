@@ -4,6 +4,8 @@ extends "res://scripts/g01_preview.gd"
 const BUNDLE := "res://../output/asset-production/g01-painted-walk-E"
 const REFINED_BUNDLE := "res://../output/asset-production/g01-refined-walk-E"
 const DIRECTIONAL_BUNDLE := "res://../output/asset-production/g01-eight-way-walk"
+const CLEARANCE_BUNDLE := "res://../output/asset-production/g01-walk-clearance"
+const BICYCLE_BUNDLE := "res://../output/asset-production/g01-bicycle"
 const DEPTH_OFFSET := .16
 const STEP_EPSILON := .00002
 const HEADINGS := ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
@@ -29,6 +31,13 @@ var playback_rate: float = 1.
 var heading: int = EAST_HEADING
 var walk_direction: Vector3 = Vector3.RIGHT
 var directional_textures: Dictionary[int, Dictionary] = {}
+var bicycle_textures: Dictionary[int, Dictionary] = {}
+var bicycle_frames: int
+var bicycle_mount_steps: int
+var bicycle_frame_file: String = ""
+var bicycle_heading: int = -1
+var walking_card: QuadMesh
+var bicycle_card: QuadMesh
 var using_directional_walk: bool = false
 var baseline_basis: Basis
 var stand_frame: Dictionary
@@ -52,7 +61,7 @@ var bundle_valid: bool = false
 
 func _ready() -> void:
 	super._ready()
-	baseline_basis = scene.camera.global_basis
+	baseline_basis = scene.gameplay_camera_basis
 	var root: String = ProjectSettings.globalize_path(BUNDLE)
 	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(root.path_join("manifest.json")))
 	if not manifest is Dictionary or manifest.get("version") != 1:
@@ -98,6 +107,8 @@ func _ready() -> void:
 						playback_rate = 1.20
 						# The close review already follows the sampled sprite in _process.
 						scene.camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+						_load_clearance(refined_root.path_join("idle-integration/manifest.json"))
+						_load_bicycle(refined_root.path_join("idle-integration/manifest.json"))
 		else:
 			push_error("The refined appearance is missing or uses different walk settings.")
 	_configure_sprite(manifest["camera"])
@@ -105,6 +116,8 @@ func _ready() -> void:
 	review_hud = controls.get_parent().get_parent()
 	_update_controls()
 	bundle_valid = true
+	if "--sample=bike" in OS.get_cmdline_user_args():
+		focus_bicycle_sample()
 
 
 func _compatible_appearance(baseline: Dictionary, candidate: Variant) -> bool:
@@ -176,6 +189,8 @@ func _update_controls() -> void:
 		controls.text = "G01 %s · D 起步和行走，松键收步 · F10 近景 · F11 切换外观 · F5 复位" % version
 	if not directional_textures.is_empty():
 		controls.text = "G01 八方向 · WASD 走 · [ / ] 步速 %.0f%% · F10 近景 · F5 复位" % (playback_rate * 100.)
+		if not bicycle_textures.is_empty():
+			controls.text += " · F7/E 骑车"
 
 
 func _load_eight_way(approved_manifest: String) -> bool:
@@ -205,6 +220,59 @@ func _load_eight_way(approved_manifest: String) -> bool:
 	return true
 
 
+func _load_clearance(source_manifest: String) -> void:
+	var root: String = ProjectSettings.globalize_path(CLEARANCE_BUNDLE)
+	var path: String = root.path_join("manifest.json")
+	if not FileAccess.file_exists(path):
+		return
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not data is Dictionary or data.get("source_sha256") != FileAccess.get_sha256(source_manifest):
+		push_error("The skirt clearance overlays are for a different motion bundle.")
+		return
+	for i: int in range(HEADINGS.size()):
+		var name: String = HEADINGS[i]
+		var files: Dictionary[String, Texture2D] = _load_textures(root.path_join(name), _file_entries(data["directions"][name]))
+		var target: Dictionary = directional_textures.get(i, idle_textures)
+		for file: String in files:
+			target[file] = files[file]
+			if i == EAST_HEADING and file.begins_with("walk/"):
+				refined_textures[file] = files[file]
+
+
+func _file_entries(files: Dictionary) -> Array:
+	var items: Array = []
+	for file: String in files:
+		items.append({"file": file})
+	return items
+
+
+func _load_bicycle(source_manifest: String) -> void:
+	var root: String = ProjectSettings.globalize_path(BICYCLE_BUNDLE)
+	var path: String = root.path_join("manifest.json")
+	if not FileAccess.file_exists(path):
+		return
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not data is Dictionary or data.get("source_sha256") != FileAccess.get_sha256(source_manifest):
+		push_error("The bicycle bundle is for a different character source.")
+		return
+	var loaded: Dictionary[int, Dictionary] = {}
+	bicycle_frames = data["ride_frames"]
+	bicycle_mount_steps = data["mount_steps"]
+	for i: int in range(HEADINGS.size()):
+		var name: String = HEADINGS[i]
+		var files: Dictionary = data["directions"].get(name, {})
+		if files.size() != bicycle_frames+2*bicycle_mount_steps:
+			push_error("The bicycle bundle is missing frames for " + name)
+			return
+		var images: Dictionary[String, Texture2D] = _load_textures(root.path_join(name), _file_entries(files))
+		if images.is_empty():
+			return
+		loaded[i] = images
+	bicycle_textures = loaded
+	bicycle_card = _make_card(data["camera"])
+	scene.interactions.bike.painted_motion = true
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if (event is InputEventKey and event.pressed and not event.echo
 		and not directional_textures.is_empty()
@@ -225,19 +293,25 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	super._unhandled_key_input(event)
 
 
-func _configure_sprite(camera_data: Dictionary) -> void:
+func _make_card(camera_data: Dictionary) -> QuadMesh:
 	var canvas := Vector2(float(camera_data["canvas"][0]), float(camera_data["canvas"][1]))
 	var root := Vector2(float(camera_data["ground_root_pixel"][0]), float(camera_data["ground_root_pixel"][1]))
 	var world_per_pixel: float = camera_data["vertical_span_world"] / canvas.y
 	var card := QuadMesh.new()
 	card.size = canvas * world_per_pixel
 	card.center_offset = Vector3(canvas.x*.5-root.x, root.y-canvas.y*.5, 0.) * world_per_pixel
+	return card
+
+
+func _configure_sprite(camera_data: Dictionary) -> void:
+	walking_card = _make_card(camera_data)
 	sprite_material = StandardMaterial3D.new()
 	sprite_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	sprite_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sprite_material.transparency = (BaseMaterial3D.TRANSPARENCY_ALPHA if directional_textures.is_empty()
+		else BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS)
 	sprite_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	sprite = MeshInstance3D.new()
-	sprite.mesh = card
+	sprite.mesh = walking_card
 	sprite.material_override = sprite_material
 	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sprite.hide()
@@ -359,15 +433,78 @@ func _refined_idle_texture(delta: float, source: Dictionary) -> Texture2D:
 	return source[frame["file"]]
 
 
+func _draw_at(anchor: Vector3) -> void:
+	var camera: Camera3D = scene.camera
+	sprite.global_transform = Transform3D(camera.global_basis, anchor+camera.global_basis.z*DEPTH_OFFSET)
+	art.hide()
+	scene.player.avatar.hide()
+	if close_view and camera.global_transform.is_equal_approx(view_camera_at_close):
+		camera.global_position = anchor + Vector3.UP*.78 + camera.global_basis.z*18.
+		view_camera_at_close = camera.global_transform
+
+
+func focus_bicycle_sample() -> bool:
+	if bicycle_textures.is_empty():
+		return false
+	var camera: Camera3D = scene.camera
+	saved_camera = camera.global_transform
+	saved_size = camera.size
+	var target: Vector3 = scene.interactions.bike.global_position + Vector3.UP*.78
+	camera.global_transform = Transform3D(baseline_basis, target + baseline_basis.z*18.)
+	camera.size = 4.8
+	close_view = true
+	view_camera_at_close = camera.global_transform
+	return true
+
+
+func _paint_bicycle() -> bool:
+	if bicycle_textures.is_empty():
+		return false
+	var interaction: Node3D = scene.interactions
+	var bike: CharacterBody3D = interaction.bike
+	var state: String = interaction.state
+	var show: bool = (enabled and state in ["mount", "riding", "dismount"]
+		and scene.camera.global_basis.is_equal_approx(baseline_basis))
+	interaction.bike_data["root"].visible = not show
+	sprite.mesh = bicycle_card if show else walking_card
+	bicycle_frame_file = ""
+	bicycle_heading = -1
+	if not show:
+		return false
+	bicycle_heading = posmod(roundi(bike.rotation.y/(PI/4.)), HEADINGS.size())
+	var frame := 0
+	var action := "ride"
+	if state == "riding":
+		frame = posmod(roundi(bike.pedal_angle/TAU*bicycle_frames), bicycle_frames)
+	else:
+		var progress: float = (1.-interaction.state_progress if state == "dismount" else
+			lerpf(interaction.bicycle_mount_from, 1., interaction.state_progress))
+		var transition_frame: int = clampi(roundi(progress*bicycle_mount_steps), 0, bicycle_mount_steps)
+		if transition_frame < bicycle_mount_steps:
+			action = interaction.bicycle_side
+			frame = transition_frame
+	bicycle_frame_file = "%s/%02d.png" % [action, frame]
+	sprite_material.albedo_texture = bicycle_textures[bicycle_heading][bicycle_frame_file]
+	sprite.show()
+	_draw_at(bike.get_global_transform_interpolated().origin)
+	return true
+
+
 func _process(delta: float) -> void:
 	super._process(delta)
 	if not bundle_valid:
 		return
 	review_hud.visible = not close_view
+	if _paint_bicycle():
+		return
 	var actor: CharacterBody3D = scene.player
+	var aligning: bool = not bicycle_textures.is_empty() and scene.interactions.state == "align_bike"
+	if aligning or (not bicycle_textures.is_empty() and scene.interactions.state == "walking"
+		and clip == Clip.STAND and actor.actual_speed < .025):
+		_face(Vector3(actor.facing.x, 0., actor.facing.y))
 	# On the terminal stop tick, actual_speed still includes the final bit of travel.
-	sprite.visible = (enabled and _in_review_lane() and actor.is_on_floor()
-		and (clip != Clip.STAND or finished_stop_this_tick or using_directional_walk or actor.actual_speed < .025))
+	sprite.visible = (enabled and (_in_review_lane() or aligning) and (actor.is_on_floor() or aligning)
+		and (clip != Clip.STAND or finished_stop_this_tick or using_directional_walk or aligning or actor.actual_speed < .025))
 	if not sprite.visible:
 		return
 	var frame: Dictionary = stand_frame
@@ -380,7 +517,6 @@ func _process(delta: float) -> void:
 		Clip.WALK:
 			frame_index = mini(floori((clip_travel+STEP_EPSILON)/distance_per_frame), walk_frames.size()-1)
 			frame = walk_frames[frame_index]
-	var camera: Camera3D = scene.camera
 	var anchor: Vector3 = actor.get_global_transform_interpolated().origin
 	# Snap the sprite to the sampled root while physics continues smoothly.
 	# The support foot therefore stays fixed during a held 12 fps drawing.
@@ -391,9 +527,7 @@ func _process(delta: float) -> void:
 	var refined_idle: Texture2D = _refined_idle_texture(delta, view)
 	var fallback_view: Dictionary = directional_textures.get(heading, textures)
 	sprite_material.albedo_texture = refined_idle if refined_idle else fallback_view[frame["file"]]
-	sprite.global_transform = Transform3D(camera.global_basis, anchor+camera.global_basis.z*DEPTH_OFFSET)
-	art.hide()
-	actor.avatar.hide()
-	if close_view and camera.global_transform.is_equal_approx(view_camera_at_close):
-		camera.global_position = anchor + Vector3.UP*.78 + camera.global_basis.z*18.
-		view_camera_at_close = camera.global_transform
+	if aligning and actor.actual_speed > .05:
+		var index: int = floori(fposmod(actor.travelled, stride)/distance_per_frame)
+		sprite_material.albedo_texture = fallback_view[walk_frames[index]["file"]]
+	_draw_at(anchor)

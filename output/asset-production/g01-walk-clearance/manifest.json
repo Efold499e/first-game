@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "source_sha256": "be364ab5e60dcd67b4e25d5badba0352fee85b15af83cd413b37130f81d1f897",
+  "directions": {
+    "E": {
+      "walk/00.png": "c262ff97ae909fb596f698174ee822bc427e22ae72ca1109706e740d8bcb4ff7",
+      "walk/01.png": "d7ef481b073b53f214ffe37ecc3b77fa48b39f0e0088449df4e7f823718bbf48",
+      "walk/02.png": "afd951e9d25b18078210de76d856750fa469d648fb8b69d786bbabbb151e2030",
+      "walk/03.png": "2c488569f0ef64fef462acad604df627f9026ad3c49626377b911c17572cd724",
+      "walk/04.png": "328f7c9df513eb39e941a3d4fec13338863d478084a519d0877986a1f18cce43",
+      "walk/05.png": "812c4c55cc3840c7fe8563ffc4666de49944f4f3578944d049807f15ee4017c6",
+      "walk/06.png": "10ea6e809f65d2769042f4fde06e5c821bab62e2ac29d58c2e3eddd01d0e61d7",
+      "walk/07.png": "31c477f7ecb6ea1fa7b860323b5ae7175bcddc8450814422e2911ef577ccb585",
+      "walk/08.png": "81b4201d94e62cd449b4f0285dc47f1bc9b7e5d12e4b438842aad153d620b46f",
+      "walk/10.png": "50cd6d4a90edf9e0a281025a370372d43259a9d0f12b3b594da4eec4172a3c34",
+      "walk/11.png": "65d6f7f3e384d4781e758abd34de8cc9f29506cf1ec88c3c74575356266712b1",
+      "start/01.png": "f9d8cf84d9464e4abee31df27e5e86f6efbaf636d2f275d1db82227fb3fb27c5",
+      "start/02.png": "2f9d16e08decdbaf52175013bfefe0b653c0b1f5ab1a447a7613c9ce023635b8",
+      "start/03.png": "77a209eae4b2ede9aaa7fcd11585230443b1efac4e82da656854c450ca7667b8",
+      "stops/00/01.png": "773329ff6da4a561d0eacc84c87082ccc49b5e04b1994c7e9e0e0cc2d44436a9",
+      "stops/00/02.png": "2057969eae96010a5d407947259cb96f1980485ae5b11bac7c4ef7756f54b562",
+      "stops/01/01.png": "b2864f86c86e0a6049c0b5e48cd14d720a1351009525eb3d09e7292e4160d6c8",
+      "stops/01/02.png": "f8cad7f1157586426e54f9417a15ffe976f2b0eb200c5d69ac84b06cf9232bb7",
+      "stops/02/01.png": "7852e3a534f6615ed5a45e379e05b56093184cd6a85a543eb2fda3dc9e121af0",
+      "stops/03/01.png": "653ce7906e288a16412082128ebc806ebfb12cf1c70ff81c83a08e8c7326ee11",
+      "stops/04/01.png": "d7aadc570ca0dd90bbf436825f15bb26bc29d49e42f9061df6cd7509540cfe56",
+      "stops/05/01.png": "3203a35e965a160726055896d83a96cccfb14c5dd18d4e72de12000245f579a9",
+      "stops/06/01.png": "aef2c638223a7213f4982ec0b814fabe58b58c7afe70d41b51bfe2af27a923cb",
+      "stops/06/02.png": "3b37a6e7bd5fd4cdb6960a76dee2113554499e5b5066ff7638c02ac21993a560",
+      "stops/07/01.png": "a2ea803d7597f4c0e1a09cab32bad837298fa7e046f543ead6bede638efc4163",
+      "stops/08/01.png": "6250e4ddb509293283fda7e8821fa1e6957db28a04593d37ff4472276242f4ad",
+      "stops/09/01.png": "872c32e808c0f1c254c219364253d05f3a2c833759164e9a6619863e9f277a56",
+      "stops/10/01.png": "b527ec253632762c4d67b58cb50c79a5df45b18d318af4adb920a942a5e34c85",
+      "stops/11/01.png": "1bd8338f8a2604d7c8e6f5e9671b1eec475a4ab96b356333ebff43a38ccaac08"
+    },
+    "S": {
+      "walk/00.png": "b6b08a0d52a8e075e9b1a72ccc9009f3a3b5c25e9307cd55274a5b9b1feb416e",
+      "walk/01.png": "8b46bb135760308bc82460cbfcbc4f82704d730aa18cb0eac03a824493d666a1",
+      "walk/02.png": "253f3e67eb6c3ac568eeca6ef96d38b7bac3f9aed896146e93bce8ecfa59be21",
+      "walk/03.png": "14245dc7b5f2c7e4fdeb7e79407ee7977c9b3f297de5d971ceb84a68bfd881d0",
+      "walk/04.png": "51e53d0016b0190140fe3269333a626948ad8c7c56fff1afadc34c219fe7ac72",
+      "walk/05.png": "d15668b679bec3eca739bdb54945db6410c91564ed4e4395bf886a6c35b4b365",
+      "walk/06.png": "2b650070a06a4570776c8426e68939015c5856773e5a4107a4411d10ff9fad5e",
+      "walk/07.png": "5a925b89f0ad0cca675545efa98c45d962fee0ef217751e159f559cdf3ca8445",
+      "walk/08.png": "c6db73b797ba0ebd8aca687801723a4f232e1b9935d3c250d9b5b85e130b56c8",
+      "walk/10.png": "f0cdf235dcf8fcdbd63b146da687d309c276dcdfab4c6beac05333f6708e76e4",
+      "walk/11.png": "de9c00262bc370360705bbd1d37353d1cec6dd335d540c68ec8dba25c21320b3",
+      "start/01.png": "141256d84bc765d35e5cf6d943cf726b1941e1ddfa1eaa0190e0ebb423d0bf22",
+      "start/02.png": "21082046759ca865fa5fcba809a8ffe6c4aef235821651b1652a3709dccbc20c",
+      "start/03.png": "a1b5e8b157b620de45dbb509cd259aae692e0bbed9d61e0995def9eb0540e599",
+      "stops/00/01.png": "68d01d6156198ef869e98dbf6151beafef499f4b4145c9c4b586e14483818612",
+      "stops/00/02.png": "54280851878445808bdc556b395fdd12406f4555d16dfafcf5eb2610b4b9dfdc",
+      "stops/01/01.png": "c0ab17e4199967248479da6eb4faa966c07dd1a562c751fab926fcf6a27cde43",
+      "stops/01/02.png": "599e1d7de1a1cc928e0a484c1cee2d2a08addd1aaaa6283f428c37028a43ef93",
+      "stops/02/01.png": "632a6d39674761b7f79b912ef8c7eaaec9be4d8fa6afa9294cc3dd92205da432",
+      "stops/03/01.png": "9e482a76bc33230db6dc0f716f138aeb2d123443e93115b63ca8e7b28116f957",
+      "stops/04/01.png": "61bd17e72e4d055be180c993cc9a20c91900685f5c017215a89b93291d801a5d",
+      "stops/05/01.png": "367ecbe7eef8a154fdc042e2b4ef91308138f849174eccfdd63133bea2310c04",
+      "stops/06/01.png": "be65150e34078dbdc6422e5ded48e3fd64ca26b95f194e16a92f0b3a1f705f26",
+      "stops/06/02.png": "f3a85de8c1d39b1d3f8de01b83d2309231e22ab45605bfbf928cecda7b0698e3",
+      "stops/07/01.png": "69c44c121bc50ae65b15f5ee7fee9985fcb5f70aaad1b63865c600ec8135f929",
+      "stops/08/01.png": "e3c2e5de63ec5b1d713e5bcf0ee966a53094422f475d4aa6261185d4387a9431",
+      "stops/09/01.png": "a4bd1905256532ae591026b2bf60c51524dc3de48ec8c8f7eb02f4485465bdb9",
+      "stops/10/01.png": "9ecf4ec7361792dccd8540416a1a2ebef2abef150a13679c69d7833d127112d9",
+      "stops/11/01.png": "c7d7b2cc7a6c8a7c85ecfb310f1ba716b253762b1d81ce4ae74ca0d97d78a346"
+    },
+    "SE": {
+      "walk/00.png": "0a1c0f028ada62b9a181d357b4dab19a4a9e27d18ecfcd17d10fef59f16584b0",
+      "walk/01.png": "3e1367b3ea3dc1e6c909feb15b3fc7bb0804bbc17fcf553b2c2387fc4d4b9e25",
+      "walk/02.png": "1e646e219e190733c9d9bdf46535da0ee84dc542804e2ba35ebf668a96cefdca",
+      "walk/03.png": "a23d8b8a05404da1daeedbf9d489807d8bfdcccb18c6922bafec36cc66038102",
+      "walk/04.png": "5459b5d7a5867a4a10a7c4256b853cf1c851555e3db6342b51ac408ed1b54074",
+      "walk/05.png": "05025a0de4eadf0e970f174b4125fe2fd1145113032e41751622ed4ba5b8b10e",
+      "walk/06.png": "659cea46e0f7bf88d791434cd4d2b207f227d34d55edba29d479a2a31e6abc83",
+      "walk/07.png": "bef3ef9a1f6dd422798421d4697d64ef5f2a76c59a76c1652e14a0c12378ff0c",
+      "walk/08.png": "dc07a705de75d162042573044b6622d33b5f9bd882a337a895cbd2d359bb9052",
+      "walk/10.png": "3345cf60e39b596176e55c3cc1793b3fbbbb5d5c7ca9dc26017dcd5fe66fd5a0",
+      "walk/11.png": "4ee76302600219aa3c99ae60b6fbc5ebb48191ab1aa4a96ed958a257df6290a6",
+      "start/01.png": "cb2fe393c57f95f2f3f4d8f67d38923835c2d6cd6c9a9a24b6ac55f2f3f536a9",
+      "start/02.png": "1448a271adb522f0017f36d6b814b51d2430ab9ad6e966465b9bd677b6fcadc9",
+      "start/03.png": "759bb8b910bce23467b6a74218d0aace38cbede0fc272ce747c4d2ec5125a380",
+      "stops/00/01.png": "75226f6be784d167e897ec018100eedde23a2d3cb776f76be12721a1e1de110a",
+      "stops/00/02.png": "aab626363b3a6a0e2a1b34db2b5969b32102726ac01de8df82d48999485f0656",
+      "stops/01/01.png": "4ee4bb318769dc36551b701675335cfaa50862716a3755fff7c758e555835078",
+      "stops/01/02.png": "74a6529b8fea5c25947e2572211cc9e6f411b8c0dea48640f56e3f88c05b914f",
+      "stops/02/01.png": "d21f1b7fcd2617d148f02e9fcf38457fde190c4590c6b02560cc624b9d1084b4",
+      "stops/03/01.png": "b5bb6b0f4cf0acd59cb061be5c544af77f1508347190fb6db778b7dee97f6643",
+      "stops/04/01.png": "5c640010f7fb0c0da4574cf1c6a1383d0a16429082ca596dd01a2b8919710502",
+      "stops/05/01.png": "d5f856ba610d0ccf65f03eded53ac2a62e3dfbe910a2dd702c1325d309001237",
+      "stops/06/01.png": "99170eddb1d3c2bc3f82db6c336480c43176215f92c7858d59bfd62e4959404d",
+      "stops/06/02.png": "fd093ecdb36a05121ae131096d2a9e31ee66fd0f3b1b01bbd3c89a988b0fad0b",
+      "stops/07/01.png": "ff9c9e993af7f36561d95a80e5cff62ac9cfea8a4b2c66aeed260d86788dec81",
+      "stops/08/01.png": "8541392c8d89fa35445151f943f12d306b16790a466c2e6d338236b9452d7bde",
+      "stops/09/01.png": "970afcb88a2a2484b53aedce6441f03bf428a7a013a29f885cde56d760ab0fdd",
+      "stops/10/01.png": "21ecafb5aaaa574200cf928528eef4ba881a1fc9cdceacf187cf97dc3204ba5e",
+      "stops/11/01.png": "c9730e9b1e16a8348a4b34d50d87be6becee22c35a4c61ee07026ceba2d0d2e5"
+    },
+    "NE": {
+      "walk/00.png": "c6801e6e8ecc5082752df17b0aed61b577b9beea15f957b20f7dc86dd4cb53a7",
+      "walk/01.png": "801aae891c505cf46e7a0f60a67f93af30c6c7acbef9bf7ab0b678c82764106b",
+      "walk/02.png": "09ca3723a432865650e77b50384f54f03f411ab83cde5a3d71a3a519aae8c4a6",
+      "walk/03.png": "282a3ff3312a47cc38b77e20942e9dd93b5638ff53cefe16b5248fc92ae6339c",
+      "walk/04.png": "eaf6faad70f6edcccf02568229b09bb1dd81c76a08738dc62a4b6cd557d0a80f",
+      "walk/05.png": "713fd9f25e3b1b950d63b0cecf80699ff47b54c34396e733835dc7a18894ef45",
+      "walk/06.png": "de5eacfb147df5955d6114efca452bb0fb2bb4013db6296075797a0ab37f4da4",
+      "walk/07.png": "2bcfce909202d8e61931029e8cdba1ba0a991ffa6f6b1a7d55e78e2a4d264216",
+      "walk/08.png": "bc02e0a59026e1e00b6bd5c1f2697c48f5b636c5d5f85fbf05484b93fc33471c",
+      "walk/10.png": "fb5daab156c85d5febde7c5e2abcc1dae0270b54cd2975ea1007eb11a2546f5d",
+      "walk/11.png": "b5d9e2b2b4aa696eb3c6d7a763c590ebdb88cf087117ef9859c7e6b2d81c082d",
+      "start/01.png": "181f97730a4dd004e5b3c45b852b7b8e2032603074d1201df8343469b6eb7ef9",
+      "start/02.png": "22349f5ece713f77e7519094db2915b1dc119c6adbc57c8c676271117d8eac89",
+      "start/03.png": "3630462a781fea4403782f7c7c322b88243ca562f0bb818f20ca552a93dd77f4",
+      "stops/00/01.png": "df8d9fe857e035670ede5dabbf742091967e40699a2210f9e05156c87958f042",
+      "stops/00/02.png": "6d90cbf45d8dd0581e51da4173baf4c2b39db1e0d999e0586a34897f34062964",
+      "stops/01/01.png": "0e202ccce994032a41ea196cafcbc16c022b1acea33c4da98f87e80520d7273b",
+      "stops/01/02.png": "b941cfaddf9108a1efe0e69143d211c6ddfc9620e83283ff1631f37d57a272a2",
+      "stops/02/01.png": "1f412021fb8d81c6b3ee2991bc97e6aee96c2487fe3b47fae6af5c9073314a24",
+      "stops/03/01.png": "b8292ad306c16f213b475c47f3ff0a06b4de83f13ccba2b54bd88804130b30c6",
+      "stops/04/01.png": "d6b255ac7cee3f627d52c00fb6840f52137b77e2d5f1252d05d05c933d95e932",
+      "stops/05/01.png": "d5af3508a7392d8eff37d9d6f5ad16d90fb95a2f23d039122ae0a03b5e85f08c",
+      "stops/06/01.png": "9d1332d9b4a5c7a3d7553fa4b82149158ebbe98a5e749c1b37dd91bba9437445",
+      "stops/06/02.png": "612af86d60e8eefd52d56b42c4323b27cfce91e9773b2ec8a40e5e318ad844d1",
+      "stops/07/01.png": "d0af86d5c89db68013572621ddcaaeca9bf5d7f742ac9445e1224c63f566fdaf",
+      "stops/08/01.png": "446a1f1637155637f703169b2837a8e9ec72c5f5538ca13a8ee317acdd54fa37",
+      "stops/09/01.png": "d117c14915357f99efbc1ac807db04ded2018f6f18d0d085c7c9bde179bd4444",
+      "stops/10/01.png": "aaa897b8a4e9bcfa4b28510d0a9ed8e7d93b8781ba53a4b7f894665fe656364c",
+      "stops/11/01.png": "95e5de06cfdfc37585f02f806d3108cc3f1951147db5ddec700b3b86947372ea"
+    },
+    "N": {
+      "walk/00.png": "fe730a48db8a06907505c64036e0c21eba741ea99cfd55bb358bc11a7abd1d1b",
+      "walk/01.png": "1c13a29652368472315c13323791ec31c28ac30662954a70455cc1727a7fdc33",
+      "walk/02.png": "70d3c04c2ac54f2b5bee59fd028a021ed9a9f75619d60e05330f93a885b08899",
+      "walk/03.png": "22be5d432d0fb7c7e22add8be57e81ca000a221a1051f71a558a8d28ca061b86",
+      "walk/04.png": "a083fb9b77a3f4ebd3cf6a85806984d85485c4e0c6cbf7d38828de0adba618ae",
+      "walk/05.png": "bccebcda85fe30af7088b56b7cf4f62fa50a61d5da6e28ea8ba3d6420630c7c3",
+      "walk/06.png": "e1219c0543fad822e2f1064d2c7c613bd499b6c31329e35711b9bc1c0f2d1b87",
+      "walk/07.png": "9b6afcd31f7957c9679af9b878bed325d3c314f42c39bb75b35fae5ba4de4996",
+      "walk/08.png": "83ede68c38f8b36a07fb31749cdcc13bd4186051c749f4bbaff544026f2455bb",
+      "walk/10.png": "c5b146299b031fcde3e3ea74f0f02e3a67ab124ec059c8a7b9fdccd6553c2397",
+      "walk/11.png": "ca62daae344ee02730574024e0ce272883b439a406d01a5a46bb395f019ab548",
+      "start/01.png": "0ca939f537ef17a631e72bf85b6b73450116a3e69388006f1ff06fb1907ebbbd",
+      "start/02.png": "c804c3ffac166966c50bb620704c3de76cd518d8a17c7f2d8d7c4618b0ce5f18",
+      "start/03.png": "ad1e4eb5daaa338edf7d73a4b6a749d6bdfeb6557d6b56d2c16921cb0ba82243",
+      "stops/00/01.png": "062cd2d0f7976bc597e91fb765108c09384ce01f89a802c89e5fcdb6b45a31c8",
+      "stops/00/02.png": "7a025fe51bf8ef4ff9ddba1baf50999c7986e6f36016567767d0fbc70d219b5a",
+      "stops/01/01.png": "b470bfda1f0b9871bcc457be356166a6b8d29284d173e5cd247e9cd172d0b545",
+      "stops/01/02.png": "02afdc5f0f0bf5b73744089c8a4d1cb0c17ecdb27077efbb91db980456e094dc",
+      "stops/02/01.png": "84a0f6dc26f802163dc7a833815ba637a65f271f1a699f1ab53508351a546aa3",
+      "stops/03/01.png": "f1ddc741aba914562506323602c62e8290a8bd372f611686dcc6543a2295d596",
+      "stops/04/01.png": "c2fb98375079720595adcbb9f602b705dffd385a9ee17d56b86914bfd30e4f79",
+      "stops/05/01.png": "2058c43e2bc8fc49aae70c4add0b126e46305bff37e978a1e3675a13e5363c14",
+      "stops/06/01.png": "b8fa1294c9e345dd508cbe75f3cd1783f21ad4a3fc2995cdc8ca8307cb03edfb",
+      "stops/06/02.png": "8a21714243b6633fae023766a30dcb59929fc247caa42b388f7bae7057d21db5",
+      "stops/07/01.png": "f1a0af97a92ede3bac8cd6243ebb339cfc4dedf9fe29eaeda257443b99264e13",
+      "stops/08/01.png": "3a8dbd9d1ab34127b687f138802423e7c29db24ef9773e8e3fd4c0150cd99d85",
+      "stops/09/01.png": "5de0d18b8c79197e4cdb8483ba3e89f7be415387b1ff9f2e38361a523a504991",
+      "stops/10/01.png": "19243bee2172203b7e54b85c9eae22ef1a878e2c4e4f3b3eb95e7a21ab6e9a39",
+      "stops/11/01.png": "623b8531d65b41dc49619803d3cc5c87a294175c93611a12dab1f242e1aaf5ea"
+    },
+    "NW": {
+      "walk/00.png": "38c6552db658f0fa8f9ea5a2b33296a636783e6d60f46e8ce9798004c2f60fec",
+      "walk/01.png": "6eb5a0679751e95f35a8b8df5db9026cbb462e05cec85a3faebae7dc3ad971a9",
+      "walk/02.png": "78d6d1050f8a7474cfaa806f55e4c32c91887bb7c4d8d1ce8be9fa3d66eb3491",
+      "walk/03.png": "7b3e2c6dc7f64939d7c1be6de9265cd1a749535a01ad4cb568ff2702c03cb28e",
+      "walk/04.png": "f528464b71c6d18ecce19c49e354b53f48157007797b811c36a2e23c98b38bc1",
+      "walk/05.png": "fc689c7456628358bd289fe4efea12399c821bcb9da3045eb4d0884fbd2d7c67",
+      "walk/06.png": "76a7d6559b0d2b0bcf84809ba28b31ca84321ba582aaa5c7a6e558c309943c27",
+      "walk/07.png": "ad2f5794ff44f885328a4f02505a41297c82667f697dc1686c4a8204d7072f35",
+      "walk/08.png": "1633aad9313bc7622e35c73d6d1054629dd3b3c8a5d2792c60076e2e89a6495d",
+      "walk/10.png": "93caa9ab935f4036091e1692725f65207b2f482208bb5844e602f79d2ffd69ac",
+      "walk/11.png": "189afa2a6c4ba76bb90ab490aca66411ae704db8cb6ab1fcc67da388ca424ac5",
+      "start/01.png": "0794a2ee518ff156e89b6c03ea7af787f92393ab16ca7f6ca1487651b990e951",
+      "start/02.png": "7ccba91c44f2f5aed0ae074c6a2d4ce4533b0e306a019ce3963c203dbc8410d4",
+      "start/03.png": "e24f3e923c5a0433fbf8b5e861c00e8c211e2ee029c24d86e3ae2f4d359b10ba",
+      "stops/00/01.png": "0f6d826f2f2ab4fbbf1582c4f56d6cabeb369fc91165188115e1f2c11e0e95ba",
+      "stops/00/02.png": "dfc5dddaa6ee6cfe3b020f5fdcb6ad0d9e820deacbc211130f7adfc633219977",
+      "stops/01/01.png": "022564a974b57a3388d470478ea8dd3faff637b08bdf6df991300f9ac8b7a840",
+      "stops/01/02.png": "9ee2f047410e7cee0f35b49c7da08167a31277ea08c57b3a303bfb598a58f879",
+      "stops/02/01.png": "2be870c73f2137421aa8c2eb6a160eb76e2b5a5c9c403f07783d5048695cea31",
+      "stops/03/01.png": "650e3017cbde25352af29c29801b3399d5a878818965b08f0e18419b6b57d980",
+      "stops/04/01.png": "0f25082ec096ec377914eb3fd8df947318e22f5f3f87d1abeed3e6eeeb097c6e",
+      "stops/05/01.png": "d8ab14b65d838e19afdda8b28c367cc9a2700ca715747bb0abcc1ed62db51f77",
+      "stops/06/01.png": "464192fe1dbe3075b1836c30888d59f5060723e200321db04f04716ac0497c1a",
+      "stops/06/02.png": "d121d27fab27b3d7c728febb489852e773cd1ace7f8be84c75138d6abb5d2721",
+      "stops/07/01.png": "f1147a4baa10573b5661d69f65c0b351e66e253c174fb7ebff40059ae691a952",
+      "stops/08/01.png": "0f9379282f8551d1cd472fc3fd6598d74cb467da943e3de73329571720ea226a",
+      "stops/09/01.png": "a0770c151610b360bb6916ac8d9eba1a73b36fec647eb73c11df01e4e99b02af",
+      "stops/10/01.png": "5fbff58422bbadd8896fe9377d826b463db5e4b56de8872c0fd7b118cfd3b1d2",
+      "stops/11/01.png": "3ee8737d2c0d50d32d8885f921e389147cbc109bc1fa930ebb21b939a5d9e3d7"
+    },
+    "W": {
+      "walk/00.png": "58be828cdb09c171ec20cfafc78d5643cd4f45211ee87621cd25ce5daa67f24d",
+      "walk/01.png": "ed2677ccba9e8cb42174df9f7504b73e17b17c861ae5a4b4e01e0f21854b8c46",
+      "walk/02.png": "b2f61a5ff72aa6a1c7727e4d0a2c8dfd3abba72582ad88d3d1b073ecba7477d6",
+      "walk/03.png": "849deaa2f611705db3776738cf8da4d9ed20842961a5c74ff10fc8b69de489ae",
+      "walk/04.png": "03b2672dcbd479e860c07798550296f613d6999e2f6cf8b13682df3f60459ef7",
+      "walk/05.png": "26edd2d7135421fe8fdd848ed8365e0de32c177c09b2c803c32d3e8e4799333b",
+      "walk/06.png": "37ff4e7b173c6959a98f80ec57528266f02b18f3e3f5b309badc61c089e836e4",
+      "walk/07.png": "ef0b8ddba48646ec6ced35b6cddbbb60d4d148a5f2b905f01e3623562897e792",
+      "walk/08.png": "8a426ccbc870ce4303b09a98a6c1715c838bcf1645e52e0acaa89ab736fb6c46",
+      "walk/10.png": "ab2a6b3dd27aa7f87ef762bfb63a344e9b4563ee2276ed162a5574a8f9aaee75",
+      "walk/11.png": "b53d9df1da265d91447630f095dee2575a19cb6395397d00e8b265837a48cc9c",
+      "start/01.png": "e26cb0cf4b22528127ff931197e7b27af23942aa178c36c531dca6921fcb4858",
+      "start/02.png": "89d6fa9dfa6f7a59e3f4636dff4d9271533961248af0d5473aa6276890048d98",
+      "start/03.png": "9f0eb569d1ba4185ea07ee4ce396dd971015394add9b2fa042cddca2b2fb2d24",
+      "stops/00/01.png": "9100b9278d7d461c36f86c6f046febeb07d2dc0be8c239156c31a16834331b5a",
+      "stops/00/02.png": "3350e3ff47cac6e2a104947ced3cde8a309321412b9365de0def797e65e28322",
+      "stops/01/01.png": "9ebddcc952a633302bb689a10476e61a66865433403d222fb0d711d93e986984",
+      "stops/01/02.png": "510d85c095e12443388eb3570c55f9271917f9b33142ac437da6ef11ee386ea7",
+      "stops/02/01.png": "088aa4c8fcc58f9d3083232d675169cb3868340a9a061a80cb8317d64a403776",
+      "stops/03/01.png": "da07f0ddb75ca11f994744bab5965e67de5febf71fa2e2145f72c3739333c4f6",
+      "stops/04/01.png": "215b145e67f75e9e2cf9b6f76b3849d25c17bea3e36a9984b6d4f0d4ff399246",
+      "stops/05/01.png": "1631f57f6e6b4cab8ab542a8e2bd4704acaa807ded4fec1c08fc10b39cdb8857",
+      "stops/06/01.png": "a416be8b505d43c1a76df5c5b5e06f1b0a1fecc07869cffe8b81ca9a797d57dd",
+      "stops/06/02.png": "1ad48f72b2624d438f5af878e6d7ef4f0588fa73b9beb85a77ebc0ac13c9eb81",
+      "stops/07/01.png": "cf4ee733f1a8ca542a73ffafd4df99c97a215aa0478ec006c68b70c138d236cd",
+      "stops/08/01.png": "44f65ffd033a1dc275dd55c6bd70e4bda3c7353301bc5c71047776a8ab11e27b",
+      "stops/09/01.png": "9469a821da91de6dbd13ac767698cc2b0ad1b61441f6f2cc79d9d9c38fc173e8",
+      "stops/10/01.png": "7fc591175b7f8bb08dbb794d8f3b920de25edded20813d206fcd1b626698d352",
+      "stops/11/01.png": "517799e65ad4d0e37cad1a13abc4766006dc12e2be16e5b0b535a63fead6705e"
+    },
+    "SW": {
+      "walk/00.png": "1834310ca04ed2731a4546c13c1cd4a17cd7f3b4e7d6075153d2575dec9aba29",
+      "walk/01.png": "7d4b7d352b8126345ad91931dfeb64c8059d23a4afc59478bffe22bc39101c5a",
+      "walk/02.png": "0acd80df059f7f815a392b0a359ce2a641ced689d54fcea759bfbd1c5cc38e35",
+      "walk/03.png": "3c929202642c61c61b7269a05a6a6c030cfbe30c47cebe57acded001608b42c8",
+      "walk/04.png": "a87921e42694f2676791d4810c3b7f672561e329e1b7e077e2a44f03bdd1588e",
+      "walk/05.png": "6dee98e6f028dd380818dd6965a6ddaa11cf468c152de191a1c9c15b49e9d5e4",
+      "walk/06.png": "1479309516acdbbeaa194cd54dc52ff4d53b760f5eaf4e94996a7f8232b45f2d",
+      "walk/07.png": "d6ee2ce75dd46020ed5c82b19b861f9c655433ea642d28a2f64a6d1cd8740eac",
+      "walk/08.png": "339089553a38ec74b199232cc9057ad6c1a5fb13297550ebe6252e87708e9057",
+      "walk/10.png": "37537f873bd89be36c9752e5ac51ab86e04493ad40f51115258495fc08d52da5",
+      "walk/11.png": "9235fc332440ba5d8371757485324daa2612d4c04588326c97419d522377c995",
+      "start/01.png": "ebfff49907a4555132af543ac42956cd3f58a608bc65bf78506ff85592496ad4",
+      "start/02.png": "beeb6e32c8d4ec296cfaad2e617af57c1fa5863d2fb01b223a18285fd37e9d2a",
+      "start/03.png": "faca0731117b827f4a46f1cedd0b207182145b2e1d9d7e3eeb16f4e53a1e5fa3",
+      "stops/00/01.png": "5546ac5c4f11c54b76eac6468095f71f3f3997f96020b55c4f5a6969f2d5c5f2",
+      "stops/00/02.png": "e599f8d619dad9e3c925b43788db202757fb8ded6ce5069f0c724b1f7e2b36ed",
+      "stops/01/01.png": "085cbbebae1197a40d8988d9a2e179070d522f472fa9ea0f93a0102f6f1b0b03",
+      "stops/01/02.png": "6e6f2dbe9a29b6452ef85d14645adad94d7a12813dd95f7efff031c3c83283ca",
+      "stops/02/01.png": "8c99f4bb00761b4f8568e91efb2af013eb6a77d39dbc283b5241c0db72de87f9",
+      "stops/03/01.png": "f5b7752f9b81edeac3e09fede5db5ff3af2f9f54cf335fb9921f27a0f4708229",
+      "stops/04/01.png": "acc145f4b67022a4fb9eb18118c2040b4c613f2f79f7a7a1313560cd42887540",
+      "stops/05/01.png": "20d2924137ecd1c050c9ace52d33b0dec6d26c8700752451104d2e180b633e54",
+      "stops/06/01.png": "9b316beb1b6df958d58f3cd4bdb611ca1922f0cb3942f600cd88e36b83c34872",
+      "stops/06/02.png": "f78a89d7c340b84396f9d09272ead9e8cb42291d147917e96ee5f655e72852f0",
+      "stops/07/01.png": "e376721ee2e3240005051380c3d9e4c41e31d12685ba6333a160f487e19d732a",
+      "stops/08/01.png": "b08bd6da9c74fbab912c93065876bfae8408b55322579617634a5e116a73d846",
+      "stops/09/01.png": "66d960238c07b1c10f2fd016f6836f8edb1da381bcf48f3bd664c298c097884e",
+      "stops/10/01.png": "744b47e6bced8e3f120adfc3a2d72624e0fba79851651c881129c0c9f599e4f9",
+      "stops/11/01.png": "e29d35f9f2cc579b6fb88c24dcdd4f6ea875d66740fb333fb847a019e593c23c"
+    }
+  },
+  "checks": {
+    "walk/00.png": {
+      "before": 65,
+      "after": 0,
+      "max_shift": 0.12489626853168012
+    },
+    "walk/01.png": {
+      "before": 75,
+      "after": 0,
+      "max_shift": 0.10735846793651582
+    },
+    "walk/02.png": {
+      "before": 48,
+      "after": 0,
+      "max_shift": 0.059180024251341834
+    },
+    "walk/03.png": {
+      "before": 2,
+      "after": 0,
+      "max_shift": 0.023419116096571102
+    },
+    "walk/04.png": {
+      "before": 92,
+      "after": 0,
+      "max_shift": 0.13571303218603137
+    },
+    "walk/05.png": {
+      "before": 67,
+      "after": 0,
+      "max_shift": 0.1492270447164774
+    },
+    "walk/06.png": {
+      "before": 81,
+      "after": 0,
+      "max_shift": 0.13659923218190673
+    },
+    "walk/07.png": {
+      "before": 106,
+      "after": 0,
+      "max_shift": 0.10415610924363138
+    },
+    "walk/08.png": {
+      "before": 80,
+      "after": 0,
+      "max_shift": 0.0556697372198105
+    },
+    "walk/09.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "walk/10.png": {
+      "before": 83,
+      "after": 0,
+      "max_shift": 0.14204462312161925
+    },
+    "walk/11.png": {
+      "before": 64,
+      "after": 0,
+      "max_shift": 0.1589093140512705
+    },
+    "start/01.png": {
+      "before": 58,
+      "after": 0,
+      "max_shift": 0.0355576809346676
+    },
+    "start/02.png": {
+      "before": 67,
+      "after": 0,
+      "max_shift": 0.15721080705523494
+    },
+    "start/03.png": {
+      "before": 61,
+      "after": 0,
+      "max_shift": 0.14685246272385122
+    },
+    "stops/00/01.png": {
+      "before": 79,
+      "after": 0,
+      "max_shift": 0.10521069838106634
+    },
+    "stops/00/02.png": {
+      "before": 47,
+      "after": 0,
+      "max_shift": 0.04617271868884565
+    },
+    "stops/00/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/01/01.png": {
+      "before": 56,
+      "after": 0,
+      "max_shift": 0.0737790029346943
+    },
+    "stops/01/02.png": {
+      "before": 6,
+      "after": 0,
+      "max_shift": 0.02321616373630242
+    },
+    "stops/01/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/02/01.png": {
+      "before": 34,
+      "after": 0,
+      "max_shift": 0.027758219450712218
+    },
+    "stops/02/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/02/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/03/01.png": {
+      "before": 60,
+      "after": 0,
+      "max_shift": 0.0520253117978573
+    },
+    "stops/03/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/03/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/04/01.png": {
+      "before": 119,
+      "after": 0,
+      "max_shift": 0.10978304475545884
+    },
+    "stops/04/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/04/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/05/01.png": {
+      "before": 93,
+      "after": 0,
+      "max_shift": 0.13480063594877723
+    },
+    "stops/05/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/05/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/06/01.png": {
+      "before": 100,
+      "after": 0,
+      "max_shift": 0.10131373882293702
+    },
+    "stops/06/02.png": {
+      "before": 45,
+      "after": 0,
+      "max_shift": 0.039984197527170195
+    },
+    "stops/06/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/07/01.png": {
+      "before": 75,
+      "after": 0,
+      "max_shift": 0.06778127810359003
+    },
+    "stops/07/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/07/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/08/01.png": {
+      "before": 12,
+      "after": 0,
+      "max_shift": 0.02315636601671578
+    },
+    "stops/08/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/08/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/09/01.png": {
+      "before": 44,
+      "after": 0,
+      "max_shift": 0.054004457950592055
+    },
+    "stops/09/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/09/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/10/01.png": {
+      "before": 90,
+      "after": 0,
+      "max_shift": 0.12304252266883851
+    },
+    "stops/10/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/10/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/11/01.png": {
+      "before": 82,
+      "after": 0,
+      "max_shift": 0.1423562324792147
+    },
+    "stops/11/02.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    },
+    "stops/11/03.png": {
+      "before": 0,
+      "after": 0,
+      "max_shift": 0.0
+    }
+  }
+}
