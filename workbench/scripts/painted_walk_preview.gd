@@ -3,8 +3,14 @@ extends "res://scripts/g01_preview.gd"
 
 const BUNDLE := "res://../output/asset-production/g01-painted-walk-E"
 const REFINED_BUNDLE := "res://../output/asset-production/g01-refined-walk-E"
+const DIRECTIONAL_BUNDLE := "res://../output/asset-production/g01-eight-way-walk"
 const DEPTH_OFFSET := .16
 const STEP_EPSILON := .00002
+const HEADINGS := ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
+const EAST_HEADING := 2
+const SPEED_STEP := .10
+const MIN_RATE := .60
+const MAX_RATE := 1.60
 enum Clip { STAND, START, WALK, STOP }
 
 var clip: Clip = Clip.STAND
@@ -19,6 +25,11 @@ var speed: float
 var transition_time: float
 var fps: float
 var distance_per_frame: float
+var playback_rate: float = 1.
+var heading: int = EAST_HEADING
+var walk_direction: Vector3 = Vector3.RIGHT
+var directional_textures: Dictionary[int, Dictionary] = {}
+var using_directional_walk: bool = false
 var baseline_basis: Basis
 var stand_frame: Dictionary
 var start_clip: Dictionary
@@ -80,6 +91,13 @@ func _ready() -> void:
 				showing_refined = true
 				textures = refined_textures
 				_load_refined_idle(refined_root.path_join("idle-integration"))
+				if "--eight-way" in OS.get_cmdline_user_args():
+					if not _load_eight_way(refined_root.path_join("idle-integration/manifest.json")):
+						push_error("Unable to load the eight-way G01 bundle.")
+					else:
+						playback_rate = 1.20
+						# The close review already follows the sampled sprite in _process.
+						scene.camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		else:
 			push_error("The refined appearance is missing or uses different walk settings.")
 	_configure_sprite(manifest["camera"])
@@ -156,11 +174,49 @@ func _update_controls() -> void:
 	if not refined_textures.is_empty():
 		var version: String = "C 版精修" if showing_refined else "A 版原模型"
 		controls.text = "G01 %s · D 起步和行走，松键收步 · F10 近景 · F11 切换外观 · F5 复位" % version
+	if not directional_textures.is_empty():
+		controls.text = "G01 八方向 · WASD 走 · [ / ] 步速 %.0f%% · F10 近景 · F5 复位" % (playback_rate * 100.)
+
+
+func _load_eight_way(approved_manifest: String) -> bool:
+	var root: String = ProjectSettings.globalize_path(DIRECTIONAL_BUNDLE)
+	var index: Variant = JSON.parse_string(FileAccess.get_file_as_string(root.path_join("manifest.json")))
+	if (not index is Dictionary or index.get("version") != 1
+		or index.get("source_sha256") != FileAccess.get_sha256(approved_manifest)
+		or idle_textures.is_empty()):
+		return false
+	var entries: Array = []
+	for file: String in idle_textures:
+		entries.append({"file": file})
+	var loaded: Dictionary[int, Dictionary] = {}
+	for direction_index: int in range(HEADINGS.size()):
+		if direction_index == EAST_HEADING:
+			continue
+		var suffix: String = HEADINGS[direction_index]
+		var catalog: Dictionary = index["directions"].get(suffix, {}).get("frames", {})
+		if catalog.size() != entries.size() or not idle_textures.keys().all(
+			func(file: String) -> bool: return catalog.has(file)):
+			return false
+		var direction_assets := _load_textures(root.path_join(suffix), entries)
+		if direction_assets.is_empty():
+			return false
+		loaded[direction_index] = direction_assets
+	directional_textures = loaded
+	return true
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if (event is InputEventKey and event.pressed and not event.echo
-		and event.physical_keycode == KEY_F11 and not refined_textures.is_empty()):
+		and not directional_textures.is_empty()
+		and event.physical_keycode in [KEY_BRACKETLEFT, KEY_BRACKETRIGHT]):
+		var step: float = SPEED_STEP if event.physical_keycode == KEY_BRACKETRIGHT else -SPEED_STEP
+		playback_rate = clampf(playback_rate+step, MIN_RATE, MAX_RATE)
+		_update_controls()
+		get_viewport().set_input_as_handled()
+		return
+	if (event is InputEventKey and event.pressed and not event.echo
+		and event.physical_keycode == KEY_F11 and not refined_textures.is_empty()
+		and directional_textures.is_empty()):
 		showing_refined = not showing_refined
 		textures = refined_textures if showing_refined else baseline_textures
 		_update_controls()
@@ -209,38 +265,52 @@ func _enter(next: Clip) -> void:
 
 func _in_review_lane() -> bool:
 	var actor: CharacterBody3D = scene.player
-	return (actor.facing.x > .995 and scene.interactions.state == "walking"
+	return ((not directional_textures.is_empty() or actor.facing.x > .995)
+		and scene.interactions.state == "walking"
 		and scene.camera.global_basis.is_equal_approx(baseline_basis))
+
+
+func _face(direction: Vector3) -> void:
+	if directional_textures.is_empty():
+		return
+	heading = posmod(roundi(atan2(direction.x, direction.z) / (PI/4.)), HEADINGS.size())
+	var angle: float = heading * (PI/4.)
+	walk_direction = Vector3(snappedf(sin(angle), .0000001), 0., snappedf(cos(angle), .0000001))
 
 
 func plan_horizontal_velocity(direction: Vector3, fallback: Vector3, running: bool, delta: float) -> Vector3:
 	expected_step = 0.
 	finished_stop_this_tick = false
+	using_directional_walk = false
 	var actor: CharacterBody3D = scene.player
 	if (running or not _in_review_lane() or actor.locomotion_locked or not actor.is_on_floor()
 		or not actor.control_enabled or actor.input_suspended):
 		reset_motion()
 		return fallback
-	var east_requested: bool = direction.x > .995
+	using_directional_walk = not directional_textures.is_empty() and actor.scripted_velocity.is_zero_approx()
+	var wants_walk: bool = (direction.length_squared() > .1
+		if not directional_textures.is_empty() else direction.x > .995)
+	if wants_walk and clip != Clip.STOP:
+		_face(direction)
 	match clip:
 		Clip.STAND:
-			if not east_requested:
+			if not wants_walk:
 				return Vector3.ZERO
 			_enter(Clip.START)
 		Clip.WALK:
-			if east_requested:
-				expected_step = speed*delta
-				return Vector3.RIGHT*speed
+			if wants_walk:
+				expected_step = speed*playback_rate*delta
+				return walk_direction*(speed*playback_rate)
 			var next_step: int = ceili((clip_travel-STEP_EPSILON)/distance_per_frame)
 			var remaining: float = next_step*distance_per_frame - clip_travel
 			if remaining > STEP_EPSILON:
-				expected_step = minf(speed*delta, remaining)
-				return Vector3.RIGHT*(expected_step/delta)
+				expected_step = minf(speed*playback_rate*delta, remaining)
+				return walk_direction*(expected_step/delta)
 			active_stop_index = posmod(next_step, walk_frames.size())
 			_enter(Clip.STOP)
-	var end_distance: float = _transition_distance(minf(clip_time+delta, transition_time))
+	var end_distance: float = _transition_distance(minf(clip_time+delta*playback_rate, transition_time))
 	expected_step = maxf(0., end_distance-clip_travel)
-	return Vector3.RIGHT*(expected_step/delta)
+	return walk_direction*(expected_step/delta)
 
 
 func _transition_distance(at_time: float) -> float:
@@ -252,9 +322,10 @@ func _transition_distance(at_time: float) -> float:
 	return travel*(1.-pow(1.-t, speed*transition_time/travel))
 
 
-func record_motion(moved: float, delta: float) -> void:
+func record_motion(movement: Vector2, delta: float) -> void:
 	if clip == Clip.STAND:
 		return
+	var moved: float = movement.dot(Vector2(walk_direction.x, walk_direction.z))
 	if expected_step > .0004 and moved < expected_step*.45:
 		reset_motion()
 		return
@@ -262,13 +333,13 @@ func record_motion(moved: float, delta: float) -> void:
 	if clip == Clip.WALK:
 		clip_travel = fposmod(clip_travel, stride)
 		return
-	clip_time += delta
+	clip_time += delta*playback_rate
 	if clip_time >= transition_time-STEP_EPSILON:
 		finished_stop_this_tick = clip == Clip.STOP
 		_enter(Clip.WALK if clip == Clip.START else Clip.STAND)
 
 
-func _refined_idle_texture(delta: float) -> Texture2D:
+func _refined_idle_texture(delta: float, source: Dictionary) -> Texture2D:
 	if not showing_refined or idle_overlay.is_empty():
 		return null
 	var frame: Dictionary = {}
@@ -285,7 +356,7 @@ func _refined_idle_texture(delta: float) -> Texture2D:
 			frame = idle_overlay["stops"][active_stop_index][frame_index]
 	if frame.is_empty():
 		return null
-	return idle_textures[frame["file"]]
+	return source[frame["file"]]
 
 
 func _process(delta: float) -> void:
@@ -296,7 +367,7 @@ func _process(delta: float) -> void:
 	var actor: CharacterBody3D = scene.player
 	# On the terminal stop tick, actual_speed still includes the final bit of travel.
 	sprite.visible = (enabled and _in_review_lane() and actor.is_on_floor()
-		and (clip != Clip.STAND or finished_stop_this_tick or actor.actual_speed < .025))
+		and (clip != Clip.STAND or finished_stop_this_tick or using_directional_walk or actor.actual_speed < .025))
 	if not sprite.visible:
 		return
 	var frame: Dictionary = stand_frame
@@ -314,9 +385,12 @@ func _process(delta: float) -> void:
 	# Snap the sprite to the sampled root while physics continues smoothly.
 	# The support foot therefore stays fixed during a held 12 fps drawing.
 	if clip != Clip.STAND:
-		anchor.x = actor.global_position.x - clip_travel + float(frame["root_world_x"])
-	var refined_idle: Texture2D = _refined_idle_texture(delta)
-	sprite_material.albedo_texture = refined_idle if refined_idle else textures[frame["file"]]
+		var progress: float = walk_direction.dot(actor.global_position-anchor)
+		anchor += walk_direction*(progress + float(frame["root_world_x"])-clip_travel)
+	var view: Dictionary = directional_textures.get(heading, idle_textures)
+	var refined_idle: Texture2D = _refined_idle_texture(delta, view)
+	var fallback_view: Dictionary = directional_textures.get(heading, textures)
+	sprite_material.albedo_texture = refined_idle if refined_idle else fallback_view[frame["file"]]
 	sprite.global_transform = Transform3D(camera.global_basis, anchor+camera.global_basis.z*DEPTH_OFFSET)
 	art.hide()
 	actor.avatar.hide()

@@ -1,0 +1,179 @@
+{
+  "source": "be364ab5e60dcd67b4e25d5badba0352fee85b15af83cd413b37130f81d1f897",
+  "samples": {
+    "current": [
+      {
+        "file": "current/SE/idle.png",
+        "sha256": "87b4f5392e310109bef9e04e8e291f5df6fef7d6ae14150204303a90bb2f4330"
+      },
+      {
+        "file": "current/E/idle.png",
+        "sha256": "098a5fb00ac8cd316802f0455966da7c79ca5e155ffeef2baa4183f93717cf8b"
+      },
+      {
+        "file": "current/E/walk-00.png",
+        "sha256": "92cb263f45d1ea1bc163f1df05ac01186d6414d1f4d00fde16cf24c8f76baafd"
+      },
+      {
+        "file": "current/E/walk-01.png",
+        "sha256": "8acbddd803bf2e9b09adc446709caf11407cb2a8bff5958098be15da123081b3"
+      },
+      {
+        "file": "current/E/walk-02.png",
+        "sha256": "05093ab0993a1939bf64310bf8d857f053824e3669e24e4462e5a66169cbe212"
+      },
+      {
+        "file": "current/E/walk-03.png",
+        "sha256": "3f577460eef1deab9224c49f3a364235ecfe75f51f839f8c0fb96e71a691ec66"
+      },
+      {
+        "file": "current/E/walk-04.png",
+        "sha256": "82a5efb8fe0a16e883321ed357c18cda61ea2f99a6b3188f1a73cc1d0d0ca540"
+      },
+      {
+        "file": "current/E/walk-05.png",
+        "sha256": "4471737c5a27ef57e3b673d702ba7dfa47efb3930122a4a31dc11eaebd8f5f7c"
+      },
+      {
+        "file": "current/E/walk-06.png",
+        "sha256": "cb9f892fe0c59e1c7fb96e4b8413e983dc82f9c40a87718429dd65f8dc010709"
+      },
+      {
+        "file": "current/E/walk-07.png",
+        "sha256": "4258d1c4b670646a1354cb39d768777ca16b289ad612a5fbfcec1fc1745c7f3c"
+      },
+      {
+        "file": "current/E/walk-08.png",
+        "sha256": "0a55cc8310c2ec896fd1ad9bea066d7cc130219e4c50b3e2cd1986855dfd3746"
+      },
+      {
+        "file": "current/E/walk-09.png",
+        "sha256": "0c164d267922ddc515c0e9a854e0feedf571b9bfc9746bde9a4ad3366b374437"
+      },
+      {
+        "file": "current/E/walk-10.png",
+        "sha256": "7f6f124e206f2cc63f81070ee334c92771e976a4494cccedabedb43a1883bc54"
+      },
+      {
+        "file": "current/E/walk-11.png",
+        "sha256": "e5d7c38a3329c98418d44b8de73d820df2439261b2789d8bde7f7594d9ac65a9"
+      }
+    ],
+    "cel": [
+      {
+        "file": "cel/SE/idle.png",
+        "sha256": "50eaf11ea6df01bde58d08c997a916b971a13057cd5f5102752b1373e235da9d"
+      },
+      {
+        "file": "cel/E/idle.png",
+        "sha256": "8148f3338f6eb8ffe1521110ede66a953ba2a031daecce777713cd668dabee82"
+      },
+      {
+        "file": "cel/E/walk-00.png",
+        "sha256": "5ae8d1e64b015123ef7bba91f3979ab9b872237ee0d4c66ae1d5d3f890405243"
+      },
+      {
+        "file": "cel/E/walk-01.png",
+        "sha256": "2d1e18b9e729a8672f589e81de3bc60376d0744f6b4da395e01f51801fb3d5b7"
+      },
+      {
+        "file": "cel/E/walk-02.png",
+        "sha256": "00aac17eb5b64375a2cb6a104ed7c4ff267e87336736e3937a063dd9fa224895"
+      },
+      {
+        "file": "cel/E/walk-03.png",
+        "sha256": "689d3c5777b85d875002f948ceff67c7f5d2f6d45e20d9814a6c8e2a80d42d10"
+      },
+      {
+        "file": "cel/E/walk-04.png",
+        "sha256": "6d8ae7b9f804db040c6ffc8f1935c78d172fcec2b0544021b46dfc8a1f5cf3e7"
+      },
+      {
+        "file": "cel/E/walk-05.png",
+        "sha256": "ba82bb0339dd6479fc1bdb4c61dddf2f62f90c216fe421a4829b0add4ac0e896"
+      },
+      {
+        "file": "cel/E/walk-06.png",
+        "sha256": "313fdd3eee67bcdec771557f9419049640d99bde9f830a5897e67ec689d7d807"
+      },
+      {
+        "file": "cel/E/walk-07.png",
+        "sha256": "b6c3cad94547c19b83591ea696e2fa25ab3ef61d18be22c7e96ce0028bb492a4"
+      },
+      {
+        "file": "cel/E/walk-08.png",
+        "sha256": "9cf1d61a47cce6e1be68e54bb37e41f316e2c5202beee43c3d72636b126106e0"
+      },
+      {
+        "file": "cel/E/walk-09.png",
+        "sha256": "ed40542f2e02610ddbbf2b8d1183be593a90d0e5e2a7680e46c6cb7d1e6a281a"
+      },
+      {
+        "file": "cel/E/walk-10.png",
+        "sha256": "3921189c1246819fb3f20c0e25b966e6dc38e93c16b34ed11e02a17720f25e3c"
+      },
+      {
+        "file": "cel/E/walk-11.png",
+        "sha256": "2e02650ae8fabbfb42184f7dfde0a26963f3165b8a4bf71952c5af2d960ad629"
+      }
+    ],
+    "warm-paint": [
+      {
+        "file": "warm-paint/SE/idle.png",
+        "sha256": "422266b27f0eb56df6f278959dbd20c04cfeade378f011532806eaf867d5106e"
+      },
+      {
+        "file": "warm-paint/E/idle.png",
+        "sha256": "68f66e9fd966f1d555aeb3785317b28cacdc1c3a64ba8210c5394adc70db95c6"
+      },
+      {
+        "file": "warm-paint/E/walk-00.png",
+        "sha256": "60f40c9a5edf3d00880b64db9d087d47c12d26b06d361f440f09562b3b4a6ff7"
+      },
+      {
+        "file": "warm-paint/E/walk-01.png",
+        "sha256": "2be7c8ea0311d4e61789f0b1fb6c5e6cc23d0b306b2ea9b197c2a801e4010651"
+      },
+      {
+        "file": "warm-paint/E/walk-02.png",
+        "sha256": "ab9d61f807c89e9ef705496d764c252beaba356e02c0f6021f7a678ad00cbaf0"
+      },
+      {
+        "file": "warm-paint/E/walk-03.png",
+        "sha256": "06f0c13928533687146ee58d9680d72537df14d93576f3e9cd74131cf1a9edbd"
+      },
+      {
+        "file": "warm-paint/E/walk-04.png",
+        "sha256": "c5f9133235b62b6f23e6a5f766b7eeb751fef23c8dd745f1b2a215a566ce97d7"
+      },
+      {
+        "file": "warm-paint/E/walk-05.png",
+        "sha256": "4acd685b4cc8b1961fe01afa07e74ebd22d99bd111fad31b775db304057dc73c"
+      },
+      {
+        "file": "warm-paint/E/walk-06.png",
+        "sha256": "6f7696b305b9e6a6886a4e1df4074bf86460d0dcc3e2fdc3697778bda8dfe02a"
+      },
+      {
+        "file": "warm-paint/E/walk-07.png",
+        "sha256": "c5e941bbe57f451be71788bab123e4ec9f5512a25020de99d28127f5fd86c209"
+      },
+      {
+        "file": "warm-paint/E/walk-08.png",
+        "sha256": "8eda4c96fdb9285a5ec12e9db3af28258ffaa9a32861c2981c86f80861f83f06"
+      },
+      {
+        "file": "warm-paint/E/walk-09.png",
+        "sha256": "8b5ea51fcddee05c00dabdb9c3d1371627a7d40a0684705d57c709a65a5f9524"
+      },
+      {
+        "file": "warm-paint/E/walk-10.png",
+        "sha256": "476ee365b38787d7c23e25ca1395b9d39b93f4d9cc9dfd4868c5a038dfc621f0"
+      },
+      {
+        "file": "warm-paint/E/walk-11.png",
+        "sha256": "426ffbdca3c5fd073df34ec048d087fb9d53846fd733fef06b1b4d80392bc016"
+      }
+    ]
+  }
+}

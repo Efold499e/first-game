@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 	actual_speed = movement.length() / delta
 	travelled += movement.length()
 	if is_instance_valid(walk_driver):
-		walk_driver.record_motion(movement.x, delta)
+		walk_driver.record_motion(movement, delta)
 	motion_state = ("run" if running else "walk") if actual_speed > 0.05 else "idle"
 	if motion_state != "idle":
 		cycle_phase = fposmod(cycle_phase + movement.length() / (2.52 if running else 1.92), 1.0)

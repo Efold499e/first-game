@@ -1,0 +1,110 @@
+{
+  "sprites": {
+    "S": {
+      "checked_rgba_frames": 81,
+      "canvas": 257
+    },
+    "SE": {
+      "checked_rgba_frames": 81,
+      "canvas": 257
+    },
+    "E": {
+      "checked_rgba_frames": 81,
+      "canvas": 416
+    },
+    "NE": {
+      "checked_rgba_frames": 81,
+      "canvas": 257
+    },
+    "N": {
+      "checked_rgba_frames": 81,
+      "canvas": 257
+    },
+    "NW": {
+      "checked_rgba_frames": 81,
+      "canvas": 257
+    },
+    "W": {
+      "checked_rgba_frames": 81,
+      "canvas": 257
+    },
+    "SW": {
+      "checked_rgba_frames": 81,
+      "canvas": 257
+    }
+  },
+  "engine": {
+    "captured_images": 16,
+    "checks": {
+      "E renders all walk poses across three cycles at the set speed": true,
+      "E short tap and half-step release settle without a fallback frame": true,
+      "E starts and stops with the same character, then faces its last heading": true,
+      "N renders all walk poses across three cycles at the set speed": true,
+      "N short tap and half-step release settle without a fallback frame": true,
+      "N starts and stops with the same character, then faces its last heading": true,
+      "NE renders all walk poses across three cycles at the set speed": true,
+      "NE short tap and half-step release settle without a fallback frame": true,
+      "NE starts and stops with the same character, then faces its last heading": true,
+      "NW renders all walk poses across three cycles at the set speed": true,
+      "NW short tap and half-step release settle without a fallback frame": true,
+      "NW starts and stops with the same character, then faces its last heading": true,
+      "S renders all walk poses across three cycles at the set speed": true,
+      "S short tap and half-step release settle without a fallback frame": true,
+      "S starts and stops with the same character, then faces its last heading": true,
+      "SE renders all walk poses across three cycles at the set speed": true,
+      "SE short tap and half-step release settle without a fallback frame": true,
+      "SE starts and stops with the same character, then faces its last heading": true,
+      "SW renders all walk poses across three cycles at the set speed": true,
+      "SW short tap and half-step release settle without a fallback frame": true,
+      "SW starts and stops with the same character, then faces its last heading": true,
+      "W renders all walk poses across three cycles at the set speed": true,
+      "W short tap and half-step release settle without a fallback frame": true,
+      "W starts and stops with the same character, then faces its last heading": true,
+      "brackets clamp speed at 60\u2013160 percent and keep the gait moving": true,
+      "cardinal turns, diagonal turns and reversal preserve walk phase": true,
+      "diagonal collision against the planter keeps the same character": true,
+      "loaded the seven added headings and the approved east assets": true
+    }
+  },
+  "headless": {
+    "captured_images": 0,
+    "checks": {
+      "E plays all idle poses across three complete loops": true,
+      "E renders all walk poses across three cycles at the set speed": true,
+      "E short tap and half-step release settle without a fallback frame": true,
+      "E starts and stops with the same character, then faces its last heading": true,
+      "N plays all idle poses across three complete loops": true,
+      "N renders all walk poses across three cycles at the set speed": true,
+      "N short tap and half-step release settle without a fallback frame": true,
+      "N starts and stops with the same character, then faces its last heading": true,
+      "NE plays all idle poses across three complete loops": true,
+      "NE renders all walk poses across three cycles at the set speed": true,
+      "NE short tap and half-step release settle without a fallback frame": true,
+      "NE starts and stops with the same character, then faces its last heading": true,
+      "NW plays all idle poses across three complete loops": true,
+      "NW renders all walk poses across three cycles at the set speed": true,
+      "NW short tap and half-step release settle without a fallback frame": true,
+      "NW starts and stops with the same character, then faces its last heading": true,
+      "S plays all idle poses across three complete loops": true,
+      "S renders all walk poses across three cycles at the set speed": true,
+      "S short tap and half-step release settle without a fallback frame": true,
+      "S starts and stops with the same character, then faces its last heading": true,
+      "SE plays all idle poses across three complete loops": true,
+      "SE renders all walk poses across three cycles at the set speed": true,
+      "SE short tap and half-step release settle without a fallback frame": true,
+      "SE starts and stops with the same character, then faces its last heading": true,
+      "SW plays all idle poses across three complete loops": true,
+      "SW renders all walk poses across three cycles at the set speed": true,
+      "SW short tap and half-step release settle without a fallback frame": true,
+      "SW starts and stops with the same character, then faces its last heading": true,
+      "W plays all idle poses across three complete loops": true,
+      "W renders all walk poses across three cycles at the set speed": true,
+      "W short tap and half-step release settle without a fallback frame": true,
+      "W starts and stops with the same character, then faces its last heading": true,
+      "brackets clamp speed at 60\u2013160 percent and keep the gait moving": true,
+      "cardinal turns, diagonal turns and reversal preserve walk phase": true,
+      "diagonal collision against the planter keeps the same character": true,
+      "loaded the seven added headings and the approved east assets": true
+    }
+  }
+}
